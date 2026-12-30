@@ -92,8 +92,8 @@
           <svg class="in-stamp" viewBox="0 0 160 160"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="62" class="in-dash"/><text x="80" y="52">SINGAPORE</text><text x="80" y="91" class="in-big">WELCOME</text><text x="80" y="120">ADMITTED</text></svg>
         </div>
       </div></div>
-      <p class="in-status" role="status">Ready to scan</p>
-      <button type="button" class="in-go">Scan passport</button>
+      <p class="in-status" role="status">Welcome, traveller</p>
+      <button type="button" class="in-go">Tap to begin</button>
       <p class="in-note">Turn your sound on</p>
     </div>
     <canvas class="in-trail" aria-hidden="true"></canvas>
@@ -173,11 +173,6 @@
     ambient();
   };
   const unlock = () => { if (ctx) ctx.resume().then(beginAmbient).catch(() => {}); };
-  if (ctx) {
-    // plays straight away where the browser allows it, otherwise on the first tap, click or key press
-    ctx.resume().then(beginAmbient).catch(() => {});
-    ["pointerdown", "keydown", "touchstart"].forEach((ev) => document.addEventListener(ev, unlock, { once: true, capture: true }));
-  }
 
   const tone = (freq, at, len, type = "sine", vol = .18, end = freq) => {
     if (!live()) return;
@@ -239,7 +234,7 @@
     setTimeout(() => { el.remove(); if (ctx) ctx.close(); }, still ? 50 : 1000);
   };
 
-  /* ---------- unicorn flight: bottom right to top left, leaving a rainbow ---------- */
+  /* ---------- unicorn flight: bottom left to top right, leaving a rainbow ---------- */
   const fly = () => {
     const u = el.querySelector(".in-unicorn"), cv = el.querySelector(".in-trail");
     const W = innerWidth, H = innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -248,7 +243,7 @@
     g.scale(dpr, dpr);
     const uw = Math.max(Math.min(W * .58, 230), Math.min(W * .34, H * .6, 400)), uh = uw * 220 / 310;
     u.style.width = uw + "px";
-    const P = [[W + uw * .7, H + uh * .7], [W * .8, H * .58], [W * .34, H * .62], [-uw * 1.1, -uh * 1.2]];
+    const P = [[-uw * .7, H + uh * .7], [W * .2, H * .58], [W * .66, H * .62], [W + uw * 1.1, -uh * 1.2]];
     const deriv = (t) => { const m = 1 - t; return [0, 1].map((k) => 3 * (m * m * (P[1][k] - P[0][k]) + 2 * m * t * (P[2][k] - P[1][k]) + t * t * (P[3][k] - P[2][k]))); };
     const cols = ["#ff5c8a", "#ff9f43", "#ffd84d", "#5ee39a", "#4cc3ff", "#a98bff"];
     const bw = uw * .034, pts = [], sparks = [];
@@ -266,13 +261,11 @@
       const [x, y] = bez(P[0], P[1], P[2], P[3], e);
       let [dx, dy] = deriv(Math.min(.999, Math.max(.001, e)));
       const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-      let rot = Math.atan2(dy, dx) * 180 / Math.PI - 180;
-      if (rot < -180) rot += 360;
-      rot *= .42;
+      const rot = Math.atan2(dy, dx) * 180 / Math.PI * .42;
       const bob = Math.sin(now / 160) * uh * .03;
-      u.style.transform = `translate(${x - uw / 2}px,${y - uh / 2 + bob}px) rotate(${rot}deg) scaleX(-1)`;
+      u.style.transform = `translate(${x - uw / 2}px,${y - uh / 2 + bob}px) rotate(${rot}deg)`;
       // rainbow starts from the body, behind the wings
-      const ox = (145 - 104) / 310 * uw, oy = (98 - 50) / 220 * uh, r = rot * Math.PI / 180;
+      const ox = (104 - 145) / 310 * uw, oy = (98 - 50) / 220 * uh, r = rot * Math.PI / 180;
       const tx = x + ox * Math.cos(r) - oy * Math.sin(r), ty = y + bob + ox * Math.sin(r) + oy * Math.cos(r);
       const last = pts[pts.length - 1];
       if (!last || Math.hypot(tx - last.x, ty - last.y) > 3) pts.push({ x: tx, y: ty, nx: -dy, ny: dx });
@@ -296,20 +289,41 @@
         g.beginPath(); g.arc(s.x, s.y, s.r, 0, Math.PI * 2); g.fill();
       }
       g.globalAlpha = 1;
-      // the site fades in as the unicorn leaves through the top left
+      // the site fades in as the unicorn leaves through the top right
       if (t >= .78 && !handed) { handed = true; finish(); }
       if (t < 1 || sparks.length) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   };
 
+  // step 1: the first tap unlocks sound (browsers require it) and starts the wind chimes
+  let gated = true;
+  const open = () => {
+    gated = false;
+    unlock();
+    el.classList.add("ready");
+    status.textContent = "Ready to scan";
+    go.textContent = "Scan passport";
+    go.focus({ preventScroll: true });
+  };
+  el.addEventListener("click", (e) => {
+    if (!gated || e.target.closest(".in-skip")) return;
+    e.stopPropagation();
+    e.preventDefault();
+    open();
+  }, true);
+
+  // step 2: scan, with its own sound while the chimes fade away
   go.addEventListener("click", () => {
+    if (gated) return;
     remember();
     go.disabled = true;
-    unlock();
+    ambOn = false;
+    clearTimeout(ambTimer);
+    fadeBus(0, .5);
     el.classList.add("scanning");
     status.textContent = "Scanning\u2026";
-    later(60, () => { fadeBus(.45, .6); scanNoise(1.8); });
+    later(150, () => scanNoise(1.8));
     later(1900, () => {
       el.classList.add("ok");
       status.textContent = "\u2713 Approved";
