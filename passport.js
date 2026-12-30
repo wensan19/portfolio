@@ -51,10 +51,10 @@ if (PAGE === "home") {
   put("stops", `<a href="${prev.id}.html"><span>← Previous</span><b>${prev.label}</b></a><a href="${next.id}.html"><span>Next →</span><b>${next.label}</b></a>`);
 }
 
-const media = (p) => p.img ? `<div class="shot${p.tall ? " tall" : ""}">${pic(p.img, p.name + " preview")}</div>` : cover(p.cover);
+const media = (p) => p.img ? `<div class="shot${p.tall ? " tall" : ""}${p.wide ? " wide" : ""}">${pic(p.img, p.name + " preview")}</div>` : cover(p.cover);
 const chips = (list) => `<ul class="chips">${list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
 
-const card = (p) => `<article class="opens">${media(p)}<div class="body"><p class="tag">${esc(p.tag)}</p><h4>${esc(p.name)}</h4><p class="sum">${esc(p.summary)}</p>${chips(p.stack.slice(0, 4))}
+const card = (p) => `<article class="opens${p.inc ? " inc" : ""}">${media(p)}<div class="body"><p class="tag">${esc(p.tag)}</p><h4>${esc(p.name)}</h4><p class="sum">${esc(p.summary)}</p>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}${chips(p.stack.slice(0, 4))}
   <p class="links"><button type="button" class="more-link" data-project="${esc(p.name)}">View project<span class="sr"> ${esc(p.name)}</span></button>${p.links.filter((l) => !l[1].startsWith("assets/")).slice(0, 1).map(ext).join("")}</p></div></article>`;
 
 /* One pop up for projects, photos and certificates. */
@@ -103,7 +103,7 @@ const big = (name, alt) => `<figure class="big">${pic(name, alt)}</figure>`;
 
 function openProject(p) {
   const outside = p.links.filter((l) => !l[1].startsWith("assets/") && !youtubeId(l[1]));
-  const about = `${p.img ? big(p.img, p.name + " preview") : ""}<p>${esc(p.summary)}</p>
+  const about = `${p.img ? big(p.img, p.name + " preview") : ""}<p>${esc(p.summary)}</p>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
     ${p.problem ? `<h4>Problem</h4><p>${esc(p.problem)}</p><h4>My role: ${esc(p.role)}</h4><ul>${p.did.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     ${(p.gallery || []).filter((g) => g !== p.img).map((g) => big(g, p.name)).join("")}${chips(p.stack)}${links([...outside, ...p.links.filter((l) => l[1].endsWith(".ipynb"))].filter((l, i, all) => all.indexOf(l) === i))}`;
   const parts = [["", about]];

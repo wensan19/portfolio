@@ -10,7 +10,7 @@ const SITE = {
 
   featured: [
     {
-      name: "Kaki", tag: "1st Place, AWS SLA Geospatial Innovation Challenge 2026", role: "Team Leader", img: "kaki",
+      name: "Kaki", tag: "1st Place, AWS SLA Geospatial Innovation Challenge 2026", role: "Team Leader", img: "kaki-slide", wide: true,
       summary: "An age friendly neighbourhood platform that connects lonely and isolated seniors to nearby community activities and support.",
       stack: ["AWS Amplify", "API Gateway", "Lambda", "DynamoDB", "Bedrock", "CloudWatch", "OneMap"],
       problem: "Seniors who live alone may not know what support and activities are close to them, or may not want to go alone.",
@@ -36,19 +36,19 @@ const SITE = {
   ],
 
   more: [
-    { name: "ClaimLock", type: "Hackathon", img: "claimlock", tall: true, tag: "OCBC Ignite Innovation Challenge 2026, Team Leader",
-      summary: "A payment check that asks whether the evidence supports the reason for paying, before money moves.", stack: ["React", "FastAPI", "Python"], links: [] },
+    { name: "ClaimLock", type: "Hackathon", img: "claimlock-slide", wide: true, tag: "OCBC Ignite Innovation Challenge 2026, Team Leader",
+      summary: "A payment check that asks whether the evidence supports the reason for paying, before money moves.", stack: ["React", "FastAPI", "Python"], slides: [["Pitch slides", "claimlock", 13, "assets/work/claimlock-slides.pdf"]], links: [] },
     { name: "Mandarin Meadow", type: "Personal", img: "meadow", tag: "Personal project",
       summary: "A browser based 3D game that teaches children Mandarin through exploring, writing and pronunciation.", stack: ["React Three Fiber", "Vite"], links: [["GitHub", GH + "/mandarin-meadow"]] },
-    { name: "Crane Leasing Platform", type: "Industry", cover: "crane", tag: "Project INC, team member, client: Hiap Heng",
+    { name: "Crane Leasing Platform", type: "Industry", img: "crane", wide: true, inc: true, tag: "School industry project (Project INC), client: Hiap Heng",
       summary: "A web platform that matches clients to real crane inventory with live availability and pricing.", stack: ["Python", "Flask", "REST API"], links: [] },
-    { name: "Operation Management Dashboard", type: "Coursework", cover: "dashboard", tag: "Data visualisation, group project",
+    { name: "Operation Management Dashboard", type: "Coursework", img: "powerbi", wide: true, note: "The actual dashboard cannot be shown because of client confidentiality.", tag: "Data visualisation, group project",
       summary: "A Power BI dashboard built for the Project INC client to view fleet and task operations.", stack: ["Power BI"], links: [] },
     { name: "Pawfect Wellness", type: "Coursework", img: "pawfect", tag: "Back end development",
       summary: "A wellness web app where completing challenges earns points to collect and raise virtual dogs.", stack: ["Node.js", "Express", "MySQL", "JWT"], links: [["Demo video", "https://www.youtube.com/watch?v=a32uwPxuJTE"], ["GitHub", GH + "/pawfect-wellness_-BED-"]] },
-    { name: "Segmentation and Energy Forecasting", type: "Coursework", cover: "forecast", tag: "AI and machine learning",
+    { name: "Segmentation and Energy Forecasting", type: "Coursework", img: "segmentation", wide: true, tag: "AI and machine learning",
       summary: "Customer segmentation with clustering, and 60 month forecasts of gas, electricity and water use.", stack: ["Python", "scikit-learn", "Statsmodels"], slides: [["Segmentation report", "segmentation-report", 12, "assets/work/analysis-report-1.pdf"]], links: [["Segmentation", BLOB + "customer-segmentation.ipynb"], ["Forecasting", BLOB + "energy-forecasting.ipynb"]] },
-    { name: "Job Views Factor Analysis", type: "Coursework", cover: "analysis", tag: "Data analysis",
+    { name: "Job Views Factor Analysis", type: "Coursework", img: "jobviews", wide: true, tag: "Data analysis",
       summary: "A study of how salary, job title, work type and location affect the number of views on a job post.", stack: ["Python", "Jupyter"], slides: [["Report", "jobviews-report", 15, "assets/work/analysis-report-2.pdf"]], links: [["Notebook", BLOB + "job-views-analysis.ipynb"]] },
     { name: "Image Generation and Control", type: "Coursework", cover: "network", tag: "Deep learning, pair project",
       summary: "GAN and VAE image generation on CIFAR-10, and a DQN agent for the Pendulum control task.", stack: ["Python", "Keras", "Reinforcement learning"], links: [] },

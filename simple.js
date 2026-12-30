@@ -1,6 +1,6 @@
-const item = (title, meta, body, extra = "", thumb = "") => `<article class="${thumb ? "has-thumb" : ""}">${thumb}<div><h3>${esc(title)}</h3><p class="meta">${esc(meta)}</p>${body ? `<p>${esc(body)}</p>` : ""}${extra}</div></article>`;
-const thumb = (x, name) => x.img ? `<div class="thumb${x.tall || x.fit ? " whole" : ""}">${pic(x.img, name)}</div>` : x.cover ? `<div class="thumb">${cover(x.cover)}</div>` : "";
-const project = (p) => item(p.name, p.tag, p.summary, links(p.links), thumb(p, p.name + " preview"));
+const item = (title, meta, body, extra = "", thumb = "", cls = "") => `<article class="${thumb ? "has-thumb" : ""} ${cls}">${thumb}<div><h3>${esc(title)}</h3><p class="meta">${esc(meta)}</p>${body ? `<p>${esc(body)}</p>` : ""}${extra}</div></article>`;
+const thumb = (x, name) => x.img ? `<div class="thumb${x.tall || x.fit || x.wide ? " whole" : ""}">${pic(x.img, name)}</div>` : x.cover ? `<div class="thumb">${cover(x.cover)}</div>` : "";
+const project = (p) => item(p.name, p.tag, p.summary, (p.note ? `<p class="note">${esc(p.note)}</p>` : "") + links(p.links), thumb(p, p.name + " preview"), p.inc ? "inc" : "");
 put("groups", GROUPS.map(([name, types]) => `<h3 class="group">${name}</h3>${inGroup([...SITE.featured, ...SITE.more], types).map(project).join("")}`).join(""));
 put("exp", SITE.experience.map((x) => item(x.role, `${x.org} · ${x.when}`, "", `<ul>${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`)).join(""));
 put("edu", SITE.education.map((x) => item(x.title, x.when, x.text)).join(""));
