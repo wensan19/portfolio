@@ -100,17 +100,16 @@ html.intro-on{overflow:hidden}
 .in-book{animation:in-up .7s cubic-bezier(.23,1,.32,1) both,in-edge 3.2s ease-in-out .7s infinite}
 #intro.stamped .in-book{animation:in-thud .35s cubic-bezier(.3,.7,.4,1),in-edge 3.2s ease-in-out infinite}
 @keyframes in-edge{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.2),0 15px 40px rgba(0,0,0,.35),0 30px 80px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18),0 0 18px rgba(255,200,110,.25)}50%{box-shadow:0 2px 8px rgba(0,0,0,.2),0 15px 40px rgba(0,0,0,.35),0 30px 80px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3),0 0 46px rgba(255,200,110,.6)}}
-/* unicorn flyover, left to right */
-.in-unicorn{position:absolute;left:0;top:50%;width:clamp(170px,34vw,340px);height:auto;opacity:0;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3)) drop-shadow(0 0 14px rgba(255,235,160,.55));will-change:transform}
-.in-unicorn.in-fly{animation:in-fly 3.2s ease-in-out forwards}
-@keyframes in-fly{
-0%{opacity:0;transform:translate(-110%,0) rotate(-3deg)}
-6%{opacity:1}
-20%{transform:translate(calc(18vw - 55%),-22px) rotate(2deg)}
-40%{transform:translate(calc(40vw - 55%),14px) rotate(-3deg)}
-60%{transform:translate(calc(62vw - 55%),-24px) rotate(2deg)}
-80%{transform:translate(calc(84vw - 55%),10px) rotate(-2deg)}
-94%{opacity:1}
-100%{opacity:0;transform:translate(calc(100vw + 10%),-12px) rotate(1deg)}}
-#intro.chiming .in-go,#intro.chiming .in-note{visibility:hidden}
+/* unicorn flight and rainbow trail */
+.in-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.in-unicorn{position:absolute;left:0;top:0;width:300px;height:auto;opacity:0;pointer-events:none;z-index:4;will-change:transform;filter:drop-shadow(0 10px 18px rgba(10,6,40,.45)) drop-shadow(0 0 18px rgba(255,240,210,.5))}
+.in-unicorn .u-feat{fill:url(#u-feather);stroke:#b9a5e6;stroke-width:.8}
+.in-unicorn .u-cov{fill:#fbf8ff;stroke:#c7b6ec;stroke-width:.7}
+.in-unicorn .u-ffar{fill:url(#u-far);stroke:#ad98dc;stroke-width:.7}
+.in-unicorn .u-shaft{stroke:#c9b8ee;stroke-width:.7;fill:none;opacity:.8}
+.in-unicorn .u-hair path{opacity:.95}
+.in-unicorn .u-flap{transform-box:view-box;transform-origin:150px 80px;animation:u-flap .42s ease-in-out infinite alternate}
+.in-unicorn .u-flap.far{transform-origin:156px 76px;animation-delay:-.1s}
+@keyframes u-flap{from{transform:rotate(-18deg) scale(1,.92)}to{transform:rotate(14deg) scale(1,1.04)}}
+.in-skip{z-index:5}
 @media(prefers-reduced-motion:reduce){.in-corner{display:none}.in-sway{transform:none!important}.in-unicorn{display:none}}

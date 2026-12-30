@@ -8,6 +8,67 @@
   const remember = () => { try { localStorage.setItem(KEY, "1"); } catch (e) {} };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // unicorn drawing, facing right (it is mirrored in flight)
+  // feathers grow along the wing arm, from the shoulder (x, y) out to the wrist (x2, y2)
+  const fan = (n, x, y, a0, a1, len, w, cls, x2 = x, y2 = y) => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const k = i / (n - 1), a = a0 + (a1 - a0) * k;
+      const rx = x + (x2 - x) * k, ry = y + (y2 - y) * k;
+      const L = len * (.55 + .45 * Math.sin(Math.PI * (.2 + .75 * k)));
+      const at = `translate(${rx.toFixed(1)} ${ry.toFixed(1)}) rotate(${a.toFixed(1)})`;
+      s += `<path class="${cls}" transform="${at}" d="M0 0C${(L * .3).toFixed(1)} ${-w} ${(L * .82).toFixed(1)} ${(-w * .7).toFixed(1)} ${L.toFixed(1)} 0C${(L * .82).toFixed(1)} ${(w * .45).toFixed(1)} ${(L * .3).toFixed(1)} ${(w * .8).toFixed(1)} 0 0Z"/>`;
+      s += `<path class="u-shaft" transform="${at}" d="M4 0L${(L * .92).toFixed(1)} 0"/>`;
+    }
+    return s;
+  };
+  const bez = (p0, p1, p2, p3, t) => { const m = 1 - t; return [0, 1].map((k) => m * m * m * p0[k] + 3 * m * m * t * p1[k] + 3 * m * t * t * p2[k] + t * t * t * p3[k]); };
+  const maneCols = ["#ffd3e9", "#f6c8ff", "#dccbff", "#c9d9ff", "#c4efff", "#fff1c9", "#ffd3e9", "#e6ccff"];
+  let mane = "";
+  for (let i = 0; i < 8; i++) {
+    const [x, y] = bez([168, 78], [184, 62], [196, 44], [212, 32], .08 + i * .12);
+    const ex = x - 40 - i * 3, ey = y + 16 + i * 2;
+    mane += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}C${(x - 10).toFixed(1)} ${(y - 12).toFixed(1)} ${(x - 26).toFixed(1)} ${(y + 12).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="${maneCols[i]}"/>`;
+  }
+  let tail = "";
+  for (let i = 0; i < 7; i++) {
+    tail += `<path d="M72 ${86 + i * 3}C46 ${74 + i * 5} 30 ${98 + i * 4} ${4 + i * 2} ${84 + i * 9}" stroke="${maneCols[i]}"/>`;
+  }
+  const UNICORN = `
+    <svg class="in-unicorn" viewBox="-10 -60 310 220" aria-hidden="true">
+      <defs>
+        <linearGradient id="u-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f4eeff"/><stop offset="1" stop-color="#d6c8f3"/></linearGradient>
+        <linearGradient id="u-feather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3ecff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+        <linearGradient id="u-far" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbbbe8"/><stop offset="1" stop-color="#e4daf7"/></linearGradient>
+        <linearGradient id="u-horn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e9a83a"/><stop offset=".55" stop-color="#ffd96b"/><stop offset="1" stop-color="#fff6d2"/></linearGradient>
+      </defs>
+      <g class="u-flap far">${fan(9, 158, 78, -168, -112, 100, 10, "u-ffar", 140, 38)}</g>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M184 114L200 130L188 144" stroke="#cdbde9" stroke-width="10"/>
+        <path d="M86 112L64 120L40 118" stroke="#cdbde9" stroke-width="10"/>
+      </g>
+      <g fill="#e0b04e"><ellipse cx="187" cy="146" rx="6" ry="4.5"/><ellipse cx="37" cy="118" rx="4.5" ry="6"/></g>
+      <g class="u-hair" fill="none" stroke-linecap="round" stroke-width="7">${tail}</g>
+      <path fill="url(#u-body)" stroke="#bba8e4" stroke-width="1.3" d="M74 84C100 72 150 72 168 78C184 62 196 44 212 32C218 26 228 26 234 30C244 38 252 48 258 56C260 62 256 68 250 68C242 68 236 64 230 60C224 64 216 76 208 90C204 100 200 108 192 114C170 122 120 124 96 118C84 116 72 108 68 98C66 90 68 86 74 84Z"/>
+      <g fill="#fff" opacity=".7"><ellipse cx="176" cy="96" rx="14" ry="9"/><ellipse cx="90" cy="96" rx="15" ry="10"/></g>
+      <path d="M96 118C120 124 170 122 192 114" fill="none" stroke="#c7b6ea" stroke-width="5" opacity=".55"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M194 110L214 124L206 142" stroke="#f6f1ff" stroke-width="11"/>
+        <path d="M100 114L80 130L54 134" stroke="#f6f1ff" stroke-width="11"/>
+        <path d="M194 110L214 124L206 142M100 114L80 130L54 134" stroke="#c6b4ea" stroke-width="1" opacity=".8"/>
+      </g>
+      <g fill="#e7b955"><ellipse cx="205" cy="145" rx="6.5" ry="4.5"/><ellipse cx="50" cy="134" rx="4.5" ry="6.5"/></g>
+      <path d="M222 28L215 9L230 25Z" fill="#efe6ff" stroke="#bba8e4" stroke-width="1"/>
+      <path d="M228 29L240 29L256 -16Z" fill="url(#u-horn)" stroke="#d99a2b" stroke-width=".8"/>
+      <g stroke="#cf8f24" stroke-width="1" opacity=".6" fill="none"><path d="M231 21L242 24"/><path d="M234 12L245 15"/><path d="M237 3L248 6"/><path d="M241 -6L250 -3"/></g>
+      <path d="M232 41C235 37 240 37 243 40C240 43 235 44 232 41Z" fill="#2b2260"/>
+      <circle cx="239.5" cy="39.5" r="1.2" fill="#fff"/>
+      <path d="M249 58C251 56 254 57 254 59" fill="none" stroke="#9a86c9" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M244 65C247 66 250 66 252 65" fill="none" stroke="#b7a4e0" stroke-width="1.1" stroke-linecap="round"/>
+      <g class="u-hair" fill="none" stroke-linecap="round" stroke-width="6">${mane}<path d="M226 30C232 34 230 42 236 44" stroke="#f6c8ff" stroke-width="4"/></g>
+      <g class="u-flap">${fan(11, 152, 82, -178, -118, 118, 11, "u-feat", 126, 30)}${fan(8, 154, 84, -175, -128, 50, 10, "u-cov", 136, 52)}</g>
+    </svg>`;
+
   const el = document.createElement("div");
   el.id = "intro";
   el.setAttribute("role", "dialog");
@@ -35,66 +96,8 @@
       <button type="button" class="in-go">Scan passport</button>
       <p class="in-note">Turn your sound on</p>
     </div>
-    <svg class="in-unicorn" viewBox="0 0 230 170" aria-hidden="true">
-      <defs>
-        <linearGradient id="u-body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ece0ff"/>
-        </linearGradient>
-        <linearGradient id="u-wing" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdb6ff"/>
-        </linearGradient>
-        <linearGradient id="u-horn" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stop-color="#f6b42e"/><stop offset=".6" stop-color="#ffd85e"/><stop offset="1" stop-color="#fff4c2"/>
-        </linearGradient>
-      </defs>
-      <!-- rainbow tail streaming behind -->
-      <g fill="none" stroke-width="5" stroke-linecap="round">
-        <path d="M70 92 C40 84 24 104 10 126" stroke="#ff5d8f"/>
-        <path d="M70 97 C38 94 20 114 9 138" stroke="#ff9e3d"/>
-        <path d="M71 102 C40 102 22 122 13 148" stroke="#ffd93d"/>
-        <path d="M72 106 C46 112 30 128 22 150" stroke="#5fd68a"/>
-        <path d="M73 110 C50 120 38 134 32 153" stroke="#53a9ff"/>
-      </g>
-      <!-- far legs -->
-      <g fill="none" stroke="#c4aee9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M92 114 L80 134 L70 152"/><path d="M150 116 L160 134 L170 150"/>
-      </g>
-      <g fill="#8d6fcf"><ellipse cx="68" cy="153" rx="6" ry="4"/><ellipse cx="172" cy="151" rx="6" ry="4"/></g>
-      <!-- wing -->
-      <g fill="url(#u-wing)" stroke="#b79cf0" stroke-width="1.2">
-        <path d="M110 80 C88 40 60 30 42 36 C66 46 72 60 88 72 C64 58 50 60 40 66 C66 72 80 88 112 88 Z"/>
-        <path d="M108 82 C92 54 72 46 58 50 C74 58 80 70 96 80 Z" fill="#e3d4ff" opacity=".7" stroke="none"/>
-      </g>
-      <!-- body, neck, head -->
-      <path fill="url(#u-body)" stroke="#cbb8ef" stroke-width="1.5" d="M70 92 C60 80 66 70 78 72 C100 62 128 64 146 76 C150 68 150 58 156 50 C150 46 150 38 158 34 C160 26 168 24 172 28 C176 22 184 22 186 28 C190 26 196 30 194 36 L182 50 C178 54 173 54 170 48 C166 54 163 60 165 68 C169 78 160 88 150 92 C150 106 146 118 142 122 C138 124 133 122 133 117 C135 109 133 101 127 97 C111 101 91 101 79 95 C79 105 77 117 73 121 C69 123 64 121 64 116 C66 108 66 100 70 92 Z"/>
-      <!-- ear -->
-      <path fill="#ddccf7" d="M159 36 l-5 -13 13 9 z"/>
-      <!-- horn -->
-      <path fill="url(#u-horn)" stroke="#e0a022" stroke-width=".8" d="M176 26 l6 -24 6 24 z"/>
-      <g stroke="#e8b23a" stroke-width="1" fill="none" opacity=".65">
-        <path d="M177 20 l10 2"/><path d="M178 13 l8 2"/><path d="M180 7 l5 1"/>
-      </g>
-      <!-- eye -->
-      <circle cx="184" cy="40" r="2.6" fill="#2a1f5e"/>
-      <circle cx="185" cy="39" r=".9" fill="#fff"/>
-      <!-- rainbow mane -->
-      <g fill="none" stroke-width="4.5" stroke-linecap="round">
-        <path d="M167 32 C157 38 159 50 151 58" stroke="#ff5d8f"/>
-        <path d="M163 32 C153 40 155 52 147 62" stroke="#ff9e3d"/>
-        <path d="M159 34 C149 42 151 56 143 66" stroke="#ffd93d"/>
-        <path d="M155 38 C147 46 147 60 141 70" stroke="#5fd68a"/>
-        <path d="M151 44 C145 52 143 64 139 74" stroke="#53a9ff"/>
-      </g>
-      <!-- near legs -->
-      <g fill="none" stroke="#f3ebff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M128 114 L118 134 L110 152"/><path d="M142 116 L154 130 L166 146"/>
-      </g>
-      <g fill="#a98be6"><ellipse cx="108" cy="154" rx="6.5" ry="4"/><ellipse cx="168" cy="148" rx="6.5" ry="4"/></g>
-      <!-- sparkles -->
-      <g fill="#fff6c0">
-        <circle cx="58" cy="68" r="2.2"/><circle cx="44" cy="98" r="1.6"/><circle cx="52" cy="124" r="1.9"/>
-      </g>
-    </svg>
+    <canvas class="in-trail" aria-hidden="true"></canvas>
+    ${UNICORN}
     <button type="button" class="in-skip">Skip</button>`;
   document.body.appendChild(el);
   document.documentElement.classList.add("intro-on");
@@ -112,10 +115,72 @@
 
   const go = el.querySelector(".in-go"), status = el.querySelector(".in-status");
   const timers = [];
-  let ctx = null;
   const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+  let done = false;
+
+  /* ---------- sound ---------- */
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, bus = null, ambOn = false, ambTimer = 0;
+  try {
+    ctx = new AC();
+    // soft wind chime bus: gentle low pass plus a long, airy reverb
+    bus = ctx.createGain(); bus.gain.value = 0;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3800;
+    const dry = ctx.createGain(); dry.gain.value = .7;
+    const wet = ctx.createGain(); wet.gain.value = .5;
+    const rev = ctx.createConvolver(), len = ctx.sampleRate * 3.2, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    rev.buffer = ir;
+    bus.connect(lp); lp.connect(dry).connect(ctx.destination); lp.connect(rev).connect(wet).connect(ctx.destination);
+  } catch (e) { ctx = null; }
+
+  const live = () => ctx && ctx.state === "running";
+  const fadeBus = (to, s) => {
+    if (!bus) return;
+    const t = ctx.currentTime;
+    bus.gain.cancelScheduledValues(t);
+    bus.gain.setValueAtTime(bus.gain.value, t);
+    bus.gain.linearRampToValueAtTime(to, t + s);
+  };
+  // one chime: a soft strike with a few bell overtones that ring out
+  const bell = (f, at = 0, vol = .04) => {
+    if (!live()) return;
+    const t = ctx.currentTime + at;
+    [[1, 1, 3.4], [2.0, .22, 1.8], [2.76, .08, 1], [5.4, .025, .5]].forEach(([m, v, d]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = f * m;
+      o.detune.value = (Math.random() - .5) * 8;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol * v, t + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g).connect(bus);
+      o.start(t); o.stop(t + d + .1);
+    });
+  };
+  // E major pentatonic, so any notes that ring together sound pleasant
+  const NOTES = [659.25, 739.99, 830.61, 987.77, 1108.73, 1318.51];
+  const ambient = () => {
+    if (!ambOn) return;
+    const n = Math.random() < .35 ? 2 + Math.floor(Math.random() * 2) : 1;
+    for (let i = 0; i < n; i++) bell(NOTES[Math.floor(Math.random() * NOTES.length)], i * (.12 + Math.random() * .15), .025 + Math.random() * .02);
+    ambTimer = setTimeout(ambient, 550 + Math.random() * 1000);
+  };
+  const beginAmbient = () => {
+    if (ambOn || done || !live()) return;
+    ambOn = true;
+    fadeBus(1, 2);
+    ambient();
+  };
+  const unlock = () => { if (ctx) ctx.resume().then(beginAmbient).catch(() => {}); };
+  if (ctx) {
+    // plays straight away where the browser allows it, otherwise on the first tap, click or key press
+    ctx.resume().then(beginAmbient).catch(() => {});
+    ["pointerdown", "keydown", "touchstart"].forEach((ev) => document.addEventListener(ev, unlock, { once: true, capture: true }));
+  }
 
   const tone = (freq, at, len, type = "sine", vol = .18, end = freq) => {
+    if (!live()) return;
     const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at;
     o.type = type;
     o.frequency.setValueAtTime(freq, t);
@@ -127,6 +192,7 @@
     o.start(t); o.stop(t + len + .05);
   };
   const scanNoise = (len) => {
+    if (!live()) return;
     const buf = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate), d = buf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (Math.floor(i / ctx.sampleRate * 28) % 2 ? .35 : 1);
     const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime;
@@ -160,72 +226,103 @@
     }
   };
 
-  let done = false;
   const finish = () => {
     if (done) return;
     done = true;
     remember();
     timers.forEach(clearTimeout);
+    ambOn = false;
+    clearTimeout(ambTimer);
+    if (live()) fadeBus(0, .9);
     el.classList.add("out");
     document.documentElement.classList.remove("intro-on");
-    setTimeout(() => { el.remove(); if (ctx) ctx.close(); }, still ? 50 : 950);
+    setTimeout(() => { el.remove(); if (ctx) ctx.close(); }, still ? 50 : 1000);
   };
 
-  // soft wind chimes, played before the scan starts
-  const chimes = () => {
-    const scale = [784, 988, 1175, 1319, 1568, 1760, 2093];
-    let t = .05;
-    for (let i = 0; i < 14; i++) {
-      const f = scale[Math.floor(Math.random() * scale.length)];
-      t += .1 + Math.random() * .17;
-      tone(f, t, 1.6, "sine", .22, f * .997);
-      tone(f * 2.4, t, .7, "sine", .06);
-      tone(f * .5, t, 1.2, "triangle", .05);
+  /* ---------- unicorn flight: bottom right to top left, leaving a rainbow ---------- */
+  const fly = () => {
+    const u = el.querySelector(".in-unicorn"), cv = el.querySelector(".in-trail");
+    const W = innerWidth, H = innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    const g = cv.getContext("2d");
+    g.scale(dpr, dpr);
+    const uw = Math.max(Math.min(W * .58, 230), Math.min(W * .34, H * .6, 400)), uh = uw * 220 / 310;
+    u.style.width = uw + "px";
+    const P = [[W + uw * .7, H + uh * .7], [W * .8, H * .58], [W * .34, H * .62], [-uw * 1.1, -uh * 1.2]];
+    const deriv = (t) => { const m = 1 - t; return [0, 1].map((k) => 3 * (m * m * (P[1][k] - P[0][k]) + 2 * m * t * (P[2][k] - P[1][k]) + t * t * (P[3][k] - P[2][k]))); };
+    const cols = ["#ff5c8a", "#ff9f43", "#ffd84d", "#5ee39a", "#4cc3ff", "#a98bff"];
+    const bw = uw * .034, pts = [], sparks = [];
+    const dur = 3000, t0 = performance.now();
+    let handed = false;
+    u.style.opacity = 1;
+    if (live()) {
+      fadeBus(1, .3);
+      [659.25, 739.99, 830.61, 987.77, 1108.73, 1318.51, 1479.98, 1661.22].forEach((f, i) => bell(f, .1 + i * .16, .05));
     }
-    tone(1568, t + .25, 2, "sine", .2);
-    tone(2093, t + .4, 2, "sine", .16);
-  };
-  const flyAcross = () => {
-    el.querySelector(".in-unicorn").classList.add("in-fly");
-    if (ctx) {
-      [1047, 1175, 1319, 1568, 1760, 2093, 2349, 2637, 3136].forEach((f, i) => {
-        tone(f, i * .2, .5, "sine", .13, f * 1.01);
-        tone(f * 1.5, .05 + i * .2, .25, "triangle", .04);
+    const step = (now) => {
+      if (!el.isConnected) return;
+      const t = Math.min(1, (now - t0) / dur);
+      const e = .5 - Math.cos(Math.PI * t) / 2;
+      const [x, y] = bez(P[0], P[1], P[2], P[3], e);
+      let [dx, dy] = deriv(Math.min(.999, Math.max(.001, e)));
+      const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+      let rot = Math.atan2(dy, dx) * 180 / Math.PI - 180;
+      if (rot < -180) rot += 360;
+      rot *= .42;
+      const bob = Math.sin(now / 160) * uh * .03;
+      u.style.transform = `translate(${x - uw / 2}px,${y - uh / 2 + bob}px) rotate(${rot}deg) scaleX(-1)`;
+      // rainbow starts from the body, behind the wings
+      const ox = (145 - 104) / 310 * uw, oy = (98 - 50) / 220 * uh, r = rot * Math.PI / 180;
+      const tx = x + ox * Math.cos(r) - oy * Math.sin(r), ty = y + bob + ox * Math.sin(r) + oy * Math.cos(r);
+      const last = pts[pts.length - 1];
+      if (!last || Math.hypot(tx - last.x, ty - last.y) > 3) pts.push({ x: tx, y: ty, nx: -dy, ny: dx });
+      for (let i = 0; i < 3; i++) sparks.push({ x: tx + (Math.random() - .5) * bw * 6, y: ty + (Math.random() - .5) * bw * 6, vx: (Math.random() - .5) * 1.2, vy: (Math.random() - .5) * 1.2 + .4, life: 1, r: 1 + Math.random() * 2.4 });
+      g.clearRect(0, 0, W, H);
+      g.lineCap = "round"; g.lineJoin = "round";
+      g.shadowColor = "rgba(255,255,255,.55)"; g.shadowBlur = 16;
+      cols.forEach((c, k) => {
+        const o = (k - 2.5) * bw;
+        g.strokeStyle = c; g.globalAlpha = .9; g.lineWidth = bw + 1.2;
+        g.beginPath();
+        pts.forEach((p, j) => { const X = p.x + p.nx * o, Y = p.y + p.ny * o; j ? g.lineTo(X, Y) : g.moveTo(X, Y); });
+        g.stroke();
       });
-    }
+      g.shadowBlur = 8; g.shadowColor = "#fff"; g.fillStyle = "#fff";
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx; s.y += s.vy; s.life -= .022;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        g.globalAlpha = s.life;
+        g.beginPath(); g.arc(s.x, s.y, s.r, 0, Math.PI * 2); g.fill();
+      }
+      g.globalAlpha = 1;
+      // the site fades in as the unicorn leaves through the top left
+      if (t >= .78 && !handed) { handed = true; finish(); }
+      if (t < 1 || sparks.length) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   };
 
-  const LEAD = still ? 0 : 2900;
   go.addEventListener("click", () => {
     remember();
     go.disabled = true;
-    status.textContent = "Welcome";
-    el.classList.add("chiming");
-    try {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      ctx.resume();
-      if (!still) chimes();
-    } catch (e) { ctx = null; }
-    later(LEAD, () => {
-      el.classList.add("scanning");
-      status.textContent = "Scanning\u2026";
-      if (ctx) scanNoise(1.8);
-    });
-    later(LEAD + 1900, () => {
+    unlock();
+    el.classList.add("scanning");
+    status.textContent = "Scanning\u2026";
+    later(60, () => { fadeBus(.45, .6); scanNoise(1.8); });
+    later(1900, () => {
       el.classList.add("ok");
       status.textContent = "\u2713 Approved";
-      if (ctx) { tone(880, 0, .12, "square", .09); tone(1320, .15, .28, "square", .09); }
+      tone(880, 0, .12, "sine", .12); tone(1320, .15, .3, "sine", .12);
     });
-    later(LEAD + 2650, () => {
+    later(2650, () => {
       el.classList.add("stamped");
       sparkle();
-      if (ctx) {
-        tone(170, .05, .25, "sine", .45, 40);
-        tone(90, .08, .18, "sine", .3, 30);
-      }
+      tone(170, .05, .25, "sine", .45, 40);
+      tone(90, .08, .18, "sine", .3, 30);
     });
-    if (!still) later(LEAD + 3300, flyAcross);
-    later(LEAD + (still ? 4200 : 6900), finish);
+    if (still) later(4200, finish);
+    else { later(3300, fly); later(3300 + 4500, finish); }
   });
   el.querySelector(".in-skip").addEventListener("click", finish);
   el.addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); });
