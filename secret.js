@@ -36,25 +36,50 @@
   const face = (x, y, s = 1, ink = "#4a2d5e") => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-8" cy="0" r="2.9" fill="${ink}"/><circle cx="8" cy="0" r="2.9" fill="${ink}"/><circle cx="-7" cy="-1" r=".9" fill="#fff"/><circle cx="9" cy="-1" r=".9" fill="#fff"/><path d="M-4 5q4 4 8 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="-15" cy="5" rx="4.6" ry="2.6" fill="#ff7fa6" opacity=".45"/><ellipse cx="15" cy="5" rx="4.6" ry="2.6" fill="#ff7fa6" opacity=".45"/></g>`;
   const gloss = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".55" filter="url(#blur3)"/>`;
   const starPts = () => { let p = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 19 : 40, a = -Math.PI / 2 + i * Math.PI / 5; p.push((50 + r * Math.cos(a)).toFixed(1) + "," + (54 + r * Math.sin(a)).toFixed(1)); } return p.join(" "); };
-  const shapeSVG = (g) => {
-    const c = g.color;
-    let body = "", f = "";
+  const shapeBody = (g, c) => {
     switch (g.shape) {
-      case "star": body = `<polygon points="${starPts()}" fill="${c}" stroke="${c}" stroke-width="12" stroke-linejoin="round"/>`; f = face(50, 58, .9) + gloss(38, 36, 7, 4); break;
-      case "heart": body = `<path d="M50 88C20 68 7 50 7 33C7 19 18 9 31 9c8 0 15 4 19 11c4-7 11-11 19-11c13 0 24 10 24 24c0 17-13 35-43 55z" fill="${c}"/>`; f = face(50, 44) + gloss(28, 24, 9, 5); break;
-      case "cloud": body = `<path d="M28 78C15 78 5 69 5 57C5 47 12 39 22 38C24 24 36 15 50 15C64 15 74 24 77 36C88 37 96 46 96 57C96 69 87 78 76 78Z" fill="${c}"/>`; f = face(50, 56) + gloss(40, 28, 9, 5); break;
-      case "puzzle": body = `<path d="M14 36H32C29 33 28 30 28 27C28 19 36 13 46 13S64 19 64 27C64 30 63 33 60 36H78V51C81 49 83 48 86 48C93 48 98 55 98 64S93 80 86 80C83 80 81 79 78 77V92H14Z" fill="${c}" stroke="${c}" stroke-width="8" stroke-linejoin="round"/>`; f = face(46, 64) + gloss(30, 44, 8, 4); break;
-      case "coin": body = `<circle cx="50" cy="52" r="40" fill="${c}"/><circle cx="50" cy="52" r="31" fill="none" stroke="#e99a5c" stroke-width="3" opacity=".55"/>`; f = face(50, 54) + gloss(34, 32, 9, 5); break;
-      case "flower": {
+      case "star": return `<polygon points="${starPts()}" fill="${c}" stroke="${c}" stroke-width="12" stroke-linejoin="round"/>`;
+      case "heart": return `<path d="M50 88C20 68 7 50 7 33C7 19 18 9 31 9c8 0 15 4 19 11c4-7 11-11 19-11c13 0 24 10 24 24c0 17-13 35-43 55z" fill="${c}"/>`;
+      case "cloud": return `<path d="M28 78C15 78 5 69 5 57C5 47 12 39 22 38C24 24 36 15 50 15C64 15 74 24 77 36C88 37 96 46 96 57C96 69 87 78 76 78Z" fill="${c}"/>`;
+      case "puzzle": return `<path d="M14 36H32C29 33 28 30 28 27C28 19 36 13 46 13S64 19 64 27C64 30 63 33 60 36H78V51C81 49 83 48 86 48C93 48 98 55 98 64S93 80 86 80C83 80 81 79 78 77V92H14Z" fill="${c}" stroke="${c}" stroke-width="8" stroke-linejoin="round"/>`;
+      case "coin": return `<circle cx="50" cy="52" r="40" fill="${c}"/>`;
+      default: {
         let p = "";
         for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 - Math.PI / 2; p += `<circle cx="${(50 + 26 * Math.cos(a)).toFixed(1)}" cy="${(52 + 26 * Math.sin(a)).toFixed(1)}" r="18" fill="${c}"/>`; }
-        body = p + `<circle cx="50" cy="52" r="17" fill="#fff0a3"/>`;
-        let st = "";
-        for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 - Math.PI / 2; st += `<circle cx="${(50 + 26 * Math.cos(a)).toFixed(1)}" cy="${(52 + 26 * Math.sin(a)).toFixed(1)}" r="11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 3" opacity=".75"/>`; }
-        f = st + face(50, 52, .62) + gloss(34, 24, 6, 3);
+        return p + `<circle cx="50" cy="52" r="17" fill="${c}"/>`;
       }
     }
-    return `<svg viewBox="-6 -6 112 112" aria-hidden="true"><g filter="url(#clay)">${body}</g>${f}</svg>`;
+  };
+  const FACE = { star: [50, 58, .9, 38, 36], heart: [50, 44, 1, 28, 24], cloud: [50, 56, 1, 40, 28], puzzle: [46, 64, 1, 30, 44], coin: [50, 54, 1, 34, 32], flower: [50, 52, .62, 34, 24] };
+  // jagged crack lines spreading from one point, drawn in three rounds
+  const crackSet = (cx, cy, n, len, seed) => {
+    let d = "";
+    for (let i = 0; i < n; i++) {
+      let a = seed + i * (Math.PI * 2 / n) + (Math.random() - .5) * .8, x = cx, y = cy, p = `M${x.toFixed(1)} ${y.toFixed(1)}`;
+      const steps = 4 + Math.floor(Math.random() * 3);
+      for (let k = 0; k < steps; k++) { a += (Math.random() - .5) * 1.1; const l = len / steps * (.7 + Math.random() * .6); x += Math.cos(a) * l; y += Math.sin(a) * l; p += `L${x.toFixed(1)} ${y.toFixed(1)}`; }
+      d += `<path class="ck" pathLength="1" d="${p}"/>`;
+    }
+    return d;
+  };
+  const shapeSVG = (g, idx) => {
+    const [fx, fy, fs, gx, gy] = FACE[g.shape], id = "wax" + idx;
+    let extra = "";
+    if (g.shape === "coin") extra = `<circle cx="50" cy="52" r="31" fill="none" stroke="#e99a5c" stroke-width="3" opacity=".55"/>`;
+    if (g.shape === "flower") {
+      extra = `<circle cx="50" cy="52" r="17" fill="#fff0a3"/>`;
+      for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 - Math.PI / 2; extra += `<circle cx="${(50 + 26 * Math.cos(a)).toFixed(1)}" cy="${(52 + 26 * Math.sin(a)).toFixed(1)}" r="11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 3" opacity=".75"/>`; }
+    }
+    const ox = fx + (Math.random() - .5) * 16, oy = fy - 14 + (Math.random() - .5) * 10;
+    const sheen = `<path d="M${gx - 14} ${gy + 10}Q${gx - 10} ${gy - 8} ${gx + 10} ${gy - 12}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".95"/><circle cx="${gx + 18}" cy="${gy - 12}" r="2.6" fill="#fff"/>`;
+    return `<svg viewBox="-6 -6 112 112" aria-hidden="true"><defs><clipPath id="${id}">${shapeBody(g, "#000")}</clipPath></defs>
+      <g filter="url(#clay)">${shapeBody(g, g.color)}</g>${extra}${face(fx, fy, fs)}
+      <g class="wax" clip-path="url(#${id})"><g opacity=".34">${shapeBody(g, "#ffffff")}</g>${sheen}</g>
+      <g class="cracks" clip-path="url(#${id})" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g class="st st1">${crackSet(ox, oy, 4, 34, Math.random() * 6)}</g>
+        <g class="st st2">${crackSet(ox + 10, oy + 14, 5, 40, Math.random() * 6)}</g>
+        <g class="st st3">${crackSet(fx - 12, fy + 6, 6, 46, Math.random() * 6)}</g>
+      </g></svg>`;
   };
 
   const BOWL = (() => {
@@ -83,56 +108,93 @@
       <path d="M44 35c-2-9 5-18 16-18c-2 6-5 11-9 15z" fill="#b9d6ff"/>
     </g>${face(50, 76, .8)}<g fill="#fff"><circle cx="30" cy="58" r="1.6"/><circle cx="66" cy="42" r="1.4"/><circle cx="72" cy="74" r="1.5"/></g></svg>`;
 
-  /* the unicorn, drawn in parts so each one can be touched */
+  /* the unicorn, drawn with horse proportions and in parts so each one can be touched */
   const unicornSVG = () => {
+    const P = (n) => n.toFixed(1);
     const fan = (n, x, y, a0, a1, len, w, cls, x2 = x, y2 = y) => {
       let s = "";
       for (let i = 0; i < n; i++) {
         const k = i / (n - 1), a = a0 + (a1 - a0) * k, rx = x + (x2 - x) * k, ry = y + (y2 - y) * k;
-        const L = len * (.55 + .45 * Math.sin(Math.PI * (.2 + .75 * k)));
-        const at = `translate(${rx.toFixed(1)} ${ry.toFixed(1)}) rotate(${a.toFixed(1)})`;
-        s += `<path class="${cls}" transform="${at}" d="M0 0C${(L * .3).toFixed(1)} ${-w} ${(L * .82).toFixed(1)} ${(-w * .7).toFixed(1)} ${L.toFixed(1)} 0C${(L * .82).toFixed(1)} ${(w * .45).toFixed(1)} ${(L * .3).toFixed(1)} ${(w * .8).toFixed(1)} 0 0Z"/><path class="u-shaft" transform="${at}" d="M4 0L${(L * .92).toFixed(1)} 0"/>`;
+        const L = len * (.5 + .5 * Math.sin(Math.PI * (.22 + .72 * k)));
+        const at = `translate(${P(rx)} ${P(ry)}) rotate(${P(a)})`;
+        s += `<path class="${cls}" transform="${at}" d="M0 0C${P(L * .3)} ${-w} ${P(L * .82)} ${P(-w * .7)} ${P(L)} 0C${P(L * .82)} ${P(w * .45)} ${P(L * .3)} ${P(w * .8)} 0 0Z"/><path class="u-shaft" transform="${at}" d="M4 0L${P(L * .92)} 0"/>`;
       }
       return s;
     };
+    // a tapered leg: centre points with half widths, outlined both sides
+    const leg = (pts, fill) => {
+      const L = [], R = [];
+      pts.forEach((p, i) => {
+        const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+        let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+        L.push([p[0] - dy * p[2], p[1] + dx * p[2]]); R.push([p[0] + dy * p[2], p[1] - dx * p[2]]);
+      });
+      // round every corner with quadratic curves so the outline reads as one smooth limb
+      const all = L.concat(R.reverse()), mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+      let d = `M${P(mid(all[all.length - 1], all[0])[0])} ${P(mid(all[all.length - 1], all[0])[1])}`;
+      all.forEach((p, i) => { const m = mid(p, all[(i + 1) % all.length]); d += `Q${P(p[0])} ${P(p[1])} ${P(m[0])} ${P(m[1])}`; });
+      return `<path d="${d}Z" fill="${fill}"/>`;
+    };
+    const hoof = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-8 -7H8L10 5H-10Z" fill="#d8a648" stroke="#d8a648" stroke-width="3" stroke-linejoin="round"/><path d="M-6 -5H2" stroke="#ffe9b0" stroke-width="2" stroke-linecap="round"/><path d="M-9 -9Q-4 -16 0 -9Q4 -16 9 -9" fill="#fff" opacity=".9"/></g>`;
     const bez = (p0, p1, p2, p3, t) => { const m = 1 - t; return [0, 1].map((k) => m * m * m * p0[k] + 3 * m * m * t * p1[k] + 3 * m * t * t * p2[k] + t * t * t * p3[k]); };
-    const cols = ["#ffd3e9", "#f6c8ff", "#dccbff", "#c9d9ff", "#c4efff", "#fff1c9", "#ffd3e9", "#e6ccff"];
-    let mane = "", tail = "";
-    for (let i = 0; i < 8; i++) {
-      const [x, y] = bez([168, 78], [184, 62], [196, 44], [212, 32], .08 + i * .12), ex = x - 40 - i * 3, ey = y + 16 + i * 2;
-      mane += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}C${(x - 10).toFixed(1)} ${(y - 12).toFixed(1)} ${(x - 26).toFixed(1)} ${(y + 12).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="${cols[i]}"/>`;
+    const cols = ["#ffc9e2", "#f3c6ff", "#d9ccff", "#c6dcff", "#c2f0ff", "#c9f5df", "#fff1c4", "#ffd9c4"];
+    let mane = "", sheen = "", tail = "", tsheen = "";
+    for (let i = 0; i < 16; i++) {
+      const [x, y] = bez([299, 50], [288, 62], [270, 84], [252, 106], i / 15), w = (Math.random() - .5) * 8;
+      const d = `M${P(x)} ${P(y)}C${P(x - 16)} ${P(y + 8 + w)} ${P(x - 2)} ${P(y + 30)} ${P(x - 18 - i * .6)} ${P(y + 46 + i * .8)}S${P(x - 26)} ${P(y + 72)} ${P(x - 36 - i)} ${P(y + 78 + i)}`;
+      mane += `<path d="${d}" stroke="${cols[i % cols.length]}"/>`;
+      if (i % 3 === 0) sheen += `<path d="${d}"/>`;
     }
-    for (let i = 0; i < 7; i++) tail += `<path d="M72 ${86 + i * 3}C46 ${74 + i * 5} 30 ${98 + i * 4} ${4 + i * 2} ${84 + i * 9}" stroke="${cols[i]}"/>`;
-    return `<svg class="uni" viewBox="-10 -60 310 220" role="img" aria-label="A unicorn made from the recipe">
+    for (let i = 0; i < 15; i++) {
+      const d = `M102 ${124 + i * .8}C${78 - i} ${110 + i} ${56 - i} ${150 + i * 2} ${62 - i * 1.5} ${196 + i * 3}S${66 - i * 2} ${252 + i * 2} ${44 + i * 2.2} ${284 + i * .5}`;
+      tail += `<path d="${d}" stroke="${cols[i % cols.length]}"/>`;
+      if (i % 3 === 1) tsheen += `<path d="${d}"/>`;
+    }
+    const BODY = "M120 118C150 112 190 132 225 124C240 120 246 112 252 108C266 92 282 70 298 52C304 44 316 42 322 48C336 64 352 86 364 104C370 112 366 122 356 123C346 124 336 118 326 110C320 106 316 104 314 104C306 124 298 146 290 166C288 180 280 194 266 200C230 206 180 206 150 200C130 198 112 186 100 172C88 160 86 134 100 124C106 120 112 119 120 118Z";
+    return `<svg class="uni" viewBox="20 -40 380 350" role="img" aria-label="A unicorn made from the recipe">
       <defs>
-        <linearGradient id="u-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6f0ff"/><stop offset="1" stop-color="#dccff5"/></linearGradient>
-        <linearGradient id="u-feather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3ecff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-        <linearGradient id="u-far" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbbbe8"/><stop offset="1" stop-color="#e4daf7"/></linearGradient>
-        <linearGradient id="u-horn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e9a83a"/><stop offset=".55" stop-color="#ffd96b"/><stop offset="1" stop-color="#fff6d2"/></linearGradient>
+        <linearGradient id="u-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f7f2ff"/><stop offset="1" stop-color="#ddd0f6"/></linearGradient>
+        <linearGradient id="u-feather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe6ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+        <linearGradient id="u-far" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8b7e8"/><stop offset="1" stop-color="#e2d8f7"/></linearGradient>
+        <linearGradient id="u-horn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e3a03a"/><stop offset=".5" stop-color="#ffd76a"/><stop offset="1" stop-color="#fff7d6"/></linearGradient>
+        <clipPath id="u-clip"><path d="${BODY}"/></clipPath>
+        <filter id="u-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
       </defs>
-      <g class="p p-wing" data-part="wings"><g class="u-flap far">${fan(9, 158, 78, -168, -112, 100, 10, "u-ffar", 140, 38)}</g></g>
-      <g class="p p-legs" data-part="hooves" filter="url(#claySoft)">
-        <path d="M184 114L200 130L188 144M86 112L64 120L40 118" fill="none" stroke="#d3c4ee" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-        <ellipse cx="187" cy="146" rx="6.5" ry="5" fill="#e0b04e"/><ellipse cx="37" cy="118" rx="5" ry="6.5" fill="#e0b04e"/>
+      <ellipse cx="200" cy="300" rx="130" ry="9" fill="rgba(110,70,150,.16)"/>
+      <g class="p p-wing" data-part="wings"><g class="u-flap far">${fan(10, 240, 112, -170, -110, 150, 12, "u-ffar", 214, 58)}</g></g>
+      <g class="p p-legs" data-part="hooves">
+        ${leg([[260, 170, 16], [262, 206, 11], [262, 238, 8.5], [262, 250, 7.5], [263, 278, 5.2], [264, 292, 5.6]], "#d9cdf2")}${hoof(264, 297)}
+        ${leg([[124, 150, 24], [118, 196, 15], [104, 236, 8], [100, 248, 7.5], [106, 278, 5.2], [108, 292, 5.6]], "#d9cdf2")}${hoof(108, 296)}
       </g>
-      <g class="p p-tail" data-part="tail"><g class="tail-in" fill="none" stroke-linecap="round" stroke-width="7">${tail}</g></g>
+      <g class="p p-tail" data-part="tail"><g class="tail-in"><g fill="none" stroke-linecap="round" stroke-width="6">${tail}</g><g fill="none" stroke="#fff" stroke-width="1.3" opacity=".7">${tsheen}</g></g></g>
       <g class="p p-body" data-part="body">
-        <g filter="url(#claySoft)"><path fill="url(#u-body)" d="M74 84C100 72 150 72 168 78C184 62 196 44 212 32C218 26 228 26 234 30C244 38 252 48 258 56C260 62 256 68 250 68C242 68 236 64 230 60C224 64 216 76 208 90C204 100 200 108 192 114C170 122 120 124 96 118C84 116 72 108 68 98C66 90 68 86 74 84Z"/>
-        <path d="M222 28L215 9L230 25Z" fill="#efe6ff"/></g>
-        <g fill="#fff" opacity=".6"><ellipse cx="176" cy="96" rx="13" ry="8"/><ellipse cx="90" cy="96" rx="14" ry="9"/></g>
-        <path d="M232 41C235 37 240 37 243 40C240 43 235 44 232 41Z" fill="#2b2260"/><circle cx="239.5" cy="39.5" r="1.2" fill="#fff"/>
-        <ellipse cx="244" cy="50" rx="6" ry="3.4" fill="#ff8fb4" opacity=".4"/>
-        <path d="M249 58C251 56 254 57 254 59" fill="none" stroke="#9a86c9" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M243 64C246 66 250 66 252 64" fill="none" stroke="#a48fd6" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M296 50L290 24L306 44Z" fill="#e6dcf8"/>
+        <path d="${BODY}" fill="url(#u-body)" stroke="#c9b8ee" stroke-width="1.2"/>
+        <g clip-path="url(#u-clip)" filter="url(#u-blur)">
+          <ellipse cx="268" cy="160" rx="26" ry="38" fill="#b7a2e6" opacity=".38"/>
+          <ellipse cx="130" cy="152" rx="34" ry="36" fill="#b7a2e6" opacity=".32"/>
+          <ellipse cx="205" cy="208" rx="90" ry="16" fill="#a993df" opacity=".45"/>
+          <ellipse cx="302" cy="122" rx="12" ry="30" fill="#b7a2e6" opacity=".3"/>
+          <ellipse cx="322" cy="94" rx="14" ry="10" fill="#b7a2e6" opacity=".3"/>
+          <ellipse cx="190" cy="128" rx="62" ry="7" fill="#fff"/>
+          <ellipse cx="116" cy="128" rx="18" ry="7" fill="#fff"/>
+          <ellipse cx="276" cy="88" rx="8" ry="22" fill="#fff" transform="rotate(40 276 88)"/>
+        </g>
+        <path d="M304 46L300 20L314 42Z" fill="#f3ecff" stroke="#c9b8ee" stroke-width="1"/><path d="M304 42L302 27L310 40Z" fill="#ffc9df"/>
+        <path d="M318 70C322 65 330 65 334 69C330 73 322 74 318 70Z" fill="#2b2260"/><circle cx="329" cy="68.5" r="1.3" fill="#fff"/>
+        <path d="M319 67L315 63M322 65L320 60M326 64L326 59" stroke="#2b2260" stroke-width="1" stroke-linecap="round"/>
+        <ellipse cx="338" cy="90" rx="7" ry="4" fill="#ff8fb4" opacity=".35"/>
+        <path d="M352 104C356 102 360 105 359 109" fill="none" stroke="#9a86c9" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M341 118C346 120 351 120 355 118" fill="none" stroke="#a48fd6" stroke-width="1.4" stroke-linecap="round"/>
       </g>
-      <g class="p p-legs" data-part="hooves" filter="url(#claySoft)">
-        <path d="M194 110L214 124L206 142M100 114L80 130L54 134" fill="none" stroke="#f6f1ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-        <ellipse cx="205" cy="145" rx="7" ry="5" fill="#e7b955"/><ellipse cx="50" cy="134" rx="5" ry="7" fill="#e7b955"/>
+      <g class="p p-legs" data-part="hooves">
+        ${leg([[146, 150, 27], [142, 198, 16], [128, 238, 8.5], [126, 250, 8], [131, 278, 5.6], [134, 292, 6]], "#f3eefc")}${hoof(134, 297)}
+        ${leg([[274, 168, 17], [284, 204, 11], [298, 230, 8.5], [300, 238, 8], [289, 258, 5.6], [296, 272, 6]], "#f3eefc")}${hoof(298, 279, -28)}
       </g>
-      <g class="p p-horn" data-part="horn"><path d="M228 29L240 29L256 -16Z" fill="url(#u-horn)" stroke="#d99a2b" stroke-width=".8"/>
-        <g stroke="#cf8f24" stroke-width="1" opacity=".6" fill="none"><path d="M231 21L242 24"/><path d="M234 12L245 15"/><path d="M237 3L248 6"/><path d="M241 -6L250 -3"/></g></g>
-      <g class="p p-mane" data-part="mane"><g class="mane-in" fill="none" stroke-linecap="round" stroke-width="6">${mane}<path d="M226 30C232 34 230 42 236 44" stroke="#f6c8ff" stroke-width="4"/></g></g>
-      <g class="p p-wing" data-part="wings"><g class="u-flap">${fan(11, 152, 82, -178, -118, 118, 11, "u-feat", 126, 30)}${fan(8, 154, 84, -175, -128, 50, 10, "u-cov", 136, 52)}</g></g>
+      <g class="p p-horn" data-part="horn"><path d="M311 47L324 51L346 -6Z" fill="url(#u-horn)" stroke="#d29328" stroke-width=".9" stroke-linejoin="round"/>
+        <g stroke="#c98722" stroke-width="1.1" opacity=".55" fill="none"><path d="M314 40L326 45"/><path d="M318 30L330 35"/><path d="M322 20L333 25"/><path d="M327 10L336 14"/><path d="M332 1L340 4"/></g></g>
+      <g class="p p-mane" data-part="mane"><g class="mane-in"><g fill="none" stroke-linecap="round" stroke-width="5">${mane}<path d="M300 48C310 52 312 60 320 64M302 50C308 58 306 64 314 70" stroke="#f3c6ff" stroke-width="4"/></g><g fill="none" stroke="#fff" stroke-width="1.2" opacity=".7">${sheen}</g></g></g>
+      <g class="p p-wing" data-part="wings"><g class="u-flap">${fan(12, 228, 122, -176, -112, 168, 13, "u-feat", 196, 64)}${fan(9, 230, 124, -174, -124, 74, 12, "u-cov", 206, 84)}</g></g>
     </svg>`;
   };
 
@@ -193,6 +255,15 @@
   const bell = (f, at = 0, vol = .06) => { osc(at, 1.8, f, { vol, attack: .004, wet: .5 }); osc(at, .9, f * 2, { vol: vol * .22, attack: .003, wet: .5 }); osc(at, .45, f * 3.01, { vol: vol * .07, wet: .5 }); };
   const S = {
     squish() { noise(0, .3, { type: "lowpass", f: 1500, f2: 240, q: 7, vol: .34, attack: .03, wet: .04 }); osc(0, .22, 220, { f2: 92, vol: .07, wet: 0 }); noise(.06, .14, { f: 650, f2: 280, q: 3, vol: .12, wet: 0 }); },
+    crackle(n, dur, vol) {
+      for (let i = 0; i < n; i++) { const at = Math.pow(Math.random(), 1.6) * dur; noise(at, .005 + Math.random() * .02, { f: 2400 + Math.random() * 5600, q: 1.2 + Math.random() * 2, vol: (.08 + Math.random() * .3) * vol * (1 - at / dur * .5), attack: .001, wet: .06 }); }
+      noise(0, .06, { type: "lowpass", f: 1100, f2: 400, vol: .18 * vol, wet: .05 });
+    },
+    shatter() {
+      this.crackle(40, .9, 1.15);
+      osc(0, .18, 160, { f2: 60, vol: .16, wet: 0 });
+      for (let i = 0; i < 6; i++) osc(.05 + Math.random() * .4, .12, 3000 + Math.random() * 3000, { vol: .03, wet: .3 });
+    },
     crack() {
       noise(0, .1, { type: "lowpass", f: 900, f2: 300, vol: .32, wet: .08 }); osc(0, .16, 150, { f2: 55, vol: .2, wet: 0 });
       for (let i = 0; i < 36; i++) { const at = .03 + Math.pow(Math.random(), 1.7) * 1; noise(at, .006 + Math.random() * .022, { f: 2200 + Math.random() * 5600, q: 1.2 + Math.random() * 2, vol: (.08 + Math.random() * .3) * (1 - at * .55), attack: .001, wet: .06 }); }
@@ -207,48 +278,21 @@
     plop() { osc(0, .22, 440, { f2: 110, vol: .26, wet: .1 }); osc(.14, .08, 520, { f2: 900, vol: .08, wet: .1 }); noise(0, .08, { type: "lowpass", f: 700, vol: .12, wet: 0 }); },
     sparkle() { [96, 100, 103, 108].forEach((m, i) => bell(mf(m), .05 + i * .06, .035)); }
   };
-  const play = (name) => { if (audio()) S[name](); };
+  const play = (name, ...a) => { if (audio()) S[name](...a); };
 
-  /* gentle music box waltz, written for this page */
-  const MEL = [[76, 1], [79, 1], [84, 1], [83, 2], [79, 1], [81, 1], [84, 1], [88, 1], [86, 3], [77, 1], [81, 1], [86, 1], [84, 2], [81, 1], [79, 1], [83, 1], [86, 1], [84, 3]];
-  const BASS = [[48, 52, 55], [43, 47, 50], [45, 48, 52], [43, 47, 50], [41, 45, 48], [41, 45, 48], [43, 47, 50], [48, 52, 55]];
-  const BEAT = .36, LOOP = BASS.length * 3 * BEAT;
-  let musicOn = false, loopGain = null, loopTimer = 0;
-  const box = (f, t, vol, g, dur = 1.6) => {
-    [[1, 1, dur], [2, .3, dur * .5], [3.003, .1, .3]].forEach(([m, v, d]) => {
-      const x = ctx.createOscillator(), e = ctx.createGain();
-      x.frequency.value = f * m; env(e, t, vol * v, .004, d);
-      x.connect(e).connect(g); x.start(t); x.stop(t + d + .05);
-    });
+  /* music: Mrs Magic (Strings Version) by Strawberry Guy, from his official YouTube channel */
+  const SONG = "r22AG0WKV1M";
+  const musicBtn = $("#music"), songBox = $("#song"), songFrame = $("#songFrame");
+  let songOn = false;
+  const setMusicBtn = () => { musicBtn.textContent = songOn ? "Pause music" : "Play music"; musicBtn.setAttribute("aria-pressed", songOn); };
+  const yt = (func) => { const f = songFrame.querySelector("iframe"); if (f) f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*"); };
+  const startSong = () => {
+    songOn = true;
+    songFrame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${SONG}?autoplay=1&enablejsapi=1&playsinline=1&rel=0&loop=1&playlist=${SONG}" title="Strawberry Guy, Mrs Magic (Strings Version)" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    songBox.hidden = false; setMusicBtn();
   };
-  const playLoop = (start) => {
-    if (!musicOn) return;
-    const g = ctx.createGain(); g.connect(musicBus); loopGain = g;
-    let b = 0;
-    MEL.forEach(([m, l]) => { box(mf(m), start + b * BEAT, .085, g); b += l; });
-    BASS.forEach((ch, i) => { const t = start + i * 3 * BEAT; box(mf(ch[0]), t, .07, g, 2.2); box(mf(ch[1] + 12), t + BEAT, .028, g); box(mf(ch[2] + 12), t + 2 * BEAT, .028, g); });
-    [96, 100, 103, 100].forEach((m, i) => box(mf(m), start + ((i * 2 + 1) * 3 + 2.5) * BEAT, .018, g, 1));
-    loopTimer = setTimeout(() => playLoop(start + LOOP), Math.max(0, (start + LOOP - ctx.currentTime - .4) * 1000));
-  };
-  const musicBtn = $("#music");
-  const setMusicBtn = () => { musicBtn.textContent = musicOn ? "Music on" : "Music off"; musicBtn.setAttribute("aria-pressed", musicOn); };
-  const startMusic = () => {
-    if (!audio() || musicOn) return;
-    musicOn = true;
-    const t = ctx.currentTime;
-    musicBus.gain.cancelScheduledValues(t); musicBus.gain.setValueAtTime(.0001, t); musicBus.gain.exponentialRampToValueAtTime(.9, t + 1.5);
-    playLoop(t + .1); setMusicBtn();
-  };
-  const stopMusic = () => {
-    musicOn = false; clearTimeout(loopTimer);
-    if (ctx) {
-      const t = ctx.currentTime, g = loopGain;
-      musicBus.gain.cancelScheduledValues(t); musicBus.gain.setValueAtTime(musicBus.gain.value, t); musicBus.gain.linearRampToValueAtTime(.0001, t + .5);
-      setTimeout(() => { try { g && g.disconnect(); } catch (e) {} }, 600);
-    }
-    setMusicBtn();
-  };
-  musicBtn.addEventListener("click", () => (musicOn ? stopMusic() : startMusic()));
+  const stopSong = () => { songOn = false; songFrame.innerHTML = ""; songBox.hidden = true; setMusicBtn(); };
+  musicBtn.addEventListener("click", () => { if (!songFrame.querySelector("iframe")) return startSong(); songOn = !songOn; yt(songOn ? "playVideo" : "pauseVideo"); setMusicBtn(); });
 
   /* ---------- effects canvas ---------- */
   const fx = $("#fx"), fg = fx.getContext("2d");
@@ -320,7 +364,7 @@
   let added = 0, state = "mixing";
 
   const makeShelf = (el, list, offset) => {
-    el.innerHTML = list.map((g, i) => `<li><button type="button" class="ing" data-i="${i + offset}" style="--d:${(-(i + offset) * .6).toFixed(1)}s" aria-label="${g.amt} ${g.name}. Press Enter to add it to the bowl.">${shapeSVG(g)}<span class="amt">${g.amt}</span><span class="nm">${g.name}</span></button></li>`).join("");
+    el.innerHTML = list.map((g, i) => `<li><button type="button" class="ing" data-i="${i + offset}" style="--d:${(-(i + offset) * .6).toFixed(1)}s" aria-label="${g.amt} ${g.name}. Press Enter to crack the wax, and keep pressing to add it to the bowl.">${shapeSVG(g, i + offset)}<span class="amt">${g.amt}</span><span class="nm">${g.name}</span></button></li>`).join("");
   };
   const buildShelves = () => { makeShelf($("#shelfL"), ING.slice(0, 3), 0); makeShelf($("#shelfR"), ING.slice(3), 3); wire(); };
 
@@ -341,7 +385,7 @@
     setTimeout(() => {
       btn.closest("li").classList.add("done");
       btn.style.visibility = "hidden";
-      play("crack");
+      play("plop"); play("crackle", 8, .25, .5);
       bowlEl.classList.remove("wobble"); void bowlEl.offsetWidth; bowlEl.classList.add("wobble");
       const x = 60 + Math.random() * 180, rx = 20 + Math.random() * 16;
       mixEl().insertAdjacentHTML("beforeend", `<ellipse class="blob" cx="${x.toFixed(0)}" cy="${(86 + Math.random() * 8).toFixed(0)}" rx="${rx.toFixed(0)}" ry="${(8 + Math.random() * 5).toFixed(0)}" fill="${g.color}"/>`);
@@ -356,6 +400,24 @@
     }, 480);
   };
 
+  const flakes = (btn, x, y, n) => {
+    const li = btn.closest("li"), r = li.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+      const f = document.createElement("span"), a = Math.random() * 6.28, d = 40 + Math.random() * 60;
+      const pts = Array.from({ length: 4 }, () => `${Math.round(Math.random() * 100)}% ${Math.round(Math.random() * 100)}%`).join(",");
+      f.className = "flake";
+      f.style.cssText = `left:${x - r.left}px;top:${y - r.top}px;--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d * .6 + 40}px;--r:${Math.round((Math.random() - .5) * 400)}deg;width:${6 + Math.random() * 9}px;height:${6 + Math.random() * 9}px;clip-path:polygon(${pts})`;
+      li.appendChild(f); setTimeout(() => f.remove(), 950);
+    }
+  };
+  const crackWax = (btn, x, y) => {
+    const lvl = +(btn.dataset.crack || 0);
+    if (lvl >= 3) { play("squish"); return; }
+    btn.dataset.crack = lvl + 1;
+    if (lvl === 0) play("crackle", 16, .4, .8);
+    if (lvl === 1) { play("crackle", 26, .55, 1); flakes(btn, x, y, 6); }
+    if (lvl === 2) { play("shatter"); flakes(btn, x, y, 16); }
+  };
   let drag = null;
   const wire = () => {
     document.querySelectorAll(".ing").forEach((btn) => {
@@ -363,7 +425,7 @@
         if (btn.disabled || state !== "mixing" || (e.button && e.button !== 0)) return;
         audio();
         btn.setPointerCapture(e.pointerId);
-        squish(btn); play("squish");
+        squish(btn); crackWax(btn, e.clientX, e.clientY);
         btn.classList.remove("back");
         drag = { btn, id: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false };
       });
@@ -386,7 +448,13 @@
       btn.addEventListener("pointerup", end);
       btn.addEventListener("pointercancel", end);
       // keyboard: Enter or Space adds it to the bowl
-      btn.addEventListener("click", (e) => { if (e.detail === 0) { audio(); squish(btn); play("squish"); setTimeout(() => addToBowl(btn), 300); } });
+      btn.addEventListener("click", (e) => {
+        if (e.detail !== 0) return;
+        audio(); squish(btn);
+        const r = btn.getBoundingClientRect();
+        crackWax(btn, r.left + r.width / 2, r.top + r.height / 3);
+        if (+btn.dataset.crack >= 3) setTimeout(() => addToBowl(btn), 400);
+      });
     });
   };
 
@@ -408,7 +476,7 @@
       document.body.classList.add("party");
       confetti();
       play("sparkle");
-      startMusic();
+      startSong();
       uniFloat.querySelector(".uni").addEventListener("click", (e) => {
         const g = e.target.closest("[data-part]");
         if (g) poke(g.dataset.part, e.clientX, e.clientY);
@@ -475,7 +543,7 @@
   });
 
   $("#again").addEventListener("click", () => {
-    stopMusic();
+    stopSong();
     state = "mixing"; added = 0; busy = false;
     stage.classList.remove("reveal");
     uniSec.hidden = true; factEl.hidden = true;
@@ -485,7 +553,7 @@
     mixEl().innerHTML = "";
     countEl.textContent = `0 of ${ING.length} added`;
     captionEl.textContent = "";
-    howEl.textContent = "Press an ingredient to squish it, then drag it into the bowl.";
+    howEl.textContent = "Press an ingredient to crack its wax coat, then drag it into the bowl.";
     buildShelves();
     window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
   });
