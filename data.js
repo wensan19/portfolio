@@ -40,8 +40,6 @@ const SITE = {
       summary: "A payment check that asks whether the evidence supports the reason for paying, before money moves.", stack: ["React", "FastAPI", "Python"], links: [] },
     { name: "Mandarin Meadow", type: "Personal", img: "meadow", tag: "Personal project",
       summary: "A browser based 3D game that teaches children Mandarin through exploring, writing and pronunciation.", stack: ["React Three Fiber", "Vite"], links: [["GitHub", GH + "/mandarin-meadow"]] },
-    { name: "Aven", type: "Personal", cover: "aven", tag: "Personal project",
-      summary: "A social money tracker with private finance records, public profiles, targets and live stock prices.", stack: ["React", "Supabase", "Node.js", "Recharts"], links: [["GitHub", GH + "/Aven"]] },
     { name: "Crane Leasing Platform", type: "Industry", cover: "crane", tag: "Project INC, team member, client: Hiap Heng",
       summary: "A web platform that matches clients to real crane inventory with live availability and pricing.", stack: ["Python", "Flask", "REST API"], links: [] },
     { name: "Operation Management Dashboard", type: "Coursework", cover: "dashboard", tag: "Data visualisation, group project",
