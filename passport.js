@@ -148,8 +148,9 @@ put("edu", SITE.education.map((x) => `<li><p class="when">${x.when}</p><h3>${esc
 put("skills", SITE.skills.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join(""));
 put("ach", SITE.achievements.map((a) => `<article class="opens">${media({ ...a, name: a.title })}<div><p class="when">${a.when}</p><h3>${a.title}</h3><p>${a.text}</p><p class="links"><button type="button" class="more-link" data-project="${esc(a.project)}">View project</button></p></div></article>`).join(""));
 const cert = (c, i) => `<a href="assets/img/${c.img}.webp" data-cert="${i}">${pic(c.img, c.title + " certificate")}<span>${esc(c.title)}</span></a>`;
-const dcLink = ([title, id]) => `<li><a href="https://www.datacamp.com/statement-of-accomplishment/course/${id}" target="_blank" rel="noopener">${esc(title)}</a></li>`;
-put("datacamp", SITE.datacamp.map((g) => `<div><h4>${esc(g.group)}</h4><ul>${g.items.map(dcLink).join("")}</ul></div>`).join(""));
+const dcItem = ([title]) => `<li>${esc(title)}</li>`;
+put("datacamp", SITE.datacamp.map((g) => `<div><h4>${esc(g.group)}</h4><ul>${g.items.map(dcItem).join("")}</ul></div>`).join(""));
+certCarousel(document.querySelector("#dc-carousel"));
 put("certs", SITE.certificates.map(cert).join(""));
 if ($("#dc-count")) $("#dc-count").textContent = SITE.datacamp.reduce((n, g) => n + g.items.length, 0) + " courses";
 put("com", SITE.community.map((c, i) => `<article class="opens">${c.img ? `<div class="shot ${c.fit || ""}">${pic(c.img, c.title)}</div>` : ""}<div><p class="when">${c.when}</p><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p><p class="links"><button type="button" class="more-link" data-com="${i}">View<span class="sr"> ${esc(c.title)}</span></button></p></div></article>`).join(""));
