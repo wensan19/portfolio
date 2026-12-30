@@ -12,7 +12,7 @@
     { amt: "A pinch of", name: "Wanderlust", color: "#ffc6da", shape: "castle", line: "I have visited 21 countries so far." },
     { amt: "A scoop of", name: "Problem solving", color: "#c9b3f5", shape: "laptop", line: "I like starting from a real problem, often a personal one, and building something that helps." },
     { amt: "A dash of", name: "Business sense", color: "#ffd08a", shape: "sprinkles", line: "My minor in Business helps me think about who a tool is for and whether it is worth building." },
-    { amt: "A sprinkle of", name: "Creativity", color: "#cdb6ff", shape: "yarn", line: "Crochet flowers, vlogging and design work keep my creative side busy." }
+    { amt: "A sprinkle of", name: "Creativity", color: "#cdb6ff", shape: "lamb", line: "Crochet flowers, vlogging and design work keep my creative side busy." }
   ];
   const FACTS = [
     "I have visited 21 countries.",
@@ -46,21 +46,7 @@
     castle: pic("castle", 34, 60, 48, 56),
     laptop: pic("laptop", 42, 26, 58, 42),
     sprinkles: pic("sprinkles", 38, 36, 50, 50),
-    yarn: () => {
-      const arcs = (r, n, dy, c) => { let o = ""; for (let i = 0; i < n; i++) o += `<path d="M-40 ${dy + i * 7}Q0 ${dy + i * 7 - 20} 40 ${dy + i * 7}" transform="translate(44 58) rotate(${r})" stroke="${c}"/>`; return o; };
-      let fl = "";
-      for (let i = 0; i < 5; i++) fl += `<path d="M0 0C-9 -5 -8 -17 0 -17S9 -5 0 0Z" transform="translate(77 28) rotate(${i * 72})" fill="url(#gPet)" stroke="#e48fae" stroke-width="1"/>`;
-      const ball = `<circle cx="44" cy="58" r="35"/>`;
-      return { gx: 30, gy: 40, cx: 42, cy: 52,
-        defs: `<radialGradient id="gYarn" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#f6efff"/><stop offset=".5" stop-color="#d6c2fb"/><stop offset="1" stop-color="#ab8de0"/></radialGradient><radialGradient id="gPet" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#f58fb5"/><stop offset="1" stop-color="#fff0f6"/></radialGradient><linearGradient id="gHook" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffeec2"/><stop offset="1" stop-color="#eebf74"/></linearGradient><clipPath id="yb">${ball}</clipPath><clipPath id="yb2"><path d="M8 58L44 58L80 20V96H20Z"/></clipPath>`,
-        art: `<g transform="rotate(-38 44 58)"><path d="M41 -4C41 -9 49 -9 49 -3C49 0 46 1 46 4L47.500 98Q45 101 42.500 98L42 8Q45 4 45 0Q44 -3 41 -4Z" fill="url(#gHook)" stroke="#c98f4b" stroke-width="1"/></g>
-          <path d="M66 84C78 98 90 86 97 94" fill="none" stroke="#9b7cd4" stroke-width="4.6" stroke-linecap="round"/><path d="M66 84C78 98 90 86 97 94" fill="none" stroke="#cfb9f8" stroke-width="2.800" stroke-linecap="round"/>
-          <circle cx="44" cy="58" r="35" fill="url(#gYarn)" stroke="#9b7cd4" stroke-width="1.300"/>
-          <g clip-path="url(#yb)" fill="none" stroke-width="1.500" opacity=".75">${arcs(-35, 8, -22, "#a384dc")}<g clip-path="url(#yb2)"><path d="M8 58L44 58L80 20V96H20Z" fill="url(#gYarn)"/>${arcs(48, 9, -24, "#9b7cd4")}</g></g>
-          <ellipse cx="32" cy="38" rx="11" ry="6" fill="#fff" opacity=".6" transform="rotate(-32 32 38)" filter="url(#blur3)"/>
-          ${fl}<circle cx="77" cy="28" r="4.500" fill="#ffe08a" stroke="#e0a94e" stroke-width="1"/>`,
-        sil: ball };
-    }
+    lamb: pic("lamb", 40, 24, 52, 58)
   };
   // jagged crack lines spreading from one point, drawn in three rounds
   const crackSet = (cx, cy, n, len, seed) => {
@@ -75,7 +61,7 @@
   };
   const shapeSVG = (g, idx) => {
     const ic = ICON[g.shape](), id = "wax" + idx, sx = ic.gx, sy = ic.gy;
-    const sheen = `<path d="M${sx - 10} ${sy + 12}Q${sx - 8} ${sy - 4} ${sx + 10} ${sy - 9}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".95"/><circle cx="${sx + 17}" cy="${sy - 10}" r="2.6" fill="#fff"/>`;
+const sheen = `<ellipse cx="${sx - 4}" cy="${sy - 6}" rx="17" ry="9" transform="rotate(-32 ${sx} ${sy})" fill="#fff" opacity=".6" filter="url(#blur3)"/>`;
     return `<svg viewBox="-6 -10 112 116" aria-hidden="true"><defs>${ic.defs}<mask id="${id}" style="mask-type:alpha">${ic.sil}</mask></defs>
       ${ic.art}
       <g class="wax" mask="url(#${id})"><rect x="-10" y="-10" width="120" height="120" fill="#fff" opacity=".22"/>${sheen}</g>
@@ -105,91 +91,21 @@
       <path d="M44 35c-2-9 5-18 16-18c-2 6-5 11-9 15z" fill="#b9d6ff"/>
     </g>${face(50, 76, .8)}<g fill="#fff"><circle cx="30" cy="58" r="1.6"/><circle cx="66" cy="42" r="1.4"/><circle cx="72" cy="74" r="1.5"/></g></svg>`;
 
-  /* the unicorn: smooth filled shapes, lit like a soft sculpture, in parts that can be touched */
+  /* the unicorn: a rendered scene in three layers (mane and tail move on their own) with invisible touch areas on top */
   const unicornSVG = () => {
-    const P = (n) => n.toFixed(1), rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
-    // a tapered lock of hair (or blade of grass) along a curve
-    const lock = (p, w, fill, op = 1) => {
-      const L = [], Q = [];
-      for (let i = 0; i <= 16; i++) {
-        const t = i / 16, m = 1 - t;
-        const at = (k) => m * m * m * p[0][k] + 3 * m * m * t * p[1][k] + 3 * m * t * t * p[2][k] + t * t * t * p[3][k];
-        const dv = (k) => m * m * (p[1][k] - p[0][k]) + 2 * m * t * (p[2][k] - p[1][k]) + t * t * (p[3][k] - p[2][k]);
-        const dx = dv(0), dy = dv(1), l = Math.hypot(dx, dy) || 1, r = w * (.35 + .65 * Math.sin(Math.PI * Math.min(1, t * 1.25 + .2))) * Math.pow(m, .45) + .15;
-        L.push(P(at(0) - dy / l * r) + " " + P(at(1) + dx / l * r)); Q.push(P(at(0) + dy / l * r) + " " + P(at(1) - dx / l * r));
-      }
-      return `<path d="M${L.concat(Q.reverse()).join("L")}Z" fill="${fill}" opacity="${op}"/>`;
-    };
-    const HAIR = ["#ffffff", "#fbf7ff", "#f1eafa", "#fff8f4", "#e9e0f5"];
-    let tail = "", mane = "", grass = "", back = "", front = "";
-    for (let i = 0; i < 13; i++) {
-      const y = 176 + i * 1.9, e = i * 1.5;
-      tail += lock([[98, y], [66 - e, y - 6 + e], [60 - e, 212 + e], [14 + i * 3.4, 220 + (i % 5) * 4]], rnd(4, 6.5), HAIR[i % 5]);
-    }
-    const crest = (t) => { const m = 1 - t, q = [[290, 72], [264, 84], [254, 122], [232, 141]]; return [0, 1].map((k) => m * m * m * q[0][k] + 3 * m * m * t * q[1][k] + 3 * m * t * t * q[2][k] + t * t * t * q[3][k]); };
-    for (let i = 0; i < 17; i++) {
-      const [x, y] = crest(1 - i / 16), l = rnd(38, 54);
-      mane += lock([[x + 3, y - 1], [x - 13, y + 4], [x + 5, y + l * .55], [x - 8 + rnd(-5, 5), y + l]], rnd(4, 6), HAIR[(i * 2) % 5]);
-    }
-    for (let i = 0; i < 90; i++) {
-      const x = rnd(4, 406), edge = 1 - Math.pow(Math.abs(x - 205) / 205, 2), y = rnd(226, 232 + 34 * edge), h = rnd(9, 24);
-      const g = lock([[x, y], [x, y - h * .4], [x + rnd(-4, 4), y - h * .7], [x + rnd(-9, 9), y - h]], rnd(1.2, 2.2), pick(["#a5cf9c", "#8dbf8a", "#bfe0b0", "#d2ebc2"]), .9);
-      if (y < 236) grass += g; else front += g;
-    }
-    for (let i = 0; i < 26; i++) {
-      const x = rnd(8, 402), edge = 1 - Math.pow(Math.abs(x - 205) / 205, 2), y = rnd(236, 238 + 26 * edge), c = pick(["#f6a9ca", "#cfaef2", "#a9cdf6", "#ffc7a1", "#fbd0e4"]), r = rnd(2.4, 4.4);
-      let p = "";
-      for (let k = 0; k < 5; k++) { const a = k * 72 + i * 20; p += `<ellipse cx="0" cy="${P(-r)}" rx="${P(r * .62)}" ry="${P(r)}" transform="rotate(${a})"/>`; }
-      front += `<g transform="translate(${P(x)} ${P(y)}) scale(1 .78)" fill="${c}">${p}<circle r="${P(r * .45)}" fill="#fff3b8"/></g>`;
-    }
-    const TORSO = "M88 206C78 184 88 156 116 149C140 144 158 154 182 155C204 155 218 146 232 140C250 126 258 98 280 78C286 72 294 69 302 71C306 72 310 75 314 80C324 92 336 104 343 114C347 120 344 127 337 128C330 129 324 126 318 121C312 117 307 116 303 115C301 128 304 146 303 162C302 184 292 204 272 212C236 221 150 224 112 221C98 219 92 214 88 206Z";
-    return `<svg class="uni" viewBox="0 -24 410 296" role="img" aria-label="A white unicorn resting among flowers">
-      <defs>
-        <filter id="lit" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="h"/>
-          <feDiffuseLighting in="h" surfaceScale="9" diffuseConstant="1.18" lighting-color="#fff" result="l"><feDistantLight azimuth="250" elevation="56"/></feDiffuseLighting>
-          <feComponentTransfer in="l" result="t"><feFuncR type="table" tableValues=".56 .78 1 1"/><feFuncG type="table" tableValues=".5 .73 .98 1"/><feFuncB type="table" tableValues=".74 .9 1 1"/></feComponentTransfer>
-          <feBlend in="SourceGraphic" in2="t" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/>
-        </filter>
-        <filter id="litS" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="h"/>
-          <feDiffuseLighting in="h" surfaceScale="4" diffuseConstant="1.18" lighting-color="#fff" result="l"><feDistantLight azimuth="250" elevation="56"/></feDiffuseLighting>
-          <feComponentTransfer in="l" result="t"><feFuncR type="table" tableValues=".62 .82 1 1"/><feFuncG type="table" tableValues=".56 .78 .98 1"/><feFuncB type="table" tableValues=".78 .92 1 1"/></feComponentTransfer>
-          <feBlend in="SourceGraphic" in2="t" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/>
-        </filter>
-        <filter id="b4" filterUnits="userSpaceOnUse" x="-20" y="-40" width="460" height="340"><feGaussianBlur stdDeviation="4"/></filter>
-        <filter id="b8" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
-        <linearGradient id="u-horn" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8c98f"/><stop offset=".5" stop-color="#fff3d6"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-        <clipPath id="u-hornc"><path d="M303 74L311 78L344 -10Z"/></clipPath><clipPath id="u-skin"><path d="${TORSO}"/></clipPath>
-      </defs>
-      <ellipse cx="205" cy="240" rx="190" ry="24" fill="#cfe8c2" filter="url(#b8)"/>${grass}
-      <ellipse cx="200" cy="226" rx="138" ry="10" fill="#5f7d68" opacity=".38" filter="url(#b4)"/>
-      <g class="p p-tail" data-part="tail"><g class="tail-in" filter="url(#litS)">${tail}</g></g>
-      <g class="p p-legs" data-part="hooves" filter="url(#litS)">
-        <path d="M236 200C250 206 272 214 292 217C300 218 301 227 293 228C268 229 244 224 230 216Z" fill="#ece5f6"/><path d="M290 216.500L303 219Q306 226 301 229L290 228.500Z" fill="#d9bd98"/>
+    const layer = (n) => `<image href="assets/img/sec-uni-${n}.webp?v=50" width="680" height="510"/>`;
+    const hit = (part, d) => `<path class="p" data-part="${part}" d="${d}"/>`;
+    return `<svg class="uni" viewBox="0 0 680 510" role="img" aria-label="A white unicorn resting in a flower meadow">
+      ${layer("base")}
+      <g class="tail-in">${layer("tail")}</g><g class="mane-in">${layer("mane")}</g>
+      <g fill="transparent">
+        ${hit("body", "M140 262C170 244 220 252 318 262L420 110L452 104L486 130L516 176L506 190L462 158L436 226L414 290L410 330L346 350L262 352L176 350L146 320Z")}
+        ${hit("hooves", "M166 346L262 340L270 372L262 386L172 382ZM344 334L410 318L470 328L528 354L524 374L452 356L444 376L372 382L346 362Z")}
+        ${hit("tail", "M148 266L104 276L60 312L14 366L14 408L74 412L110 366L146 312Z")}
+        ${hit("mane", "M440 102L404 112L376 160L326 240L298 326L332 334L384 252L442 136Z")}
+        ${hit("ears", "M424 78L440 78L456 70L462 84L458 108L430 112Z")}
+        ${hit("horn", "M456 106L470 112L518 12L502 10Z")}
       </g>
-      <g class="p p-body" data-part="body">
-        <path d="${TORSO}" fill="#fffdfc" filter="url(#lit)"/>
-        <g clip-path="url(#u-skin)">
-          <path d="M160 166C172 184 168 206 150 216" fill="none" stroke="#a894cf" stroke-width="7" opacity=".34" filter="url(#b4)"/>
-          <path d="M240 154C234 174 238 194 252 208" fill="none" stroke="#a894cf" stroke-width="7" opacity=".3" filter="url(#b4)"/>
-          <path d="M297 114C286 112 281 102 285 92" fill="none" stroke="#a894cf" stroke-width="4" opacity=".4" filter="url(#b4)"/>
-          <ellipse cx="126" cy="172" rx="24" ry="14" fill="#fff" opacity=".8" filter="url(#b8)"/><ellipse cx="270" cy="170" rx="15" ry="18" fill="#fff" opacity=".8" filter="url(#b8)"/>
-          <ellipse cx="338" cy="121" rx="10" ry="8" fill="#f0b3c4" opacity=".6" filter="url(#b4)"/>
-        </g>
-        <path d="M306 92C308 87 315 86 318 91C317 96 309 97 306 92Z" fill="#2c2145"/><circle cx="313.500" cy="90" r="1.300" fill="#fff"/>
-        <path d="M304.500 91C307 85 315 84 319 90" fill="none" stroke="#6d5a8c" stroke-width="1.300" stroke-linecap="round"/>
-        <path d="M336 116C339 114.500 341.500 117 340 119.500C338 120 336.500 118.500 336 116Z" fill="#8f7596"/><path d="M329 124.500C333 124.500 337 124 340 122.500" fill="none" stroke="#a58fae" stroke-width="1" stroke-linecap="round"/>
-      </g>
-      <g class="p p-legs" data-part="hooves" filter="url(#litS)">
-        <path d="M104 190C116 178 146 184 156 200C170 210 190 215 206 217C214 219 214 228 206 229C176 230 134 230 114 222C102 214 98 200 104 190Z" fill="#fffdfc"/><path d="M204 216.500L218 219Q222 226 217 230L204 229.500Z" fill="#dfc39d"/>
-        <path d="M262 186C276 184 290 192 304 201C312 204 320 206 334 208C341 209 341 217 334 218C318 219 306 218 296 215C280 212 264 206 258 198Z" fill="#fffdfc"/><path d="M332 207.500L346 209.500Q350 216 345 220L332 218.500Z" fill="#dfc39d"/>
-      </g>
-      <g class="p p-ears" data-part="ears"><g class="ears-in" filter="url(#litS)"><path d="M284 76C277 66 277 56 281 49C289 55 294 63 295 71Z" fill="#f1ebf8"/><path d="M293 73C290 62 293 52 299 46C305 54 306 64 303 73Z" fill="#fffdfc"/><path d="M296 70C295 62 297 56 299.500 52C302 58 302 64 300 70Z" fill="#f2b9cb"/></g></g>
-      <g class="p p-horn" data-part="horn"><path d="M303 74L311 78L344 -10Z" fill="url(#u-horn)" stroke="#dcbf8b" stroke-width=".6" stroke-linejoin="round"/>
-        <g clip-path="url(#u-hornc)" stroke="#cfa863" stroke-width="1.2" fill="none" opacity=".65" stroke-linecap="round"><path d="M306.700 66Q311 70 314.300 69"/><path d="M311.400 55Q315 59 318.200 58.500"/><path d="M316 43.500Q319.500 47 322.200 47"/><path d="M320.800 32Q324 35.500 326.200 35.500"/><path d="M325.800 20.500Q328.500 23.500 330.400 23.500"/><path d="M331 8Q333.500 10.500 335.300 10.500"/></g></g>
-      <g class="p p-mane" data-part="mane"><g class="mane-in" filter="url(#litS)">${mane}${lock([[292, 70], [304, 70], [304, 80], [301, 90]], 3.6, "#ffffff")}${lock([[290, 71], [298, 72], [299, 84], [294, 96]], 3.6, "#f4eefb")}</g></g>
-      <g class="meadow">${front}</g>
     </svg>`;
   };
 
@@ -272,70 +188,57 @@
       for (let i = 0; i < 36; i++) { const at = .03 + Math.pow(Math.random(), 1.7) * 1; noise(at, .006 + Math.random() * .022, { f: 2200 + Math.random() * 5600, q: 1.2 + Math.random() * 2, vol: (.08 + Math.random() * .3) * (1 - at * .55), attack: .001, wet: .06 }); }
     },
     whoosh(d) { noise(0, d, { f: 240, f2: 2200, q: .9, vol: .24, attack: .9, wet: .3 }); noise(.6, d - .6, { f: 600, f2: 3400, q: 1.4, vol: .1, attack: .6, wet: .3 }); [72, 76, 79, 84, 88, 91, 96].forEach((m, i) => bell(mf(m), .4 + i * .32, .05)); },
-    glass() {
-      // a singing crystal tone with a slow shimmer, then soft sparkles
-      const t = ctx.currentTime;
-      [[1318.5, .07, 2.6], [2637, .018, 1.6], [3955, .006, .9]].forEach(([f, v, d], i) => {
-        const x = ctx.createOscillator(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain();
-        x.frequency.value = f; l.frequency.value = 5.2; lg.gain.value = f * .003; l.connect(lg).connect(x.frequency);
-        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .09); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-        x.connect(g); out(g, .55, i ? .2 : -.1); x.start(t); l.start(t); x.stop(t + d + .1); l.stop(t + d + .1);
-      });
-      [2093, 2637, 3136].forEach((f, i) => osc(.25 + i * .11, .5, f, { vol: .012, wet: .6, pan: (i - 1) * .6 }));
-    },
-    silk() {
-      // slow, soft brushing through silky hair, moving left to right
-      [-.6, 0, .6].forEach((p, i) => { noise(i * .34, .48, { f: 2300, f2: 4600, q: .45, vol: .085, attack: .2, wet: .12, pan: p }); noise(i * .34, .48, { type: "lowpass", f: 900, vol: .05, attack: .2, wet: .05, pan: p }); });
-    },
-    taps() {
-      // gentle fingertip taps, then a fluffy rustle
-      [0, .12, .21, .36, .45, .6].forEach((a, i) => { const p = i % 2 ? .5 : -.5; noise(a, .045, { type: "lowpass", f: 900, vol: .2, attack: .002, wet: .04, pan: p }); osc(a, .06, 190, { f2: 95, vol: .07, wet: 0, pan: p }); });
-      noise(.72, .4, { f: 3000, f2: 5200, q: .6, vol: .06, attack: .15, wet: .1 });
-    },
-    slime() {
-      // a slow slimy squeeze with little bubbles popping
-      noise(0, .42, { type: "lowpass", f: 1300, f2: 190, q: 8, vol: .28, attack: .05, wet: .04 });
-      noise(.08, .3, { f: 600, f2: 260, q: 7, vol: .1, attack: .04, wet: 0 });
-      for (let i = 0; i < 12; i++) { const a = .1 + Math.random() * .55, f = 450 + Math.random() * 650; osc(a, .035, f, { f2: f * 1.8, vol: .045, attack: .002, wet: .06, pan: Math.random() - .5 }); }
-    },
-    wood() {
-      // hollow wooden clip-clop, like coconut shells
-      [0, .17, .42, .59].forEach((a, i) => { const p = i % 2 ? .35 : -.35, f = i % 2 ? 620 : 760; osc(a, .08, f, { f2: f * .78, vol: .13, type: "triangle", wet: .12, pan: p }); noise(a, .05, { f: 1900, q: 9, vol: .16, attack: .001, wet: .08, pan: p }); });
-    },
-    sway() {
-      // a silky tail swish
-      noise(0, .55, { f: 400, f2: 3800, q: 1, vol: .14, attack: .2, wet: .15, pan: -.4 });
-      noise(.12, .5, { f: 1200, f2: 5200, q: .8, vol: .06, attack: .2, wet: .2, pan: .4 });
-    },
     brush() { for (let i = 0; i < 3; i++) noise(i * .26, .3, { f: 3200, f2: 6500, q: .8, vol: .17, attack: .13, wet: .08 }); },
     flutter() { for (let i = 0; i < 12; i++) noise(i * .045, .035, { type: "lowpass", f: 1600, vol: .24 - i * .013, attack: .004, wet: .04 }); },
     clop() { [0, .15, .38, .53].forEach((a) => { osc(a, .07, 760, { f2: 380, vol: .2, wet: .05 }); noise(a, .02, { type: "highpass", f: 2500, vol: .12, attack: .001, wet: 0 }); }); },
     swish() { noise(0, .4, { f: 500, f2: 4200, q: 1.3, vol: .22, attack: .12, wet: .1 }); },
     chime() { [88, 91, 96, 100, 103].forEach((m, i) => bell(mf(m), i * .07, .055)); noise(0, .9, { type: "highpass", f: 7000, vol: .03, attack: .2, wet: .4 }); },
-    munch() { [0, .22, .44].forEach((a) => { for (let i = 0; i < 9; i++) noise(a + Math.random() * .09, .01 + Math.random() * .02, { f: 1500 + Math.random() * 3000, q: 1.5, vol: .18, attack: .001, wet: 0 }); }); },
     plop() { osc(0, .22, 440, { f2: 110, vol: .26, wet: .1 }); osc(.14, .08, 520, { f2: 900, vol: .08, wet: .1 }); noise(0, .08, { type: "lowpass", f: 700, vol: .12, wet: 0 }); },
     sparkle() { [96, 100, 103, 108].forEach((m, i) => bell(mf(m), .05 + i * .06, .035)); }
   };
+  /* sound files, made for this page */
+  const FILES = ["horn", "hooves", "ears", "mane", "tail", "cookie", "meadow"], CLIP = {};
+  let loading = null;
+  const loadClips = () => loading || (loading = Promise.all(FILES.map((n) => fetch(`assets/audio/${n}.mp3?v=50`).then((r) => r.arrayBuffer()).then((d) => new Promise((ok, no) => ctx.decodeAudioData(d, ok, no))).then((b) => { CLIP[n] = b; }).catch(() => {}))));
+  let lastClip = null;
+  const clip = (n, vol = .9) => {
+    if (!audio()) return;
+    loadClips().then(() => {
+      if (!CLIP[n]) return;
+      const t = ctx.currentTime, src = ctx.createBufferSource(), g = ctx.createGain();
+      // a new touch gently fades the one before it
+      if (lastClip) lastClip.gain.setTargetAtTime(0, t, .06);
+      src.buffer = CLIP[n]; src.playbackRate.value = .97 + Math.random() * .06; g.gain.value = vol;
+      src.connect(g).connect(ctx.destination); src.start(); lastClip = g;
+    });
+  };
   const play = (name, ...a) => { if (audio()) S[name](...a); };
 
-  /* music: Mrs Magic (Strings Version) by Strawberry Guy, from his official YouTube channel */
-  const SONG = "r22AG0WKV1M";
-  const musicBtn = $("#music"), songBox = $("#song"), songFrame = $("#songFrame");
-  let songOn = false;
+  /* music: an original piece for strings, harp and music box */
+  const musicBtn = $("#music");
+  let songOn = false, wanted = false, songSrc = null, songGain = null, songAt = 0, songPos = 0;
   const setMusicBtn = () => { musicBtn.textContent = songOn ? "Pause music" : "Play music"; musicBtn.setAttribute("aria-pressed", songOn); };
-  const yt = (func, args = []) => { const f = songFrame.querySelector("iframe"); if (f) f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*"); };
-  const setVol = () => yt("setVolume", [28]);
   const startSong = () => {
-    if (songFrame.querySelector("iframe")) return;
-    songOn = true;
-    songFrame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${SONG}?autoplay=1&enablejsapi=1&playsinline=1&rel=0&loop=1&playlist=${SONG}" title="Strawberry Guy, Mrs Magic (Strings Version)" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    songBox.hidden = false; setMusicBtn();
-    const f = songFrame.querySelector("iframe");
-    // keep the song soft: set the volume once the player is ready
-    f.addEventListener("load", () => [300, 900, 1800, 3500].forEach((ms) => setTimeout(setVol, ms)));
+    if (songOn || !audio()) return;
+    songOn = wanted = true; setMusicBtn();
+    loadClips().then(() => {
+      if (!wanted || songSrc || !CLIP.meadow) return;
+      const t = ctx.currentTime;
+      songSrc = ctx.createBufferSource(); songGain = ctx.createGain();
+      songSrc.buffer = CLIP.meadow; songSrc.loop = true;
+      songGain.gain.setValueAtTime(0, t); songGain.gain.linearRampToValueAtTime(.3, t + 1.5);
+      songSrc.connect(songGain).connect(ctx.destination); songSrc.start(t, songPos); songAt = t - songPos;
+    });
   };
-  const stopSong = () => { songOn = false; songFrame.innerHTML = ""; songBox.hidden = true; setMusicBtn(); };
-  musicBtn.addEventListener("click", () => { if (!songFrame.querySelector("iframe")) return startSong(); songOn = !songOn; yt(songOn ? "playVideo" : "pauseVideo"); setMusicBtn(); });
+  const pauseSong = () => {
+    songOn = wanted = false; setMusicBtn();
+    if (!songSrc) return;
+    const t = ctx.currentTime;
+    songPos = (t - songAt) % CLIP.meadow.duration;
+    songGain.gain.cancelScheduledValues(t); songGain.gain.setTargetAtTime(0, t, .15); songSrc.stop(t + .8); songSrc = null;
+  };
+  const stopSong = () => { pauseSong(); songPos = 0; };
+  musicBtn.addEventListener("click", () => songOn ? pauseSong() : startSong());
 
   /* ---------- effects canvas ---------- */
   const fx = $("#fx"), fg = fx.getContext("2d");
@@ -531,7 +434,7 @@
     }, 320);
   };
 
-  const PARTS = { horn: ["Horn", "glass"], mane: ["Mane", "silk"], ears: ["Ears", "taps"], body: ["Body", "wax"], hooves: ["Hooves", "wood"], tail: ["Tail", "sway"] };
+  const PARTS = { horn: ["Horn"], mane: ["Mane"], ears: ["Ears"], body: ["Body", "wax"], hooves: ["Hooves"], tail: ["Tail"] };
   const burst = (x, y, n = 12) => {
     const r = uniSec.getBoundingClientRect(), cols = ["#ffd96b", "#ff9fc0", "#a6d6ff", "#b9f0d6", "#d6c4ff", "#fff"];
     for (let i = 0; i < n; i++) {
@@ -543,9 +446,9 @@
   };
   const poke = (part, x, y) => {
     const [label, snd] = PARTS[part];
-    play(snd);
+    if (PARTS[part][1]) play(PARTS[part][1]); else clip(part);
     uniSec.classList.remove("poke-" + part); void uniSec.offsetWidth; uniSec.classList.add("poke-" + part);
-    setTimeout(() => uniSec.classList.remove("poke-" + part), 800);
+    setTimeout(() => uniSec.classList.remove("poke-" + part), part === "tail" || part === "mane" ? 2250 : 800);
     burst(x, y, part === "horn" ? 16 : 9);
     const r = uniSec.getBoundingClientRect(), t = document.createElement("span");
     t.className = "tag"; t.textContent = label; t.style.left = x - r.left + "px"; t.style.top = y - r.top + "px";
@@ -561,7 +464,7 @@
   $("#feed").addEventListener("click", () => {
     if (busy || state !== "unicorn") return;
     busy = true;
-    play("munch");
+    clip("cookie", 1);
     uniSec.classList.add("munch");
     setTimeout(() => {
       uniSec.classList.remove("munch");
@@ -569,8 +472,8 @@
       const ur = uniSec.getBoundingClientRect(), svg = uniFloat.querySelector(".uni").getBoundingClientRect();
       const p = document.createElement("div");
       p.className = "poop"; p.innerHTML = POOP;
-      p.style.left = (6 + Math.random() * 16) + "%";
-      p.style.top = (svg.bottom - ur.top - svg.height * .06) + "px";
+      p.style.left = (12 + Math.random() * 20) + "%";
+      p.style.top = (svg.bottom - ur.top - svg.height * (.1 + Math.random() * .08)) + "px";
       p.style.setProperty("--h", (svg.height * .16) + "px");
       uniSec.appendChild(p);
       const all = uniSec.querySelectorAll(".poop:not(.gone)");
@@ -586,7 +489,7 @@
         factEl.classList.remove("show"); void factEl.offsetWidth; factEl.classList.add("show");
         busy = false;
       }, 700);
-    }, 750);
+    }, 1500);
   });
 
   $("#again").addEventListener("click", () => {
