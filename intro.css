@@ -111,4 +111,15 @@ html.intro-on{overflow:hidden}
 75%{transform:translate(82vw,-10px) rotate(2deg)}
 92%{opacity:1}
 100%{opacity:0;transform:translate(115vw,0) rotate(-2deg)}}
+.in-unicorn.in-back{left:auto;right:-15%;top:62%}
+.in-unicorn.in-fly-back{animation:in-fly-back 2.4s ease-in-out forwards}
+@keyframes in-fly-back{
+0%{opacity:0;transform:translate(0,0) scaleX(-1) rotate(5deg)}
+8%{opacity:1}
+25%{transform:translate(-28vw,10px) scaleX(-1) rotate(-2deg)}
+50%{transform:translate(-55vw,-8px) scaleX(-1) rotate(3deg)}
+75%{transform:translate(-82vw,10px) scaleX(-1) rotate(-2deg)}
+92%{opacity:1}
+100%{opacity:0;transform:translate(-115vw,0) scaleX(-1) rotate(2deg)}}
+#intro.chiming .in-go,#intro.chiming .in-note{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.in-corner{display:none}.in-sway{transform:none!important}.in-unicorn{display:none}}

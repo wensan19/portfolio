@@ -148,40 +148,56 @@
     setTimeout(() => { el.remove(); if (ctx) ctx.close(); }, still ? 50 : 950);
   };
 
+  // soft wind chimes, played before the scan starts
+  const chimes = () => {
+    const scale = [1319, 1568, 1760, 2093, 2349, 2637, 3136];
+    let t = 0;
+    for (let i = 0; i < 11; i++) {
+      const f = scale[Math.floor(Math.random() * scale.length)];
+      t += .08 + Math.random() * .16;
+      tone(f, t, 1.1, "sine", .07, f * .995);
+      tone(f * 2.76, t, .5, "sine", .012);
+    }
+    tone(2093, t + .2, 1.4, "sine", .06);
+    tone(3136, t + .32, 1.4, "sine", .045);
+  };
+  const flyBack = () => {
+    const u = el.querySelector(".in-unicorn").cloneNode(true);
+    u.classList.remove("in-fly");
+    u.classList.add("in-back");
+    el.appendChild(u);
+    void u.offsetWidth;
+    u.classList.add("in-fly-back");
+    if (ctx) {
+      [3136, 2637, 2349, 2093, 1760, 1568, 1319, 1175].forEach((f, i) => {
+        tone(f, i * .11, .22, "sine", .06, f * .98);
+        tone(f * 1.5, .04 + i * .11, .12, "triangle", .025);
+      });
+    }
+  };
+
+  const LEAD = still ? 0 : 1700;
   go.addEventListener("click", () => {
     remember();
     go.disabled = true;
-    el.classList.add("scanning");
-    status.textContent = "Scanning\u2026";
+    status.textContent = "Welcome";
+    el.classList.add("chiming");
     try {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       ctx.resume();
-      scanNoise(1.8);
+      if (!still) chimes();
     } catch (e) { ctx = null; }
-    // unicorn flyover with whimsical sparkle sound
-    if (!still) {
-      const uni = el.querySelector(".in-unicorn");
-      if (uni) {
-        uni.classList.add("in-fly");
-        if (ctx) {
-          const notes = [1047,1175,1319,1397,1568,1760,1976,2093];
-          notes.forEach((f,i) => {
-            tone(f, .2+i*.11, .18, "sine", .06, f*1.02);
-            tone(f*1.5, .24+i*.11, .12, "triangle", .03, f*1.55);
-          });
-          // trailing twinkles
-          for (let i = 0; i < 5; i++) {
-            tone(2200+Math.random()*800, 1.1+i*.15, .1, "sine", .04);
-          }
-        }
-      }
-    }
-    later(1900, () => {
+    later(LEAD, () => {
+      el.classList.add("scanning");
+      status.textContent = "Scanning\u2026";
+      if (ctx) scanNoise(1.8);
+    });
+    later(LEAD + 1900, () => {
       el.classList.add("ok");
       status.textContent = "\u2713 Approved";
       if (ctx) { tone(880, 0, .12, "square", .09); tone(1320, .15, .28, "square", .09); }
     });
-    later(2650, () => {
+    later(LEAD + 2650, () => {
       el.classList.add("stamped");
       sparkle();
       if (ctx) {
@@ -189,7 +205,8 @@
         tone(90, .08, .18, "sine", .3, 30);
       }
     });
-    later(4200, finish);
+    if (!still) later(LEAD + 3300, flyBack);
+    later(LEAD + (still ? 4200 : 5900), finish);
   });
   el.querySelector(".in-skip").addEventListener("click", finish);
   el.addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); });
