@@ -1,0 +1,129 @@
+/* All site content lives here. Both the passport page and the simple page read from this file. */
+const GH = "https://github.com/wensan19";
+const BLOB = GH + "/portfolio/blob/main/assets/work/";
+
+const SITE = {
+  github: GH,
+  linkedin: "https://www.linkedin.com/in/wen-san-goh-477641361/",
+  email: "wensangohsg@gmail.com",
+  resume: "assets/Goh-Wen-San-Resume.pdf",
+
+  featured: [
+    {
+      name: "Kaki", tag: "1st Place, AWS SLA Geospatial Innovation Challenge 2026", role: "Team Leader", cover: "kaki",
+      summary: "An age friendly neighbourhood platform that connects lonely and isolated seniors to nearby community activities and support.",
+      stack: ["AWS Amplify", "API Gateway", "Lambda", "DynamoDB", "Bedrock", "CloudWatch", "OneMap"],
+      problem: "Seniors who live alone may not know what support and activities are close to them, or may not want to go alone.",
+      did: ["Led the team.", "Built a serverless AWS stack with OneMap for search, routing and population data.", "Continuing development with Singapore Polytechnic and SLA to bring the platform to real users."],
+      links: []
+    },
+    {
+      name: "RippleFix", tag: "Top 10 Finalist, AI-GNITION 2026 (SIM)", role: "Team Leader", img: "rf",
+      summary: "An AI agent that repairs room bookings after a disruption, with a person approving every change.",
+      stack: ["React", "Vite", "FastAPI", "Python"],
+      problem: "When a room suddenly becomes unavailable, someone has to find the affected bookings, check alternatives and avoid new clashes.",
+      did: ["Led the team to the finals as the only Singapore Polytechnic team.", "Room selection follows fixed rules and explains rejected options.", "When a second disruption happens, earlier moves that are still valid are kept."],
+      links: [["Live prototype", "https://ripple-fix.vercel.app"]]
+    },
+    {
+      name: "Thryve", tag: "Personal project", role: "Full stack developer", cover: "thryve",
+      summary: "A mobile first food tracking web app with editable AI meal analysis.",
+      stack: ["React", "Node.js", "Gemini API"],
+      problem: "Logging meals is tedious, and automatic estimates are often wrong without an easy way to correct them.",
+      did: ["Built secure sign in with bcrypt, expiring sessions and a consent gate.", "Built photo upload with an ingredient level breakdown.", "Calories recalculate as the user edits ingredients."],
+      links: [["Live app", "https://thryve-kohl.vercel.app/"], ["Demo video", "https://www.youtube.com/watch?v=-m7Xa6_BaBE"]]
+    }
+  ],
+
+  more: [
+    { name: "ClaimLock", type: "Hackathon", img: "claimlock", tall: true, tag: "OCBC Ignite Innovation Challenge 2026, Team Leader",
+      summary: "A payment check that asks whether the evidence supports the reason for paying, before money moves.", stack: ["React", "FastAPI", "Python"], links: [] },
+    { name: "Mandarin Meadow", type: "Personal", img: "meadow", tag: "Personal project",
+      summary: "A browser based 3D game that teaches children Mandarin through exploring, writing and pronunciation.", stack: ["React Three Fiber", "Vite"], links: [["GitHub", GH + "/mandarin-meadow"]] },
+    { name: "Aven", type: "Personal", cover: "aven", tag: "Personal project",
+      summary: "A social money tracker with private finance records, public profiles, targets and live stock prices.", stack: ["React", "Supabase", "Node.js", "Recharts"], links: [["GitHub", GH + "/Aven"]] },
+    { name: "Crane Leasing Platform", type: "Industry", cover: "crane", tag: "Project INC, team member, client: Hiap Heng",
+      summary: "A web platform that matches clients to real crane inventory with live availability and pricing.", stack: ["Python", "Flask", "REST API"], links: [] },
+    { name: "Operation Management Dashboard", type: "Coursework", cover: "dashboard", tag: "Data visualisation, group project",
+      summary: "A Power BI dashboard built for the Project INC client to view fleet and task operations.", stack: ["Power BI"], links: [] },
+    { name: "Pawfect Wellness", type: "Coursework", img: "pawfect", tag: "Back end development",
+      summary: "A wellness web app where completing challenges earns points to collect and raise virtual dogs.", stack: ["Node.js", "Express", "MySQL", "JWT"], links: [["Demo video", "https://www.youtube.com/watch?v=a32uwPxuJTE"], ["GitHub", GH + "/pawfect-wellness_-BED-"]] },
+    { name: "Segmentation and Energy Forecasting", type: "Coursework", cover: "forecast", tag: "AI and machine learning",
+      summary: "Customer segmentation with clustering, and 60 month forecasts of gas, electricity and water use.", stack: ["Python", "scikit-learn", "Statsmodels"], links: [["Segmentation", BLOB + "customer-segmentation.ipynb"], ["Forecasting", BLOB + "energy-forecasting.ipynb"]] },
+    { name: "Job Views Factor Analysis", type: "Coursework", cover: "analysis", tag: "Data analysis",
+      summary: "A study of how salary, job title, work type and location affect the number of views on a job post.", stack: ["Python", "Jupyter"], links: [["Notebook", BLOB + "job-views-analysis.ipynb"]] },
+    { name: "Image Generation and Control", type: "Coursework", cover: "network", tag: "Deep learning, pair project",
+      summary: "GAN and VAE image generation on CIFAR-10, and a DQN agent for the Pendulum control task.", stack: ["Python", "Keras", "Reinforcement learning"], links: [] },
+    { name: "Character and Sentiment Models", type: "Coursework", cover: "network", tag: "Deep learning",
+      summary: "A CNN that recognises handwritten letters and an RNN that classifies sentiment.", stack: ["Python", "Keras"], links: [] },
+    { name: "Transformer from Scratch", type: "Coursework", cover: "network", tag: "Generative AI",
+      summary: "A small Transformer language model written in PyTorch.", stack: ["Python", "PyTorch"], links: [] },
+    { name: "DNA Mutation Simulator", type: "Coursework", cover: "dna", tag: "Data structures and algorithms",
+      summary: "A Python simulator using a linked list for DNA sequences, with stack based undo.", stack: ["Python"], links: [] },
+    { name: "Library Data Warehouse", type: "Coursework", cover: "database", tag: "Data engineering",
+      summary: "A library database taken from design to a data warehouse, with cleaning, analysis queries and indexing.", stack: ["MySQL", "MongoDB"], links: [] },
+    { name: "Catch and Go Pilot Study", type: "Coursework", cover: "dashboard", tag: "Data visualisation, group project",
+      summary: "A Power BI study that recommended Lakeside MRT as the pilot location for an AR game.", stack: ["Power BI"], links: [] },
+    { name: "CKA Website Concept", type: "Professional", img: "cka", tag: "CKA Design",
+      summary: "A refreshed company website concept drafted and pitched to management.", stack: ["HTML", "CSS", "JavaScript"], links: [["View draft", "https://wensan19.github.io/cka-website/"]] },
+    { name: "Company Website Rebuild", type: "Professional", img: "website", tag: "CKA Design",
+      summary: "The company website rebuilt in WordPress so staff can update and manage it easily.", stack: ["WordPress"], links: [["Visit site", "https://www.cka-design.com/"]] },
+    { name: "NFC Contact Websites", type: "Professional", img: "namecard", tag: "CKA Design",
+      summary: "Personalised contact websites for NFC name cards, with matching card materials.", stack: ["Web design", "Adobe"], links: [["Sample site", "https://cka-design.github.io/cheryl-contact-card/"]] },
+    { name: "3D Architectural Models", type: "Professional", img: "model1", tag: "CKA Design",
+      summary: "SketchUp models produced from floor plans, and wallpaper concepts designed in Photoshop.", stack: ["SketchUp", "Photoshop"], links: [] },
+    { name: "Project Video for One Shenton", type: "Professional", img: "intern", tag: "CKA Design",
+      summary: "A project video filmed and edited for client presentation.", stack: ["Filmora"], links: [["Watch video", "https://www.youtube.com/watch?v=OsfIkdVPlN0"]] }
+  ],
+
+  experience: [
+    { role: "Design and Operations Intern", org: "CKA Design Pte Ltd", when: "Sep 2026", points: ["Contributed ideas and design concepts for live client projects, including Fortune Centre, 30 Cotswold Close and a new play area for Serangoon Garden Country Club.", "Organised digital project files to simplify team access and handover."] },
+    { role: "Web and Design Intern", org: "CKA Design Pte Ltd", when: "Apr 2026", points: ["Drafted and pitched a refreshed company website concept.", "Built NFC contact websites and prepared staff name card materials.", "Refined visuals for the Kong Meng San Phor Kark See Monastery columbarium project."] },
+    { role: "Web and Design Intern", org: "CKA Design Pte Ltd", when: "Sep to Oct 2025", points: ["Rebuilt the company website in WordPress.", "Produced SketchUp models from floor plans and wallpaper concepts for the Singapore Recreation Club."] },
+    { role: "Multimedia and Admin Intern", org: "CKA Design Pte Ltd", when: "Mar to Apr 2025", points: ["Filmed and edited a project video for One Shenton.", "Supported photo editing, data entry and document filing."] }
+  ],
+
+  education: [
+    { title: "Singapore Polytechnic", when: "Apr 2025 to Apr 2028", text: "Diploma in Applied AI & Analytics with a Minor in Business. GPA 3.71 / 4.0." },
+    { title: "Project INC Pathway", when: "Years 2 and 3", text: "An industry capstone track building client facing software projects with partner companies." },
+    { title: "Hangzhou Overseas Learning Trip", when: "2026", text: "Studied how AI is used across industries." }
+  ],
+  skills: [
+    ["Languages and frameworks", "Python, JavaScript, HTML, CSS, MySQL, React, Node.js, Express, scikit-learn, Keras"],
+    ["Tools and cloud", "AWS, OneMap API, GitHub, Orange, WordPress, SketchUp, Photoshop, Filmora"],
+    ["Spoken", "English, Chinese, Sign Language (basic)"]
+  ],
+
+  achievements: [
+    { title: "1st Place, AWS SLA Geospatial Innovation Challenge", when: "2026", text: "Team Leader, Kaki." },
+    { title: "Top 10 Finalist, AI-GNITION AI Hackathon", when: "2026", text: "Team Leader, RippleFix. The only Singapore Polytechnic team in the finals." },
+    { title: "OCBC Ignite Innovation Challenge", when: "2026", text: "Selected to represent Singapore Polytechnic. Team Leader, ClaimLock." }
+  ],
+
+  /* To add a DataCamp certificate: put the image in assets/img and add one line here. */
+  datacamp: [
+    { title: "Introduction to Python for Developers", img: "dc1" },
+    { title: "Intermediate Python for Developers", img: "dc2" },
+    { title: "Introduction to Data Science in Python", img: "dc3" }
+  ],
+  certificates: [{ title: "CPR and AED Certification", img: "cpr", text: "Singapore Polytechnic, 2025" }],
+
+  community: [
+    { title: "Operations Exco, SP AI Interest Group", when: "Apr 2026 to Apr 2027", img: "spai", text: "Plan and run AI workshops: slides, hosting, research and interactive quizzes." },
+    { title: "Class Leader", when: "Apr 2026 to Aug 2027", text: "Coordinate class matters and organised a class bonding activity." },
+    { title: "Group Leader, Swift UI Nano Boot Camp", when: "Sep 2025", img: "swift", text: "Led the design of an inclusive diet and exercise app and presented it at Apple." },
+    { title: "LEAP Experiential Learning Programme", when: "2025", img: "leap", text: "Leadership development camp for school leaders, held in Batam." },
+    { title: "Workshops with the Deaf community", when: "2025", img: "plush", text: "Ran hands on sock toy sewing, terrarium and painting sessions." },
+    { title: "AI for Seniors workshop", when: "SPAI and Youth Corps", text: "Helped seniors use AI safely and avoid scams." },
+    { title: "SP CARES Tree Planting", when: "2025", img: "tree", text: "Joined a community tree planting activity." },
+    { title: "Food From the Heart", when: "2025", img: "ffth", fit: "contain", text: "Donated food to support the community. Image credit: ICAP Charity Day." },
+    { title: "Basic Peer Support Skills Training", when: "2025", text: "Training at Singapore Polytechnic." }
+  ],
+
+  about: [
+    "I am a Year 2 student in Applied AI & Analytics at Singapore Polytechnic. I like that AI can be applied across many industries, and I enjoy building tools that solve practical problems.",
+    "I am the eldest of three siblings, and growing up with deaf parents taught me patience, empathy and to see things from another person's point of view before judging.",
+    "I love travelling and have visited 21 countries. A favourite memory is a pizza and gelato making class in Italy, where I met new friends and earned a certificate."
+  ],
+  interests: [["Volleyball", "volleyball"], ["Skiing", "skiing"], ["Golf", "golf"], ["Crochet flowers", "flowers"], ["Vlogging", "vlog"]]
+};

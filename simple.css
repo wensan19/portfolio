@@ -1,0 +1,12 @@
+@import url(fonts.css);
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:720px;padding:1.25rem;font:400 1.0625rem/1.65 Inter,system-ui,sans-serif;color:#1f2030;background:#fff;overflow-wrap:break-word}
+h1{margin:1.5rem 0 .25rem;font-size:2rem;line-height:1.2}
+h2{font-size:1.3rem;margin:2.5rem 0 1rem;padding-bottom:.35rem;border-bottom:2px solid #1f2030}
+h3{font-size:1.05rem;margin:1.4rem 0 0}p{margin:.4rem 0}ul{margin:.4rem 0;padding-left:1.2rem}
+.meta{color:#5a5c70;font-size:.92rem}a{color:#3b2c99}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+.view{display:inline-flex;border:1px solid #cfc9e4;border-radius:99px;padding:3px}
+.view a{padding:.2rem .95rem;border-radius:99px;text-decoration:none;font-size:.9rem;color:#1f2030}
+.view a[aria-current]{background:#4434a8;color:#fff}
+@media print{.view{display:none}}

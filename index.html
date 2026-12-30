@@ -1,188 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wen San | Portfolio Prototype</title>
-    <link rel="stylesheet" href="style.css">
-    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goh Wen San | Applied AI and Analytics</title>
+  <meta name="description" content="Portfolio of Goh Wen San, Applied AI and Analytics student at Singapore Polytechnic.">
+  <link rel="stylesheet" href="passport.css">
 </head>
-
 <body>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
-        <span class="theme-toggle-sun" aria-hidden="true">☀</span>
-        <span class="theme-toggle-moon" aria-hidden="true">☾</span>
-    </button>
-    <div class="background-cloud background-cloud-one" aria-hidden="true"></div>
-    <div class="background-cloud background-cloud-two" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></svg>Wen San</a>
+    <nav class="view" aria-label="Choose view">
+      <a href="index.html" aria-current="page">Passport</a>
+      <a href="simple.html">Simple</a>
+    </nav>
+    <nav class="jump" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="outline" data-link="resume" href="assets/Goh-Wen-San-Resume.pdf" target="_blank">Résumé</a>
+    </nav>
+  </header>
 
-    <main class="page-layout">
-        <section class="mode-panel" aria-label="Portfolio display mode">
-            <div class="mode-switch" role="group" aria-label="Portfolio display mode">
-                <button class="mode-button active" id="interactive-mode-button" type="button" data-mode="interactive">
-                    Interactive Check-In
-                </button>
-                <a class="mode-button" id="simple-mode-button" href="simple.html">
-                    Simple Portfolio
-                </a>
-            </div>
-        </section>
-
-        <section class="mode-view" id="interactive-mode" aria-labelledby="interactive-heading">
-            <section class="brand-panel fade-up">
-                <p class="eyebrow">Made by Goh Wen San</p>
-                <h1 id="interactive-heading">Airport Check-In Portfolio</h1>
-                <p class="intro-text">
-                    A interactive travel themed portfolio where each section is checked in like airport luggage
-                    before takeoff.
-                </p>
-            </section>
-
-            <aside class="prototype-flow-banner fade-up">
-                <div class="prototype-flow-copy">
-                    <p class="zone-kicker">How This Works</p>
-                    <h3>Drag each object into the Security Scan, and unlock the page.
-                        Progress stays saved, so the experience still feels like a guided check-in journey.</h3>
-                    <h4>Hold and drag for mobile devices</h4>
-                    <p>
-                        Check in all luggages to unlock the final boarding pass!
-                    </p>
-                    <p>
-                        It is recommended to view this prototype on desktop for the best experience. 
-                    </p>
-                    <div class="simple-hero-actions" aria-label="Featured portfolio links">
-                        <a class="btn" href="./resume.html">
-                            View Resume
-                        </a>
-                        <a class="btn secondary" href="https://github.com/wensan19" target="_blank"
-                            rel="noopener noreferrer">
-                            GitHub
-                        </a>
-                        <a class="btn secondary" href="https://www.linkedin.com/in/wen-san-goh-477641361/"
-                            target="_blank" rel="noopener noreferrer">
-                            LinkedIn
-                        </a>
-                        <a class="btn secondary" href="mailto:wensan.25@ichat.sp.edu.sg">Email</a>
-                        <a class="btn secondary" href="./pages/recommendation.html">Letter of Recommendation</a>
-                    </div>
-                </div>
-            </aside>
-
-            <div class="interactive-top-grid">
-                <section class="luggage-zone fade-up" aria-labelledby="luggage-heading">
-                    <div class="zone-header">
-                        <div>
-                            <p class="zone-kicker">Waiting Area</p>
-                            <h3 id="luggage-heading">Portfolio Items Ready for Check-In</h3>
-                        </div>
-                        <p>Drag an item into the scanner to continue your journey.</p>
-                        <p>You can also turn the 3D model for a full 360° view!</p>
-                    </div>
-
-                    <div class="luggage-lane" aria-hidden="true"></div>
-
-                    <div class="item-grid" id="item-container"></div>
-                    <p class="empty-state is-hidden" id="empty-state">
-                        All items have been checked in. Your final boarding pass is ready.
-                    </p>
-                </section>
-
-                <div class="scanner-column">
-                    <section class="scanner-shell fade-up" aria-labelledby="scanner-heading">
-                        <div class="scanner-top">
-                            <p class="zone-kicker">Security Scan</p>
-                            <h3 id="scanner-heading">X-Ray Scanner</h3>
-                        </div>
-
-                        <div class="scanner-machine">
-                            <div class="scanner-window" id="scanner-drop-zone" aria-label="Drop portfolio item here">
-                                <div class="scanner-screen">
-                                    <span class="scanner-label">Scanner Screen</span>
-                                    <strong>Drop item here</strong>
-                                    <p id="scanner-status">Ready for the next check-in.</p>
-                                </div>
-                            </div>
-                            <div class="scanner-belt" aria-hidden="true"></div>
-                        </div>
-                    </section>
-
-                    <section class="project-slot fade-up" id="project-slot"></section>
-                </div>
-            </div>
-
-            <div class="interactive-bottom-grid">
-                <article class="hero-card fade-up">
-                        <button class="secondary-button" id="reset-progress-button" type="button">
-                            Reset Check-In
-                        </button>
-                    </div>
-                </article>
-
-                <aside class="status-card fade-up" aria-live="polite">
-                    <p class="terminal-label">Boarding Progress</p>
-                    <h3 id="progress-count">0 / 7 items checked in</h3>
-                    <p class="status-copy">
-                        Checked items disappear from the waiting area and stay completed after refresh.
-                    </p>
-                    <div class="completion-list" id="completion-list"></div>
-                </aside>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="site-footer">
-        <p>&copy; 2026 Wen San &bull; Portfolio Website</p>
-    </footer>
-
-    <section class="overlay celebration-overlay is-hidden" id="celebration-overlay" aria-hidden="true">
-        <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
-        <div class="overlay-backdrop" id="celebration-backdrop"></div>
-        <div class="overlay-panel celebration-panel">
-            <button class="overlay-close" id="celebration-close-button" type="button"
-                aria-label="Close celebration overlay">
-                &times;
-            </button>
-            <p class="overlay-label">Final Destination Unlocked</p>
-            <h2>Congraduations</h2>
-            <p class="celebration-copy">
-                All seven items have cleared the airport scanner. Your portfolio boarding pass is now ready for takeoff.
-            </p>
-
-            <article class="boarding-pass">
-                <div class="boarding-stub">
-                    <p>Flight</p>
-                    <strong>PORT 019</strong>
-                    <p>Gate</p>
-                    <strong>A1</strong>
-                </div>
-
-                <div class="boarding-main">
-                    <p class="ticket-kicker">Boarding Pass</p>
-                    <h3>Portfolio Contact Links</h3>
-                    <p>
-                        Click the links below to view my GitHub, LinkedIn, Email, and Resume. Thank you for taking the time to check in and explore my portfolio!
-                    </p>
-
-                    <div class="ticket-links">
-                        <a href="https://github.com/wensan19" class="ticket-link" target="_blank"
-                            rel="noopener noreferrer">GitHub</a>
-                        <a href="https://www.linkedin.com/in/wen-san-goh-477641361/" class="ticket-link"
-                            target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="mailto:wensan.25@ichat.sp.edu.sg" class="ticket-link">Email</a>
-                        <a href="./resume.html" class="ticket-link">Resume</a>
-                    </div>
-                </div>
-            </article>
-
-            <button class="secondary-button celebration-button" id="celebration-home-button" type="button">
-                Return to Homepage
-            </button>
-        </div>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Hi, I’m <em>Wen San.</em></h1>
+        <p class="lead">Applied AI &amp; Analytics · Singapore Polytechnic</p>
+        <p>I build AI tools, data dashboards and web apps.</p>
+        <p class="hero-actions">
+          <a class="primary" href="#projects">View projects →</a>
+          <a data-link="github" target="_blank" rel="noopener">GitHub</a>
+          <a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+      <div class="hero-art" id="hero-art" aria-hidden="true"></div>
     </section>
 
-    <script src="script.js"></script>
-</body>
+    <section class="passport" aria-labelledby="passport-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="passport-h">My passport</h2>
+          <div class="progress"><span id="count" aria-live="polite"></span><span class="bar"><span id="fill"></span></span></div>
+        </div>
+        <p class="hint">Tap a stamp to visit, or simply scroll.</p>
+        <ul class="stamps" id="stamps"></ul>
+      </div>
+    </section>
 
+    <section id="projects" class="wrap block"><h2>Featured projects</h2><div id="featured" class="featured"></div>
+      <h3 class="sub">More projects</h3>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      <div id="more" class="cards"></div>
+    </section>
+    <section id="experience" class="wrap block"><h2>Experience</h2><ol id="exp" class="timeline"></ol></section>
+    <section id="education" class="wrap block"><h2>Education and skills</h2><ol id="edu" class="timeline"></ol><dl id="skills" class="skills"></dl></section>
+    <section id="achievements" class="wrap block"><h2>Achievements</h2><div id="ach" class="awards"></div>
+      <p class="links"><a href="assets/work/recommendation-letter.pdf" target="_blank">Letter of recommendation<span aria-hidden="true"> ↗</span></a></p></section>
+    <section id="certificates" class="wrap block"><h2>Certificates</h2>
+      <h3 class="sub">DataCamp <span class="n" id="dc-count"></span></h3><div id="datacamp" class="certs"></div>
+      <h3 class="sub">Other certifications</h3><div id="certs" class="certs"></div>
+    </section>
+    <section id="community" class="wrap block"><h2>Leadership and community</h2><div id="com" class="cards small"></div></section>
+    <section id="about" class="wrap block"><h2>About me</h2>
+      <div class="about"><img src="assets/img/me.webp" alt="Wen San" loading="lazy"><div id="about-text"></div></div>
+      <ul id="interests" class="interests"></ul>
+    </section>
+    <section id="contact" class="wrap block">
+      <div class="pass">
+        <div class="pass-main"><h2>Let’s get in touch</h2><p>I am open to internships, collaborations and project conversations.</p>
+          <p class="links"><a data-link="email">Email me</a><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a><a data-link="github" target="_blank" rel="noopener">GitHub</a><a data-link="resume" target="_blank">Résumé</a></p></div>
+        <div class="pass-stub" aria-hidden="true"><span>Boarding pass</span><b>SIN → YOU</b><i></i></div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Goh Wen San</footer>
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="stamps.js"></script>
+  <script src="passport.js"></script>
+</body>
 </html>
