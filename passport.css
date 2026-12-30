@@ -238,4 +238,3 @@ dialog iframe.notebook{aspect-ratio:auto;height:65vh;background:#fff;border:1px 
 .arrive-photo figcaption a{color:inherit}
 @media(max-width:860px){.arrive-photo{order:3;flex-basis:100%;max-width:none}}
 
-.shot img[src*="companioncall"]{object-position:50% 42%}
