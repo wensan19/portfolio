@@ -74,6 +74,7 @@ ul{padding-left:1.1rem}.chips,.stamps,.interests{padding-left:0}
 .pass-stub span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.pass-stub b{font-size:1.6rem}
 .pass-stub i{height:44px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:3rem 1rem 2rem}
+.links.stamp-more{display:none}
 @media(max-width:860px){
  .hero{grid-template-columns:1fr;padding-top:2rem}.hero-art{max-width:460px;width:100%;margin-inline:auto}
  .featured article,.about,.pass{grid-template-columns:1fr}.about img{max-width:260px}
@@ -81,6 +82,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:3rem 1rem 2
 }
 @media(max-width:620px){
  .stamps{grid-template-columns:repeat(2,1fr)}
+ .stamps:not(.open) li:nth-child(n+3){display:none}.links.stamp-more{display:flex}
  .top{gap:.4rem;padding:.5rem 1rem}.jump{width:100%;justify-content:space-between;gap:.5rem}.jump a{font-size:.88rem}
  html{scroll-padding-top:7rem}.tick{right:calc(50% - 75px)}.skills div{grid-template-columns:1fr}.bar{width:120px}
 }
@@ -192,3 +194,4 @@ dialog.zoom img{display:block;width:100%;height:auto;border-radius:8px}
 .shot.wide{aspect-ratio:16/9;height:auto}.shot.wide img{object-fit:contain;object-position:center}
 .cards article.inc{background:#fdf0d5;border-color:#d99a20}.inc .tag{color:#8a5300}
 .note{font-size:.85rem;font-style:italic;color:#575b7e}
+dialog iframe.notebook{aspect-ratio:auto;height:65vh;background:#fff;border:1px solid var(--line)}

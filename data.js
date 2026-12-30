@@ -10,7 +10,7 @@ const SITE = {
 
   featured: [
     {
-      name: "Kaki", tag: "1st Place, AWS SLA Geospatial Innovation Challenge 2026", role: "Team Leader", img: "kaki-slide", wide: true,
+      name: "Kaki", tag: "1st Place, AWS SLA Geospatial Innovation Challenge 2026", role: "Team Leader", img: "kaki-win", wide: true,
       summary: "An age friendly neighbourhood platform that connects lonely and isolated seniors to nearby community activities and support.",
       stack: ["AWS Amplify", "API Gateway", "Lambda", "DynamoDB", "Bedrock", "CloudWatch", "OneMap"],
       problem: "Seniors who live alone may not know what support and activities are close to them, or may not want to go alone.",
@@ -18,7 +18,7 @@ const SITE = {
       slides: [["Competition slides", "kaki-competition", 24, "assets/work/kaki-slides.pdf"], ["Collaboration overview", "kaki-collab", 14, "assets/work/kaki-collaboration.pdf"]], video: "assets/work/kaki-demo.mp4", links: [["SLA GeoEngage 2026", "https://geospatial.sla.gov.sg/geoworks/geoengage/geoengage2026/"], ["Competition slides", "assets/work/kaki-slides.pdf"], ["Collaboration overview", "assets/work/kaki-collaboration.pdf"], ["Demo video", "assets/work/kaki-demo.mp4"]]
     },
     {
-      name: "RippleFix", tag: "Top 10 Finalist, AI-GNITION 2026 (SIM)", role: "Team Leader", img: "rf",
+      name: "RippleFix", tag: "Team Leader, Top 10 Finalist, AI-GNITION 2026 (SIM)", role: "Team Leader", img: "rf", gallery: ["ripplefix-sim"],
       summary: "An AI agent that repairs room bookings after a disruption, with a person approving every change.",
       stack: ["React", "Vite", "FastAPI", "Python"],
       problem: "When a room suddenly becomes unavailable, someone has to find the affected bookings, check alternatives and avoid new clashes.",
@@ -47,9 +47,9 @@ const SITE = {
     { name: "Pawfect Wellness", type: "Coursework", img: "pawfect", tag: "Back end development",
       summary: "A wellness web app where completing challenges earns points to collect and raise virtual dogs.", stack: ["Node.js", "Express", "MySQL", "JWT"], links: [["Demo video", "https://www.youtube.com/watch?v=a32uwPxuJTE"], ["GitHub", GH + "/pawfect-wellness_-BED-"]] },
     { name: "Segmentation and Energy Forecasting", type: "Coursework", img: "segmentation", wide: true, tag: "AI and machine learning",
-      summary: "Customer segmentation with clustering, and 60 month forecasts of gas, electricity and water use.", stack: ["Python", "scikit-learn", "Statsmodels"], slides: [["Segmentation report", "segmentation-report", 12, "assets/work/analysis-report-1.pdf"]], links: [["Segmentation", BLOB + "customer-segmentation.ipynb"], ["Forecasting", BLOB + "energy-forecasting.ipynb"]] },
+      summary: "Customer segmentation with clustering, and 60 month forecasts of gas, electricity and water use.", stack: ["Python", "scikit-learn", "Statsmodels"], slides: [["Segmentation report", "segmentation-report", 12, "assets/work/analysis-report-1.pdf"]], notebooks: [["Segmentation notebook", "assets/work/customer-segmentation.html"], ["Forecasting notebook", "assets/work/energy-forecasting.html"]], links: [] },
     { name: "Job Views Factor Analysis", type: "Coursework", img: "jobviews", wide: true, tag: "Data analysis",
-      summary: "A study of how salary, job title, work type and location affect the number of views on a job post.", stack: ["Python", "Jupyter"], slides: [["Report", "jobviews-report", 15, "assets/work/analysis-report-2.pdf"]], links: [["Notebook", BLOB + "job-views-analysis.ipynb"]] },
+      summary: "A study of how salary, job title, work type and location affect the number of views on a job post.", stack: ["Python", "Jupyter"], slides: [["Report", "jobviews-report", 15, "assets/work/analysis-report-2.pdf"]], notebooks: [["Notebook", "assets/work/job-views-analysis.html"]], links: [] },
     { name: "Image Generation and Control", type: "Coursework", img: "cifar-slide", wide: true, tag: "Deep learning, pair project",
       summary: "GAN and VAE image generation on CIFAR-10, and a DQN agent for the Pendulum control task.", stack: ["Python", "Keras", "Reinforcement learning"], slides: [["Part A: CIFAR-10 image generation", "cifar", 13, "assets/work/cifar-slides.pdf"], ["Part B: balancing a pendulum", "pendulum", 10, "assets/work/pendulum-slides.pdf"]], links: [] },
     { name: "Character and Sentiment Models", type: "Coursework", img: "deep-ca1-slide", wide: true, tag: "Deep learning",
@@ -62,8 +62,8 @@ const SITE = {
       summary: "Bubble, merge, insertion and heap sort compared by counting comparisons, with my own case study on adaptive sorting.", stack: ["Python"], slides: [["Presentation slides", "sorting", 15, "assets/work/sorting-slides.pdf"]], links: [] },
     { name: "Library Data Warehouse", type: "Coursework", img: "deng-slide", wide: true, tag: "Data engineering, group project",
       summary: "A library database taken from design to a data warehouse, with cleaning, analysis queries and indexing.", stack: ["MySQL", "MongoDB"], slides: [["Presentation slides", "deng", 20, "assets/work/deng-slides.pdf"]], links: [] },
-    { name: "Catch and Go Pilot Study", type: "Coursework", cover: "dashboard", tag: "Data visualisation, group project",
-      summary: "A Power BI study that recommended Lakeside MRT as the pilot location for an AR game.", stack: ["Power BI"], links: [] },
+    { name: "Catch and Go Pilot Study", type: "Coursework", img: "catchgo-slide", wide: true, tag: "Data visualisation, group project",
+      summary: "A Power BI study that recommended Lakeside MRT as the pilot location for an AR game.", stack: ["Power BI"], slides: [["Presentation slides", "catchgo", 20, "assets/work/catchgo-slides.pdf"]], links: [] },
     { name: "CKA Website Concept", type: "Professional", img: "cka", tag: "CKA Design",
       summary: "A refreshed company website concept drafted and pitched to management.", stack: ["HTML", "CSS", "JavaScript"], links: [["View draft", "https://wensan19.github.io/cka-website/"]] },
     { name: "Company Website Rebuild", type: "Professional", img: "website", tag: "CKA Design",
@@ -96,7 +96,7 @@ const SITE = {
 
   achievements: [
     { title: "1st Place, AWS SLA Geospatial Innovation Challenge", when: "2026", text: "Team Leader, Kaki.", img: "kaki", project: "Kaki" },
-    { title: "Top 10 Finalist, AI-GNITION AI Hackathon", when: "2026", text: "Team Leader, RippleFix. The only Singapore Polytechnic group to reach the Top 10.", img: "rf", project: "RippleFix" },
+    { title: "Team Leader, Top 10 Finalist, AI-GNITION AI Hackathon", when: "2026", text: "RippleFix. The only Singapore Polytechnic group to reach the Top 10.", img: "rf", project: "RippleFix" },
     { title: "OCBC Ignite Innovation Challenge", when: "2026", text: "One of the groups selected to represent Singapore Polytechnic. Team Leader, ClaimLock.", img: "claimlock", tall: true, project: "ClaimLock" }
   ],
 
