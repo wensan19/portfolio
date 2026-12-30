@@ -1,6 +1,6 @@
 const item = (title, meta, body, extra = "") => `<article><h3>${esc(title)}</h3><p class="meta">${esc(meta)}</p>${body ? `<p>${esc(body)}</p>` : ""}${extra}</article>`;
-put("featured", SITE.featured.map((p) => item(p.name, `${p.tag} · ${p.role}`, p.summary, `<ul>${p.did.map((d) => `<li>${esc(d)}</li>`).join("")}</ul><p class="meta">${p.stack.join(", ")}</p>${links(p.links)}`)).join(""));
-put("more", SITE.more.map((p) => item(p.name, p.tag, p.summary, `<p class="meta">${p.stack.join(", ")}</p>${links(p.links)}`)).join(""));
+const project = (p) => item(p.name, p.tag, p.summary, links(p.links));
+put("groups", GROUPS.map(([name, types]) => `<h3 class="group">${name}</h3>${inGroup([...SITE.featured, ...SITE.more], types).map(project).join("")}`).join(""));
 put("exp", SITE.experience.map((x) => item(x.role, `${x.org} · ${x.when}`, "", `<ul>${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`)).join(""));
 put("edu", SITE.education.map((x) => item(x.title, x.when, x.text)).join(""));
 put("skills", SITE.skills.map(([k, v]) => `<p><strong>${k}:</strong> ${v}</p>`).join(""));
@@ -10,4 +10,4 @@ const dcLink = ([title, id]) => `<li><a href="https://www.datacamp.com/statement
 put("datacamp", SITE.datacamp.map((g) => `<div><h4>${esc(g.group)}</h4><ul>${g.items.map(dcLink).join("")}</ul></div>`).join(""));
 put("certs", SITE.certificates.map(cert).join(""));
 put("com", SITE.community.map((c) => item(c.title, c.when, c.text)).join(""));
-put("about", SITE.about.map((p) => `<p>${esc(p)}</p>`).join(""));
+put("about-text", SITE.about.map((p) => `<p>${esc(p)}</p>`).join(""));

@@ -26,7 +26,7 @@ const SITE = {
       links: [["Live prototype", "https://ripple-fix.vercel.app"]]
     },
     {
-      name: "Thryve", tag: "Personal project", role: "Full stack developer", cover: "thryve",
+      name: "Thryve", tag: "Personal project", role: "Full stack developer", img: "thryve", tall: true,
       summary: "A mobile first food tracking web app with editable AI meal analysis.",
       stack: ["React", "Node.js", "Gemini API"],
       problem: "Logging meals is tedious, and automatic estimates are often wrong without an easy way to correct them.",
@@ -130,13 +130,13 @@ const SITE = {
 
   community: [
     { title: "Operations Exco, SP AI Interest Group", when: "Apr 2026 to Apr 2027", img: "spai", text: "Plan and run AI workshops: slides, hosting, research and interactive quizzes." },
-    { title: "Class Leader", when: "Apr 2026 to Aug 2027", text: "Coordinate class matters and organised a class bonding activity." },
+    { title: "Class Leader", when: "Apr 2026 to Aug 2027", img: "tree", text: "Coordinate class matters and organised a class bonding activity." },
     { title: "Group Leader, Swift UI Nano Boot Camp", when: "Sep 2025", img: "swift", text: "Led the design of an inclusive diet and exercise app and presented it at Apple." },
     { title: "LEAP Experiential Learning Programme", when: "2025", img: "leap", text: "Leadership development camp for school leaders, held in Batam." },
     { title: "Workshops with the Deaf community", when: "2025", img: "plush", text: "Ran hands on sock toy sewing, terrarium and painting sessions." },
     { title: "AI for Seniors workshop", when: "SPAI and Youth Corps", text: "Helped seniors use AI safely and avoid scams." },
-    { title: "SP CARES Tree Planting", when: "2025", img: "tree", text: "Joined a community tree planting activity." },
-    { title: "Food From the Heart", when: "2025", img: "ffth", fit: "contain", text: "Donated food to support the community. Image credit: ICAP Charity Day." },
+    { title: "SP CARES Tree Planting", when: "2025", text: "Joined a community tree planting activity." },
+    { title: "Food From the Heart", when: "2025", img: "ffth", fit: "contain", text: "Donated food to support the community." },
     { title: "Basic Peer Support Skills Training", when: "2025", text: "Training at Singapore Polytechnic." }
   ],
 
@@ -145,5 +145,5 @@ const SITE = {
     "I am the eldest of three siblings, and growing up with deaf parents taught me patience, empathy and to see things from another person's point of view before judging.",
     "I love travelling and have visited 21 countries. A favourite memory is a pizza and gelato making class in Italy, where I met new friends and earned a certificate."
   ],
-  interests: [["Volleyball", "volleyball"], ["Skiing", "skiing"], ["Golf", "golf"], ["Crochet flowers", "flowers"], ["Vlogging", "vlog"]]
+  interests: [["Skiing", "skiing"], ["Golf", "golf"], ["Crochet flowers", "flowers"], ["Vlogging", "vlog"]]
 };

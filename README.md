@@ -20,3 +20,5 @@ python -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+Each passport stamp opens its own page (`projects.html`, `experience.html` and so on). Projects are grouped as Work, Hackathons, Personal and School using the `type` field in `data.js`.

@@ -2,19 +2,19 @@
 const STAMPS = [
   { id: "projects", label: "Projects", city: "SINGAPORE", word: "PROJECTS", ink: "#4434a8", shape: "perf",
     art: `<path d="M68 122h64l8 10H60zM74 122V86h52v36M84 112V96M92 112V96M108 112V96M116 112V96M80 96q20-10 40 0"/>` },
-  { id: "experience", label: "Experience", city: "HONG KONG", word: "EXPERIENCE", ink: "#8d2f6b", shape: "circle",
-    art: `<path d="M62 118h62l-10 14H74zM92 118V72M92 74q26 16 24 40H92M88 82q-20 12-20 32h20M130 118V88h8v-10l4-8 4 8v40M52 138q8-6 16 0t16 0 16 0 16 0 16 0 16 0"/>` },
-  { id: "education", label: "Education", city: "LONDON", word: "EDUCATION", ink: "#242a68", shape: "hex",
+  { id: "experience", label: "Experience", city: "AUSTRALIA", word: "EXPERIENCE", ink: "#8d2f6b", shape: "circle",
+    art: `<path d="M52 122h96M62 122q4-34 30-46-2 28 8 46M92 122q6-44 36-60-4 34 6 60M128 122q2-22 18-30-2 16 0 30M50 136q8-6 16 0t16 0 16 0 16 0 16 0 16 0"/>` },
+  { id: "education", label: "Education", city: "ENGLAND", word: "EDUCATION", ink: "#242a68", shape: "hex",
     art: `<path d="M112 134V78l10-18 10 18v56M112 90h20M54 134v-30h58M62 104V94M74 104V94M86 104V94M98 104V94M62 134v-16M74 134v-16M86 134v-16M98 134v-16M48 134h104"/><circle cx="122" cy="102" r="6"/>` },
-  { id: "achievements", label: "Achievements", city: "TOKYO", word: "AWARDS", ink: "#8d2f6b", shape: "circle",
+  { id: "achievements", label: "Achievements", city: "JAPAN", word: "AWARDS", ink: "#8d2f6b", shape: "circle",
     art: `<path d="M54 134l32-54h28l32 54M80 90l10 8 10-8 10 8 10-8M86 108h28v8q0 12-14 14-14-2-14-14zM86 112h-8q0 10 10 10M114 112h8q0 10-10 10M100 130v6M90 138h20"/>` },
-  { id: "certificates", label: "Certificates", city: "SEOUL", word: "CERTIFICATES", ink: "#4434a8", shape: "square",
+  { id: "certificates", label: "Certificates", city: "SOUTH KOREA", word: "CERTIFICATES", ink: "#4434a8", shape: "square",
     art: `<path d="M54 134v-30h92v30M46 104q20-4 28-22h52q8 18 28 22zM66 82q14-4 20-16h28q6 12 20 16M88 134v-14q12-14 24 0v14"/>` },
-  { id: "community", label: "Community", city: "HANGZHOU", word: "COMMUNITY", ink: "#242a68", shape: "oval",
+  { id: "community", label: "Community", city: "CHINA", word: "COMMUNITY", ink: "#242a68", shape: "oval",
     art: `<path d="M52 128q48-44 96 0M70 128q30-24 60 0M100 92V66M86 92h28M80 80q20-4 20-14 0 10 20 14M50 138q8-5 16 0t16 0 16 0 16 0 16 0 16 0"/>` },
-  { id: "about", label: "About me", city: "KYOTO", word: "ABOUT ME", ink: "#8d2f6b", shape: "perf",
-    art: `<path d="M66 94h16l6-10h24l6 10h16v40H66z"/><circle cx="100" cy="113" r="14"/><circle cx="100" cy="113" r="6"/><path d="M52 72q20-6 34 4M58 66v10M72 68v10M120 70h30M126 62h18M135 56v26"/>` },
-  { id: "contact", label: "Contact", city: "BANGKOK", word: "CONTACT", ink: "#4434a8", shape: "oval",
+  { id: "about", label: "About me", city: "ITALY", word: "ABOUT ME", ink: "#8d2f6b", shape: "perf",
+    art: `<path d="M56 134V78q44-16 88 0v56M56 98q44-14 88 0M56 118q44-12 88 0M50 134h100M68 134v-9a6 6 0 0 1 12 0v9M94 134v-10a6 6 0 0 1 12 0v10M120 134v-9a6 6 0 0 1 12 0v9M70 94v-8M94 90v-8M106 90v-8M130 94v-8"/>` },
+  { id: "contact", label: "Contact", city: "THAILAND", word: "CONTACT", ink: "#4434a8", shape: "oval",
     art: `<path d="M56 90h54v38H56zM56 90l27 22 27-22M134 132V62M122 132l6-30h12l6 30M126 92h16M130 76h8"/>` }
 ];
 
@@ -35,7 +35,7 @@ function stampSVG(s) {
     <g filter="url(#ink)" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
       ${frame}<g stroke-width="2.4">${s.art}</g>
       <g fill="currentColor" stroke="none" font-family="'Source Serif 4', Georgia, serif" font-weight="700" text-anchor="middle">
-        <text font-size="19" letter-spacing="2"><textPath href="#t-${s.id}" startOffset="50%">${s.city}</textPath></text>
+        <text font-size="${s.city.length > 9 ? 16 : 19}" letter-spacing="${s.city.length > 9 ? 1 : 2}"><textPath href="#t-${s.id}" startOffset="50%">${s.city}</textPath></text>
         <text font-size="${size}" letter-spacing="1.5"><textPath href="#b-${s.id}" startOffset="50%">${s.word}</textPath></text>
       </g>
     </g></svg>`;
@@ -51,9 +51,16 @@ const HERO = `<svg viewBox="0 0 570 380">
   </g>
   <path d="M300 70c30-55 100-40 70-15s-40-35 60-40" fill="none" stroke="#6a5cc4" stroke-width="2.5" stroke-dasharray="5 7"/>
   <path transform="translate(436 2) rotate(70 18 18) scale(1.6)" fill="#242a68" d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/>
-  <g transform="translate(58 0) rotate(7 390 250)"><rect x="310" y="160" width="180" height="200" rx="14" fill="#fffaf2" stroke="#d9cfe8" stroke-width="2"/>
-    <g fill="#242a68" font-family="Inter, sans-serif" font-weight="600"><text x="362" y="192" font-size="13" letter-spacing="1">BOARDING PASS</text><text x="364" y="236" font-size="24" textLength="104" lengthAdjust="spacingAndGlyphs">SIN → NRT</text><text x="370" y="268" font-size="11" opacity=".65">FLIGHT</text><text x="370" y="286" font-size="16">WS 2028</text><text x="458" y="268" font-size="11" opacity=".65">SEAT</text><text x="458" y="286" font-size="16">24A</text></g>
-    <path d="M372 312v30M378 312v30M383 312v30M392 312v30M396 312v30M405 312v30M412 312v30M416 312v30M426 312v30M434 312v30M439 312v30M448 312v30M456 312v30M461 312v30M470 312v30" stroke="#242a68" stroke-width="2.5"/></g>
+  <g transform="rotate(6 458 255)" font-family="Inter, system-ui, sans-serif" font-weight="600" text-anchor="middle">
+    <rect x="366" y="150" width="184" height="210" rx="16" fill="#fff" stroke="#cfc3ea" stroke-width="2"/>
+    <path d="M366 188v-22q0-16 16-16h152q16 0 16 16v22z" fill="#4434a8"/>
+    <text x="458" y="174" font-size="12" letter-spacing="2" fill="#fff">BOARDING PASS</text>
+    <g fill="#242a68"><text x="403" y="222" font-size="24">SIN</text><text x="513" y="222" font-size="24">NRT</text>
+      <path transform="translate(447 203) rotate(90 11 11) scale(.92)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>
+      <g font-size="9" opacity=".6" letter-spacing=".5"><text x="403" y="238">SINGAPORE</text><text x="513" y="238">TOKYO</text><text x="416" y="266">FLIGHT</text><text x="504" y="266">SEAT</text></g>
+      <g font-size="15"><text x="416" y="285">WS 2028</text><text x="504" y="285">24A</text></g></g>
+    <path d="M378 302h160" stroke="#cfc3ea" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+    <path d="M400 318v26M405 318v26M411 318v26M415 318v26M422 318v26M426 318v26M434 318v26M438 318v26M443 318v26M451 318v26M456 318v26M460 318v26M468 318v26M474 318v26M478 318v26M486 318v26M492 318v26M496 318v26M504 318v26M509 318v26M515 318v26" stroke="#242a68" stroke-width="2.5"/></g>
   <g transform="translate(-18 0) rotate(-9 270 220)"><rect x="182" y="90" width="182" height="256" rx="14" fill="#7a63b8"/><rect x="182" y="90" width="16" height="256" rx="8" fill="#654fa1"/>
     <g fill="none" stroke="#f6efff" stroke-width="2.5" stroke-linecap="round"><circle cx="278" cy="212" r="40"/><ellipse cx="278" cy="212" rx="18" ry="40"/><path d="M238 212h80M244 191h68M244 233h68M222 210q-6 50 38 66M334 210q6 50-38 66M222 232l12-4M226 250l12-8M334 232l-12-4M330 250l-12-8"/><rect x="262" y="308" width="32" height="18" rx="4"/><circle cx="278" cy="317" r="4"/></g>
     <text x="278" y="143" text-anchor="middle" fill="#f6efff" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="28" letter-spacing="3">PASSPORT</text></g>
@@ -73,3 +80,15 @@ const COVERS = {
   database: `<ellipse cx="160" cy="45" rx="55" ry="17"/><path d="M105 45v90c0 9 25 17 55 17s55-8 55-17V45M105 75c0 9 25 17 55 17s55-8 55-17M105 105c0 9 25 17 55 17s55-8 55-17"/>`
 };
 const cover = (k) => `<svg class="shot cover" viewBox="0 0 320 180" aria-hidden="true" fill="none" stroke="#5a48ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${COVERS[k]}</svg>`;
+
+/* One skyline for each stop. */
+const SKYLINES = {
+  projects: `<svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax meet"><path d="M0 136h1200M250 136l8-90h22l-4 90M322 136l4-90h22v90M394 136l-2-90h22l8 90M244 46q92-20 184 0l-8-12q-84-18-168 0zM620 136a44 44 0 0 1 88 0M664 92v44M633 105l31 31M695 105l-31 31M800 136V70h34v66M844 136V42h30v94M884 136V84h36v52M940 136c-4-40 4-60 8-70 10 14 14 40 10 70M970 136c0-30 10-46 16-52 8 12 8 36 4 52M120 136q4-40 24-52M144 84q-24-6-34 10M144 84q4-22 26-22M144 84q22-4 30 14"/></svg>`,
+  experience: `<svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax meet"><path d="M0 136h1200M230 136q10-60 62-84-6 48 18 84M296 136q14-78 76-108-10 62 12 108M374 136q8-48 44-66-6 34 4 66M620 136q120-130 240 0M620 110h240M660 110v-22M700 110V78M740 110V71M780 110V78M820 110v-22M605 136V92h15v44M860 136V92h15v44M960 120q20-16 40 0zM980 120V76l26 36z"/></svg>`,
+  education: `<svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax meet"><path d="M0 136h1200M300 136V48l18-34 18 34v88M300 66h36M318 14V2M230 136V96h70M336 96h120v40M250 136v-24M275 136v-24M360 136v-24M390 136v-24M420 136v-24M660 136V60h30v76M790 136V60h30v76M690 90h100M690 104q50-30 100 0M660 60l15-20 15 20M790 60l15-20 15 20M880 136v-30a50 50 0 0 1 100 0v30M930 56V36M920 36h20"/></svg>`,
+  achievements: `<svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax meet"><path d="M0 136h1200M220 136l150-110h70l150 110M345 45l22 16 20-16 20 16 22-16 18 15M800 136V50M760 58q40-10 80 0M770 76h60M720 136q20-30 0-60M720 76q-30-30-46 0M720 76q26-34 48-6M930 136l8-24h44l8 24M942 112l6-22h24l6 22M952 90l4-22h8l4 22M960 68V48"/></svg>`,
+  certificates: `<svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax meet"><path d="M0 136h1200M300 136V96h240v40M270 96q50-8 70-44h160q20 36 70 44zM340 52q20-6 34-22h92q14 16 34 22M330 136v-28M390 136v-28M450 136v-28M510 136v-28M760 136l10-80h12l10 80M776 56V16M762 46h28M762 56h28M900 136q60-70 120 0M960 136q70-90 150 0"/></svg>`,
+  community: `<svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax meet"><path d="M0 136h1200M300 136l8-26h64l8 26M312 110v-24h56v24M304 86q36-6 36-20 0 14 36 20zM318 66v-18h44v18M310 48q30-6 30-18 0 12 30 18zM340 30V14M520 136q90-70 180 0M548 136q62-42 124 0M780 120q30 20 60 0zM810 120V96M880 136q10-50 0-90M880 66q20 4 30 24M880 80q-18 2-28 22M960 136q10-40 0-72M960 80q18 4 28 22"/></svg>`,
+  about: `<svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax meet"><path d="M0 136h1200M330 136V46q130-36 260 0v90M330 76q130-32 260 0M330 106q130-28 260 0M356 136v-16a12 12 0 0 1 24 0v16M408 136v-18a12 12 0 0 1 24 0v18M460 136v-20a12 12 0 0 1 24 0v20M512 136v-18a12 12 0 0 1 24 0v18M560 136v-16a10 10 0 0 1 20 0v16M760 136l14-104M800 136L786 32M774 32l6-14 6 14M766 70h30M880 136q-4-60 8-90 14 30 8 90M930 136q-4-44 6-66 12 22 8 66"/></svg>`,
+  contact: `<svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax meet"><path d="M0 136h1200M330 136l20-40h80l20 40M350 96l14-30h52l14 30M364 66l10-24h32l10 24M374 42L390 4l16 38M250 136l14-34h26l14 34M264 102l13-42 13 42M476 136l14-34h26l14 34M490 102l13-42 13 42M700 136q40-24 100 0zM720 122q40-10 66 0M750 118V92h20M900 136V84l40-30 40 30v52M890 90l50-42 50 42"/></svg>`,
+};
