@@ -43,12 +43,12 @@ if (PAGE === "home") {
   $("#skyline").innerHTML = SKYLINES[PAGE];
   const prev = STAMPS[(i + STAMPS.length - 1) % STAMPS.length], next = STAMPS[(i + 1) % STAMPS.length];
   /* side arrows and arrow keys move between stops */
-  document.body.insertAdjacentHTML("beforeend", `<a class="arrow prev" href="${prev.id}.html" aria-label="Previous stop: ${name(prev)}, ${prev.label}"><span aria-hidden="true">←</span><em aria-hidden="true">${name(prev)}</em></a><a class="arrow next" href="${next.id}.html" aria-label="Next stop: ${name(next)}, ${next.label}"><span aria-hidden="true">→</span><em aria-hidden="true">${name(next)}</em></a>`);
+  document.body.insertAdjacentHTML("beforeend", `<a class="arrow prev" href="${prev.id}.html" aria-label="Previous page: ${prev.label}"><span aria-hidden="true">←</span><em aria-hidden="true">${prev.label}</em></a><a class="arrow next" href="${next.id}.html" aria-label="Next page: ${next.label}"><span aria-hidden="true">→</span><em aria-hidden="true">${next.label}</em></a>`);
   document.addEventListener("keydown", (e) => {
     if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || document.querySelector("dialog[open]")) return;
     location.href = (e.key === "ArrowLeft" ? prev : next).id + ".html";
   });
-  put("stops", `<a href="${prev.id}.html"><span>← Previous stop</span><b>${name(prev)} · ${prev.label}</b></a><a href="${next.id}.html"><span>Next stop →</span><b>${name(next)} · ${next.label}</b></a>`);
+  put("stops", `<a href="${prev.id}.html"><span>← Previous</span><b>${prev.label}</b></a><a href="${next.id}.html"><span>Next →</span><b>${next.label}</b></a>`);
 }
 
 const media = (p) => p.img ? `<div class="shot${p.tall ? " tall" : ""}">${pic(p.img, p.name + " preview")}</div>` : cover(p.cover);
