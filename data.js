@@ -23,7 +23,7 @@ const SITE = {
       stack: ["React", "Vite", "FastAPI", "Python"],
       problem: "When a room suddenly becomes unavailable, someone has to find the affected bookings, check alternatives and avoid new clashes.",
       did: ["Led the team into the Top 10. We were the only Singapore Polytechnic group to make it.", "Room selection follows fixed rules and explains rejected options.", "When a second disruption happens, earlier moves that are still valid are kept."],
-      slides: [["Finals presentation", "ripplefix", 7, "assets/work/ripplefix-slides.pdf"]], video: "assets/work/ripplefix-demo.mp4", captions: "assets/work/ripplefix-demo.vtt", links: [["Live prototype", "https://ripple-fix.vercel.app"]]
+      slides: [["Finals presentation", "ripplefix", 7, "assets/work/ripplefix-slides.pdf"]], video: "assets/work/ripplefix-demo.mp4", captions: "assets/work/ripplefix-demo.vtt", videoTitle: "Mascot walkthrough", links: [["Live prototype", "https://ripple-fix.vercel.app"], ["Demo video", "https://youtu.be/Iyq1ogmAwEs"]]
     },
     {
       name: "Thryve", tag: "Personal project", role: "Full stack developer", img: "thryve", tall: true,
@@ -86,7 +86,7 @@ const SITE = {
   education: [
     { title: "Singapore Polytechnic", when: "Apr 2025 to Apr 2028", text: "Diploma in Applied AI & Analytics with a Minor in Business. GPA 3.71 / 4.0." },
     { title: "Project INC Pathway", when: "Years 2 and 3", text: "An industry capstone track building client facing software projects with partner companies." },
-    { title: "Hangzhou Overseas Learning Trip", when: "2026", text: "Studied how AI is used across industries." }
+    { title: "Hangzhou Overseas Learning Trip", when: "2026", img: "hangzhou", text: "Studied how AI is used across industries." }
   ],
   skills: [
     ["Languages and frameworks", "Python, JavaScript, HTML, CSS, MySQL, React, Node.js, Express, scikit-learn, Keras"],

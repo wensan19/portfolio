@@ -41,7 +41,9 @@ box.addEventListener("touchend", (e) => {
   if (Math.abs(dx) > 40) move(e.target.closest(".viewer"), dx < 0 ? 1 : -1);
 });
 
+/* YouTube links play inside the site. The link under the player is the fallback. */
 const youtubeId = (url) => (url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/) || [])[1];
+const player = (id, name) => `<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(name)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="links">${ext(["Watch on YouTube", `https://www.youtube.com/watch?v=${id}`])}</p>`;
 const big = (name, alt) => `<figure class="big">${pic(name, alt)}</figure>`;
 
 function openProject(p) {
@@ -52,14 +54,21 @@ function openProject(p) {
   const parts = [["", about]];
   (p.slides || []).forEach((set) => parts.push([set[0], slides(set)]));
   (p.notebooks || []).forEach(([title, src]) => parts.push([title, `<iframe class="notebook" src="${src}" title="${esc(title)}" loading="lazy"></iframe><p class="links"><a href="${src}" target="_blank" rel="noopener">Read full screen</a></p>`]));
-  if (p.video) parts.push(["Demo video", `<video controls playsinline preload="metadata" src="${p.video}#t=1">${p.captions ? `<track kind="captions" src="${p.captions}" srclang="en" label="English">` : ""}</video>`]);
-  const yt = p.links.map((l) => youtubeId(l[1])).find(Boolean);
-  if (yt) parts.push(["Video", `<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(p.name)} video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="links">${ext(["Watch on YouTube", `https://www.youtube.com/watch?v=${yt}`])}</p>`]);
+  if (p.video) parts.push([p.videoTitle || "Demo video", `<video controls playsinline preload="metadata" src="${p.video}#t=1">${p.captions ? `<track kind="captions" src="${p.captions}" srclang="en" label="English">` : ""}</video>`]);
+  p.links.forEach(([label, url]) => { const id = youtubeId(url); if (id) parts.push([label, player(id, `${p.name} video`)]); });
   openBox(`<p class="tag">${esc(p.tag)}</p><h3 id="detail-h">${esc(p.name)}</h3>`, parts);
 }
 const openPhoto = (tag, title, img, text) => openBox(`<p class="tag">${esc(tag)}</p><h3 id="detail-h">${esc(title)}</h3>`, [["", `${img ? big(img, title) : ""}<p>${esc(text)}</p>`]]);
 
 document.addEventListener("click", (e) => {
+  const v = e.target.closest("a[href]"), vid = v && !box.contains(v) && youtubeId(v.href);
+  if (vid && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    e.preventDefault();
+    const card = v.closest("article"), name = card?.querySelector("h3")?.textContent || "Video";
+    openBox(`<h3 id="detail-h">${esc(name)}</h3>`, [["", player(vid, `${name} video`)]]);
+    document.documentElement.classList.add("locked");
+    return;
+  }
   const d = e.target.closest("[data-project]"), c = e.target.closest("[data-com]"), r = e.target.closest("[data-cert]");
   if (d) openProject([...SITE.featured, ...SITE.more].find((x) => x.name === d.dataset.project));
   else if (c) { const x = SITE.community[c.dataset.com]; openPhoto(x.when, x.title, x.img, x.text); }

@@ -78,3 +78,4 @@ html.locked{overflow:hidden}
 #detail section{margin:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}#detail section>div{padding:0}
 #detail .part+.part{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--line)}
 #detail iframe.notebook{aspect-ratio:auto;height:65vh;background:#fff;border:1px solid var(--line)}
+.edu-photo img{display:block;width:100%;max-width:420px;height:auto;margin-top:.75rem;border-radius:10px}

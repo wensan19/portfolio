@@ -4,7 +4,7 @@ const more = (attr, label, name) => `<button type="button" class="more-link" ${a
 const project = (p) => item(p.name, p.tag, p.summary, (p.note ? `<p class="note">${esc(p.note)}</p>` : "") + `<p class="links">${more(`data-project="${esc(p.name)}"`, "View project", p.name)}${p.links.filter((l) => !l[1].startsWith("assets/")).slice(0, 1).map(ext).join("")}</p>`, thumb(p, p.name + " preview"), p.inc ? "opens inc" : "opens");
 put("groups", GROUPS.map(([name, types]) => `<h3 class="group">${name}</h3>${inGroup([...SITE.featured, ...SITE.more], types).map(project).join("")}`).join(""));
 put("exp", SITE.experience.map((x) => item(x.role, `${x.org} · ${x.when}`, "", `<ul>${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`)).join(""));
-put("edu", SITE.education.map((x) => item(x.title, x.when, x.text)).join(""));
+put("edu", SITE.education.map((x) => item(x.title, x.when, x.text, x.img ? `<div class="edu-photo">${pic(x.img, x.title)}</div>` : "")).join(""));
 put("skills", SITE.skills.map(([k, v]) => `<p><strong>${k}:</strong> ${v}</p>`).join(""));
 put("ach", SITE.achievements.map((a) => item(a.title, a.when, a.text, `<p class="links">${more(`data-project="${esc(a.project)}"`, "View project", a.title)}</p>`, thumb(a, a.title), "opens")).join(""));
 const cert = (c, i) => `<li><a href="assets/img/${c.img}.webp" data-cert="${i}">${esc(c.title)}</a></li>`;
