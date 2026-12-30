@@ -1,3 +1,71 @@
+// stamp page photos from Wikimedia Commons
+const PHOTOS = {
+  "projects": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Singapore_Marina_Bay_Dusk_2018-02-27.jpg/1280px-Singapore_Marina_Bay_Dusk_2018-02-27.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Singapore_Marina_Bay_Dusk_2018-02-27.jpg",
+    "alt": "Marina Bay, Singapore at dusk",
+    "who": "Benh LIEU SONG",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "experience": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%283%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%283%29_2019-06-21.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_%283%29_2019-06-21.jpg",
+    "alt": "Sydney Opera House and Harbour Bridge at dusk",
+    "who": "Benh LIEU SONG",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "education": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Big_Ben_at_sunset_-_2014-10-27_17-30.jpg/1280px-Big_Ben_at_sunset_-_2014-10-27_17-30.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Big_Ben_at_sunset_-_2014-10-27_17-30.jpg",
+    "alt": "Big Ben in London at sunset",
+    "who": "Colin",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "achievements": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Mount_Fuji_at_sunset%2C_March_2025.jpg/1280px-Mount_Fuji_at_sunset%2C_March_2025.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset%2C_March_2025.jpg",
+    "alt": "Mount Fuji at sunset",
+    "who": "Romain Guy",
+    "lic": "CC0",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "certificates": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Gyeonghoeru_%28Royal_Banquet_Hall%29_at_Gyeongbokgung_Palace%2C_Seoul.jpg/1280px-Gyeonghoeru_%28Royal_Banquet_Hall%29_at_Gyeongbokgung_Palace%2C_Seoul.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gyeonghoeru_%28Royal_Banquet_Hall%29_at_Gyeongbokgung_Palace%2C_Seoul.jpg",
+    "alt": "Gyeongbokgung Palace in Seoul",
+    "who": "Frank Schulenburg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "community": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Badaling_China_Great-Wall-of-China-01.jpg/1280px-Badaling_China_Great-Wall-of-China-01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Badaling_China_Great-Wall-of-China-01.jpg",
+    "alt": "The Great Wall of China at Badaling",
+    "who": "CEphoto, Uwe Aranas",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "about": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg/1280px-Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+    "alt": "The Colosseum in Rome at night",
+    "who": "Diliff",
+    "lic": "CC BY-SA 2.5",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "contact": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/The_sculptures_of_two_mythical_giant_demons%2C_Thotsakan_and_Sahatsadecha%2C_guarding_the_eastern_gate_of_the_main_chapel_of_Wat_Arun%2C_Bangkok.jpg/1280px-The_sculptures_of_two_mythical_giant_demons%2C_Thotsakan_and_Sahatsadecha%2C_guarding_the_eastern_gate_of_the_main_chapel_of_Wat_Arun%2C_Bangkok.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_sculptures_of_two_mythical_giant_demons%2C_Thotsakan_and_Sahatsadecha%2C_guarding_the_eastern_gate_of_the_main_chapel_of_Wat_Arun%2C_Bangkok.jpg",
+    "alt": "Wat Arun in Bangkok at blue hour",
+    "who": "BerryJ",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+};
+
 document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></svg>`);
 const PAGE = document.body.dataset.page || "home";
 const KEY = "passport-visited";
@@ -45,6 +113,12 @@ if (PAGE === "home") {
   const name = (x) => x.city.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
   $("#place").textContent = "Arrived in " + name(s);
   $("#arrive-stamp").innerHTML = stampSVG(s);
+  const ph = PHOTOS[document.body.dataset.page];
+  if (ph) {
+    $("#arrive-stamp").insertAdjacentHTML("beforebegin", `<figure class="arrive-photo"><img src="${ph.src}" alt="${ph.alt}"><figcaption><a href="${ph.page}" target="_blank" rel="noopener">Photo: ${ph.who}</a>, <a href="${ph.licUrl}" target="_blank" rel="noopener">${ph.lic}</a></figcaption></figure>`);
+    const img = $(".arrive-photo img");
+    img.addEventListener("error", () => img.closest("figure").remove());
+  }
   $("#skyline").innerHTML = SKYLINES[PAGE];
   const prev = STAMPS[(i + STAMPS.length - 1) % STAMPS.length], next = STAMPS[(i + 1) % STAMPS.length];
   /* side arrows and arrow keys move between stops */
