@@ -123,7 +123,6 @@ if (PAGE === "home") {
     probe.onerror = () => { hero.classList.remove("has-photo"); hero.querySelector(".arrive-credit")?.remove(); };
     probe.src = ph.src;
   }
-  $("#skyline").innerHTML = SKYLINES[PAGE];
   const prev = STAMPS[(i + STAMPS.length - 1) % STAMPS.length], next = STAMPS[(i + 1) % STAMPS.length];
   /* side arrows and arrow keys move between stops */
   document.body.insertAdjacentHTML("beforeend", `<a class="arrow prev" href="${prev.id}.html" aria-label="Previous page: ${prev.label}"><span aria-hidden="true">←</span><em aria-hidden="true">${prev.label}</em></a><a class="arrow next" href="${next.id}.html" aria-label="Next page: ${next.label}"><span aria-hidden="true">→</span><em aria-hidden="true">${next.label}</em></a>`);

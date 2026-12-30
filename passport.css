@@ -244,3 +244,8 @@ dialog iframe.notebook{aspect-ratio:auto;height:65vh;background:#fff;border:1px 
 .arrive-credit{position:absolute;right:.9rem;bottom:.5rem;z-index:2;margin:0;font-size:.7rem;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .arrive-credit a{color:inherit}
 
+
+/* line drawings removed */
+.skyline{display:none}
+.arrive.has-photo .arrive-in{padding-bottom:3rem}
+.arrive-in{padding-bottom:2.5rem}
