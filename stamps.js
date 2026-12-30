@@ -1,5 +1,7 @@
 /* Passport stamps and hero illustration, drawn as SVG so they stay sharp on any screen. */
 const STAMPS = [
+  { id: "about", label: "About me", city: "ITALY", word: "ABOUT ME", ink: "#8d2f6b", shape: "perf",
+    art: `<path d="M56 134V78q44-16 88 0v56M56 98q44-14 88 0M56 118q44-12 88 0M50 134h100M68 134v-9a6 6 0 0 1 12 0v9M94 134v-10a6 6 0 0 1 12 0v10M120 134v-9a6 6 0 0 1 12 0v9M70 94v-8M94 90v-8M106 90v-8M130 94v-8"/>` },
   { id: "projects", label: "Projects", city: "SINGAPORE", word: "PROJECTS", ink: "#4434a8", shape: "perf",
     art: `<path d="M68 122h64l8 10H60zM74 122V86h52v36M84 112V96M92 112V96M108 112V96M116 112V96M80 96q20-10 40 0"/>` },
   { id: "experience", label: "Experience", city: "AUSTRALIA", word: "EXPERIENCE", ink: "#8d2f6b", shape: "circle",
@@ -12,8 +14,6 @@ const STAMPS = [
     art: `<path d="M54 134v-30h92v30M46 104q20-4 28-22h52q8 18 28 22zM66 82q14-4 20-16h28q6 12 20 16M88 134v-14q12-14 24 0v14"/>` },
   { id: "community", label: "Community", city: "CHINA", word: "COMMUNITY", ink: "#242a68", shape: "oval",
     art: `<path d="M52 128q48-44 96 0M70 128q30-24 60 0M100 92V66M86 92h28M80 80q20-4 20-14 0 10 20 14M50 138q8-5 16 0t16 0 16 0 16 0 16 0 16 0"/>` },
-  { id: "about", label: "About me", city: "ITALY", word: "ABOUT ME", ink: "#8d2f6b", shape: "perf",
-    art: `<path d="M56 134V78q44-16 88 0v56M56 98q44-14 88 0M56 118q44-12 88 0M50 134h100M68 134v-9a6 6 0 0 1 12 0v9M94 134v-10a6 6 0 0 1 12 0v10M120 134v-9a6 6 0 0 1 12 0v9M70 94v-8M94 90v-8M106 90v-8M130 94v-8"/>` },
   { id: "contact", label: "Contact", city: "THAILAND", word: "CONTACT", ink: "#4434a8", shape: "oval",
     art: `<path d="M56 90h54v38H56zM56 90l27 22 27-22M134 132V62M122 132l6-30h12l6 30M126 92h16M130 76h8"/>` }
 ];

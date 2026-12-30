@@ -147,7 +147,7 @@ const SITE = {
     "I am the eldest of three siblings, and growing up with deaf parents taught me patience, empathy and to see things from another person's point of view before judging.",
     "I love travelling and have visited 21 countries. A favourite memory is a pizza and gelato making class in Italy, where I met new friends and earned a certificate."
   ],
-  interests: [["Skiing", "skiing"], ["Golf", "golf"], ["Crochet flowers", "flowers"], ["Vlogging", "vlog"]]
+  interests: [["Skiing", "skiing"], ["Crochet flowers", "flowers"], ["Vlogging", "vlog"]]
 };
 
 /* Longer notes shown inside each pop up, matched by project name or entry title. */
