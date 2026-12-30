@@ -60,62 +60,58 @@ const card = (p) => `<article class="opens">${media(p)}<div class="body"><p clas
 /* One pop up for projects, photos and certificates. */
 document.body.insertAdjacentHTML("beforeend", `<dialog id="detail" aria-labelledby="detail-h"></dialog>`);
 const box = $("#detail");
-let deck = null; /* slide set on screen: { base, total, at } */
-
-function showSlide(n) {
-  deck.at = (n + deck.total) % deck.total;
-  $("#slide", box).src = `assets/slides/${deck.base}-${deck.at + 1}.webp`;
-  $("#slide", box).alt = `Page ${deck.at + 1} of ${deck.total}`;
-  $("#slide-no", box).textContent = `${deck.at + 1} / ${deck.total}`;
+function showSlide(viewer, n) {
+  const total = Number(viewer.dataset.total), at = (n + total) % total, img = $("img", viewer);
+  viewer.dataset.at = at;
+  img.src = `assets/slides/${viewer.dataset.base}-${at + 1}.webp`;
+  img.alt = `Page ${at + 1} of ${total}`;
+  $(".slide-no", viewer).textContent = `${at + 1} / ${total}`;
 }
+const move = (viewer, by) => showSlide(viewer, Number(viewer.dataset.at) + by);
+const slides = ([title, base, total, pdf]) => `<div class="viewer" tabindex="0" role="group" aria-label="${esc(title)}" data-base="${base}" data-total="${total}" data-at="0">
+  <img src="assets/slides/${base}-1.webp" alt="Page 1 of ${total}" loading="lazy"><div class="viewer-bar"><button type="button" data-step="-1" aria-label="Previous page">←</button><span class="slide-no" aria-live="polite">1 / ${total}</span><button type="button" data-step="1" aria-label="Next page">→</button></div></div><p class="links">${ext(["Open the PDF", pdf])}</p>`;
 
-function openBox(head, tabs) {
-  const bar = tabs.length > 1 ? `<div class="tabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-tab="${i}">${t[0]}</button>`).join("")}</div>` : "";
-  box.innerHTML = `<button type="button" class="close" aria-label="Close">×</button>${head}${bar}<div id="panel"></div>`;
-  const show = (i) => {
-    deck = null;
-    const [, html, set] = tabs[i];
-    $("#panel", box).innerHTML = html;
-    if (set) { deck = { base: set[1], total: set[2], at: 0 }; showSlide(0); }
-    box.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", Number(b.dataset.tab) === i));
-  };
-  box.onclick = (e) => {
-    const t = e.target.closest("[data-tab]"), step = e.target.closest("[data-step]");
-    if (e.target === box || e.target.closest(".close")) box.close();
-    else if (t) show(Number(t.dataset.tab));
-    else if (step) showSlide(deck.at + Number(step.dataset.step));
-  };
-  show(0);
+/* Everything about one item, stacked so it can be read by scrolling down. */
+function openBox(head, sections) {
+  box.innerHTML = `<button type="button" class="close" aria-label="Close">×</button>${head}` +
+    sections.map(([title, html]) => `<section class="part">${title ? `<h4 class="part-h">${esc(title)}</h4>` : ""}${html}</section>`).join("");
   box.showModal();
   box.scrollTop = 0;
 }
-box.addEventListener("close", () => { box.innerHTML = ""; deck = null; document.documentElement.classList.remove("locked"); }); /* also stops any video */
+box.addEventListener("click", (e) => {
+  const step = e.target.closest("[data-step]");
+  if (e.target === box || e.target.closest(".close")) box.close();
+  else if (step) move(step.closest(".viewer"), Number(step.dataset.step));
+});
+box.addEventListener("close", () => { box.innerHTML = ""; document.documentElement.classList.remove("locked"); }); /* also stops any video */
 box.addEventListener("keydown", (e) => {
-  if (!deck || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+  const viewer = e.target.closest(".viewer");
+  if (!viewer || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
   e.preventDefault();
-  showSlide(deck.at + (e.key === "ArrowRight" ? 1 : -1));
+  move(viewer, e.key === "ArrowRight" ? 1 : -1);
 });
 let touchX = null;
-box.addEventListener("touchstart", (e) => { touchX = e.target.id === "slide" ? e.touches[0].clientX : null; }, { passive: true });
+box.addEventListener("touchstart", (e) => { touchX = e.target.closest(".viewer img") ? e.touches[0].clientX : null; }, { passive: true });
 box.addEventListener("touchend", (e) => {
-  if (touchX === null || !deck) return;
-  const move = e.changedTouches[0].clientX - touchX;
-  if (Math.abs(move) > 40) showSlide(deck.at + (move < 0 ? 1 : -1));
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) move(e.target.closest(".viewer"), dx < 0 ? 1 : -1);
 });
 
 const youtubeId = (url) => (url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/) || [])[1];
 const big = (name, alt) => `<figure class="big">${pic(name, alt)}</figure>`;
 
 function openProject(p) {
+  const outside = p.links.filter((l) => !l[1].startsWith("assets/") && !youtubeId(l[1]));
   const about = `${p.img ? big(p.img, p.name + " preview") : ""}<p>${esc(p.summary)}</p>
     ${p.problem ? `<h4>Problem</h4><p>${esc(p.problem)}</p><h4>My role: ${esc(p.role)}</h4><ul>${p.did.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-    ${(p.gallery || []).filter((g) => g !== p.img).map((g) => big(g, p.name)).join("")}${chips(p.stack)}${links(p.links)}`;
-  const tabs = [["Overview", about]];
-  (p.slides || []).forEach((set) => tabs.push([set[0], `<div class="viewer"><img id="slide" alt=""><div class="viewer-bar"><button type="button" data-step="-1" aria-label="Previous page">←</button><span id="slide-no" aria-live="polite"></span><button type="button" data-step="1" aria-label="Next page">→</button></div></div><p class="links">${ext(["Open the PDF", set[3]])}</p>`, set]));
-  if (p.video) tabs.push(["Demo video", `<video controls playsinline preload="metadata" src="${p.video}"></video>`]);
+    ${(p.gallery || []).filter((g) => g !== p.img).map((g) => big(g, p.name)).join("")}${chips(p.stack)}${links([...outside, ...p.links.filter((l) => l[1].endsWith(".ipynb"))].filter((l, i, all) => all.indexOf(l) === i))}`;
+  const parts = [["", about]];
+  (p.slides || []).forEach((set) => parts.push([set[0], slides(set)]));
+  if (p.video) parts.push(["Demo video", `<video controls playsinline preload="metadata" src="${p.video}#t=1"></video>`]);
   const yt = p.links.map((l) => youtubeId(l[1])).find(Boolean);
-  if (yt) tabs.push(["Demo video", `<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(p.name)} video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="links">${ext(["Watch on YouTube", `https://www.youtube.com/watch?v=${yt}`])}</p>`]);
-  openBox(`<p class="tag">${esc(p.tag)}</p><h3 id="detail-h">${esc(p.name)}</h3>`, tabs);
+  if (yt) parts.push(["Video", `<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(p.name)} video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="links">${ext(["Watch on YouTube", `https://www.youtube.com/watch?v=${yt}`])}</p>`]);
+  openBox(`<p class="tag">${esc(p.tag)}</p><h3 id="detail-h">${esc(p.name)}</h3>`, parts);
 }
 const openPhoto = (tag, title, img, text) => openBox(`<p class="tag">${esc(tag)}</p><h3 id="detail-h">${esc(title)}</h3>`, [["", `${img ? big(img, title) : ""}<p>${esc(text)}</p>`]]);
 
