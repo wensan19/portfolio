@@ -134,10 +134,10 @@ const SITE = {
     { title: "Group Leader, Swift UI Nano Boot Camp", when: "Sep 2025", img: "swift", text: "Led the design of an inclusive diet and exercise app and presented it at Apple." },
     { title: "LEAP Experiential Learning Programme", when: "2025", img: "leap", text: "Leadership development camp for school leaders, held in Batam." },
     { title: "Workshops with the Deaf community", when: "2025", img: "plush", text: "Ran hands on sock toy sewing, terrarium and painting sessions." },
-    { title: "AI for Seniors workshop", when: "SPAI and Youth Corps", text: "Helped seniors use AI safely and avoid scams." },
+    { title: "AI for Seniors workshop", when: "SPAI and Youth Corps", img: "seniors", text: "Helped seniors use AI safely and avoid scams." },
     { title: "SP CARES Tree Planting", when: "2025", img: "tree", text: "Joined a community tree planting activity." },
     { title: "Food From the Heart", when: "2025", img: "ffth", fit: "contain", text: "Donated food to support the community." },
-    { title: "Basic Peer Support Skills Training", when: "2025", text: "Training at Singapore Polytechnic." }
+    { title: "Basic Peer Support Skills Training", when: "2025", img: "cpr", fit: "contain", text: "Training at Singapore Polytechnic, where I also learnt CPR and AED." }
   ],
 
   about: [
