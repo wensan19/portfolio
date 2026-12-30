@@ -143,7 +143,9 @@ const SITE = {
   ],
 
   about: [
-    "I am a Year 2 student in Applied AI & Analytics at Singapore Polytechnic. I like that AI can be applied across many industries, and I enjoy building tools that solve practical problems.",
+    "I am a Year 2 student in Applied AI & Analytics at Singapore Polytechnic, with a minor in Business. I like that AI can be applied across many industries, and the business side helps me think about who a tool is for and whether it is worth building.",
+    "What I enjoy most is making things. I like starting from a real problem, often a personal one, and building something that helps. CompanionCall began that way, when I wanted my grandfather to be able to call the people he loved without struggling with a phone.",
+    "I also love expanding my knowledge. I enjoy learning new tools and ideas, and I learn best by using them to build something real.",
     "I am the eldest of three siblings, and growing up with deaf parents taught me patience, empathy and to see things from another person's point of view before judging.",
     "I love travelling and have visited 21 countries. A favourite memory is a pizza and gelato making class in Italy, where I met new friends and earned a certificate."
   ],

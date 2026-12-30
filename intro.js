@@ -35,41 +35,64 @@
       <button type="button" class="in-go">Scan passport</button>
       <p class="in-note">Turn your sound on</p>
     </div>
-    <svg class="in-unicorn" viewBox="0 0 120 100" aria-hidden="true">
-      <g transform="translate(60,50)">
-        <!-- body -->
-        <ellipse cx="0" cy="8" rx="22" ry="14" fill="#f0e6ff"/>
-        <!-- neck + head -->
-        <path d="M18 0 Q22 -18 16 -28 Q12 -34 8 -30 Q6 -28 8 -22 L14 -6z" fill="#f0e6ff"/>
-        <ellipse cx="16" cy="-30" rx="10" ry="8" fill="#f0e6ff"/>
-        <!-- horn -->
-        <polygon points="18,-38 21,-54 24,-37" fill="#ffd700"/>
-        <line x1="19" y1="-50" x2="23" y2="-39" stroke="#ffeb80" stroke-width="1" opacity=".7"/>
-        <!-- eye -->
-        <circle cx="20" cy="-31" r="2" fill="#2a1f6e"/>
-        <circle cx="21" cy="-32" r=".7" fill="#fff"/>
-        <!-- ear -->
-        <polygon points="12,-35 10,-42 16,-36" fill="#e8d4ff"/>
-        <!-- rainbow mane -->
-        <path d="M12 -36 Q6 -32 8 -24 Q5 -20 10 -14" fill="none" stroke="#ff6b9d" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M10 -34 Q4 -28 7 -22 Q3 -16 8 -10" fill="none" stroke="#ffb703" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M8 -32 Q2 -26 5 -18 Q1 -14 6 -6" fill="none" stroke="#6ff0b0" stroke-width="2.5" stroke-linecap="round"/>
-        <!-- wings -->
-        <path d="M4 -2 Q-14 -24 -6 -30 Q2 -28 8 -16 Q6 -26 -2 -34 Q6 -32 14 -18" fill="#dfc8ff" opacity=".8"/>
-        <path d="M2 0 Q-16 -20 -8 -26 Q0 -24 6 -12" fill="#e8d4ff" opacity=".6"/>
-        <!-- legs (galloping) -->
-        <line x1="-10" y1="18" x2="-18" y2="30" stroke="#e0d0f8" stroke-width="3" stroke-linecap="round"/>
-        <line x1="-4" y1="20" x2="4" y2="32" stroke="#e0d0f8" stroke-width="3" stroke-linecap="round"/>
-        <line x1="6" y1="20" x2="14" y2="30" stroke="#e0d0f8" stroke-width="3" stroke-linecap="round"/>
-        <line x1="12" y1="18" x2="6" y2="32" stroke="#e0d0f8" stroke-width="3" stroke-linecap="round"/>
-        <!-- rainbow tail -->
-        <path d="M-20 4 Q-34 -6 -38 2 Q-42 10 -34 8 Q-30 6 -22 10" fill="none" stroke="#ff6b9d" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M-20 6 Q-36 -2 -40 6 Q-44 14 -36 12 Q-32 10 -22 14" fill="none" stroke="#ffb703" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M-20 8 Q-38 2 -42 10 Q-46 18 -38 16 Q-34 14 -22 16" fill="none" stroke="#6ff0b0" stroke-width="2.5" stroke-linecap="round"/>
-        <!-- sparkle dots trailing -->
-        <circle cx="-30" cy="-2" r="1.5" fill="#ffd700" opacity=".8"/>
-        <circle cx="-36" cy="4" r="1" fill="#ff6b9d" opacity=".7"/>
-        <circle cx="-42" cy="-4" r="1.2" fill="#79b8ff" opacity=".6"/>
+    <svg class="in-unicorn" viewBox="0 0 230 170" aria-hidden="true">
+      <defs>
+        <linearGradient id="u-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ece0ff"/>
+        </linearGradient>
+        <linearGradient id="u-wing" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdb6ff"/>
+        </linearGradient>
+        <linearGradient id="u-horn" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#f6b42e"/><stop offset=".6" stop-color="#ffd85e"/><stop offset="1" stop-color="#fff4c2"/>
+        </linearGradient>
+      </defs>
+      <!-- rainbow tail streaming behind -->
+      <g fill="none" stroke-width="5" stroke-linecap="round">
+        <path d="M70 92 C40 84 24 104 10 126" stroke="#ff5d8f"/>
+        <path d="M70 97 C38 94 20 114 9 138" stroke="#ff9e3d"/>
+        <path d="M71 102 C40 102 22 122 13 148" stroke="#ffd93d"/>
+        <path d="M72 106 C46 112 30 128 22 150" stroke="#5fd68a"/>
+        <path d="M73 110 C50 120 38 134 32 153" stroke="#53a9ff"/>
+      </g>
+      <!-- far legs -->
+      <g fill="none" stroke="#c4aee9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M92 114 L80 134 L70 152"/><path d="M150 116 L160 134 L170 150"/>
+      </g>
+      <g fill="#8d6fcf"><ellipse cx="68" cy="153" rx="6" ry="4"/><ellipse cx="172" cy="151" rx="6" ry="4"/></g>
+      <!-- wing -->
+      <g fill="url(#u-wing)" stroke="#b79cf0" stroke-width="1.2">
+        <path d="M110 80 C88 40 60 30 42 36 C66 46 72 60 88 72 C64 58 50 60 40 66 C66 72 80 88 112 88 Z"/>
+        <path d="M108 82 C92 54 72 46 58 50 C74 58 80 70 96 80 Z" fill="#e3d4ff" opacity=".7" stroke="none"/>
+      </g>
+      <!-- body, neck, head -->
+      <path fill="url(#u-body)" stroke="#cbb8ef" stroke-width="1.5" d="M70 92 C60 80 66 70 78 72 C100 62 128 64 146 76 C150 68 150 58 156 50 C150 46 150 38 158 34 C160 26 168 24 172 28 C176 22 184 22 186 28 C190 26 196 30 194 36 L182 50 C178 54 173 54 170 48 C166 54 163 60 165 68 C169 78 160 88 150 92 C150 106 146 118 142 122 C138 124 133 122 133 117 C135 109 133 101 127 97 C111 101 91 101 79 95 C79 105 77 117 73 121 C69 123 64 121 64 116 C66 108 66 100 70 92 Z"/>
+      <!-- ear -->
+      <path fill="#ddccf7" d="M159 36 l-5 -13 13 9 z"/>
+      <!-- horn -->
+      <path fill="url(#u-horn)" stroke="#e0a022" stroke-width=".8" d="M176 26 l6 -24 6 24 z"/>
+      <g stroke="#e8b23a" stroke-width="1" fill="none" opacity=".65">
+        <path d="M177 20 l10 2"/><path d="M178 13 l8 2"/><path d="M180 7 l5 1"/>
+      </g>
+      <!-- eye -->
+      <circle cx="184" cy="40" r="2.6" fill="#2a1f5e"/>
+      <circle cx="185" cy="39" r=".9" fill="#fff"/>
+      <!-- rainbow mane -->
+      <g fill="none" stroke-width="4.5" stroke-linecap="round">
+        <path d="M167 32 C157 38 159 50 151 58" stroke="#ff5d8f"/>
+        <path d="M163 32 C153 40 155 52 147 62" stroke="#ff9e3d"/>
+        <path d="M159 34 C149 42 151 56 143 66" stroke="#ffd93d"/>
+        <path d="M155 38 C147 46 147 60 141 70" stroke="#5fd68a"/>
+        <path d="M151 44 C145 52 143 64 139 74" stroke="#53a9ff"/>
+      </g>
+      <!-- near legs -->
+      <g fill="none" stroke="#f3ebff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M128 114 L118 134 L110 152"/><path d="M142 116 L154 130 L166 146"/>
+      </g>
+      <g fill="#a98be6"><ellipse cx="108" cy="154" rx="6.5" ry="4"/><ellipse cx="168" cy="148" rx="6.5" ry="4"/></g>
+      <!-- sparkles -->
+      <g fill="#fff6c0">
+        <circle cx="58" cy="68" r="2.2"/><circle cx="44" cy="98" r="1.6"/><circle cx="52" cy="124" r="1.9"/>
       </g>
     </svg>
     <button type="button" class="in-skip">Skip</button>`;
@@ -150,33 +173,29 @@
 
   // soft wind chimes, played before the scan starts
   const chimes = () => {
-    const scale = [1319, 1568, 1760, 2093, 2349, 2637, 3136];
-    let t = 0;
-    for (let i = 0; i < 11; i++) {
+    const scale = [784, 988, 1175, 1319, 1568, 1760, 2093];
+    let t = .05;
+    for (let i = 0; i < 14; i++) {
       const f = scale[Math.floor(Math.random() * scale.length)];
-      t += .08 + Math.random() * .16;
-      tone(f, t, 1.1, "sine", .07, f * .995);
-      tone(f * 2.76, t, .5, "sine", .012);
+      t += .1 + Math.random() * .17;
+      tone(f, t, 1.6, "sine", .22, f * .997);
+      tone(f * 2.4, t, .7, "sine", .06);
+      tone(f * .5, t, 1.2, "triangle", .05);
     }
-    tone(2093, t + .2, 1.4, "sine", .06);
-    tone(3136, t + .32, 1.4, "sine", .045);
+    tone(1568, t + .25, 2, "sine", .2);
+    tone(2093, t + .4, 2, "sine", .16);
   };
-  const flyBack = () => {
-    const u = el.querySelector(".in-unicorn").cloneNode(true);
-    u.classList.remove("in-fly");
-    u.classList.add("in-back");
-    el.appendChild(u);
-    void u.offsetWidth;
-    u.classList.add("in-fly-back");
+  const flyAcross = () => {
+    el.querySelector(".in-unicorn").classList.add("in-fly");
     if (ctx) {
-      [3136, 2637, 2349, 2093, 1760, 1568, 1319, 1175].forEach((f, i) => {
-        tone(f, i * .11, .22, "sine", .06, f * .98);
-        tone(f * 1.5, .04 + i * .11, .12, "triangle", .025);
+      [1047, 1175, 1319, 1568, 1760, 2093, 2349, 2637, 3136].forEach((f, i) => {
+        tone(f, i * .2, .5, "sine", .13, f * 1.01);
+        tone(f * 1.5, .05 + i * .2, .25, "triangle", .04);
       });
     }
   };
 
-  const LEAD = still ? 0 : 1700;
+  const LEAD = still ? 0 : 2900;
   go.addEventListener("click", () => {
     remember();
     go.disabled = true;
@@ -205,8 +224,8 @@
         tone(90, .08, .18, "sine", .3, 30);
       }
     });
-    if (!still) later(LEAD + 3300, flyBack);
-    later(LEAD + (still ? 4200 : 5900), finish);
+    if (!still) later(LEAD + 3300, flyAcross);
+    later(LEAD + (still ? 4200 : 6900), finish);
   });
   el.querySelector(".in-skip").addEventListener("click", finish);
   el.addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); });

@@ -100,26 +100,17 @@ html.intro-on{overflow:hidden}
 .in-book{animation:in-up .7s cubic-bezier(.23,1,.32,1) both,in-edge 3.2s ease-in-out .7s infinite}
 #intro.stamped .in-book{animation:in-thud .35s cubic-bezier(.3,.7,.4,1),in-edge 3.2s ease-in-out infinite}
 @keyframes in-edge{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.2),0 15px 40px rgba(0,0,0,.35),0 30px 80px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18),0 0 18px rgba(255,200,110,.25)}50%{box-shadow:0 2px 8px rgba(0,0,0,.2),0 15px 40px rgba(0,0,0,.35),0 30px 80px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3),0 0 46px rgba(255,200,110,.6)}}
-/* unicorn flyover */
-.in-unicorn{position:absolute;width:clamp(60px,14vw,110px);height:auto;left:-15%;top:18%;opacity:0;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,215,0,.5))}
-.in-unicorn.in-fly{animation:in-fly 2.4s ease-in-out forwards}
+/* unicorn flyover, left to right */
+.in-unicorn{position:absolute;left:0;top:50%;width:clamp(170px,34vw,340px);height:auto;opacity:0;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3)) drop-shadow(0 0 14px rgba(255,235,160,.55));will-change:transform}
+.in-unicorn.in-fly{animation:in-fly 3.2s ease-in-out forwards}
 @keyframes in-fly{
-0%{opacity:0;transform:translate(0,0) rotate(-5deg)}
-8%{opacity:1}
-25%{transform:translate(28vw,-12px) rotate(2deg)}
-50%{transform:translate(55vw,8px) rotate(-3deg)}
-75%{transform:translate(82vw,-10px) rotate(2deg)}
-92%{opacity:1}
-100%{opacity:0;transform:translate(115vw,0) rotate(-2deg)}}
-.in-unicorn.in-back{left:auto;right:-15%;top:62%}
-.in-unicorn.in-fly-back{animation:in-fly-back 2.4s ease-in-out forwards}
-@keyframes in-fly-back{
-0%{opacity:0;transform:translate(0,0) scaleX(-1) rotate(5deg)}
-8%{opacity:1}
-25%{transform:translate(-28vw,10px) scaleX(-1) rotate(-2deg)}
-50%{transform:translate(-55vw,-8px) scaleX(-1) rotate(3deg)}
-75%{transform:translate(-82vw,10px) scaleX(-1) rotate(-2deg)}
-92%{opacity:1}
-100%{opacity:0;transform:translate(-115vw,0) scaleX(-1) rotate(2deg)}}
+0%{opacity:0;transform:translate(-110%,0) rotate(-3deg)}
+6%{opacity:1}
+20%{transform:translate(calc(18vw - 55%),-22px) rotate(2deg)}
+40%{transform:translate(calc(40vw - 55%),14px) rotate(-3deg)}
+60%{transform:translate(calc(62vw - 55%),-24px) rotate(2deg)}
+80%{transform:translate(calc(84vw - 55%),10px) rotate(-2deg)}
+94%{opacity:1}
+100%{opacity:0;transform:translate(calc(100vw + 10%),-12px) rotate(1deg)}}
 #intro.chiming .in-go,#intro.chiming .in-note{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.in-corner{display:none}.in-sway{transform:none!important}.in-unicorn{display:none}}

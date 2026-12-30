@@ -115,9 +115,13 @@ if (PAGE === "home") {
   $("#arrive-stamp").innerHTML = stampSVG(s);
   const ph = PHOTOS[document.body.dataset.page];
   if (ph) {
-    $("#arrive-stamp").insertAdjacentHTML("beforebegin", `<figure class="arrive-photo"><img src="${ph.src}" alt="${ph.alt}"><figcaption><a href="${ph.page}" target="_blank" rel="noopener">Photo: ${ph.who}</a>, <a href="${ph.licUrl}" target="_blank" rel="noopener">${ph.lic}</a></figcaption></figure>`);
-    const img = $(".arrive-photo img");
-    img.addEventListener("error", () => img.closest("figure").remove());
+    const hero = $(".arrive");
+    hero.classList.add("has-photo");
+    hero.style.setProperty("--bg", `url("${ph.src}")`);
+    hero.insertAdjacentHTML("beforeend", `<p class="arrive-credit">Photo: <a href="${ph.page}" target="_blank" rel="noopener">${ph.who}</a>, <a href="${ph.licUrl}" target="_blank" rel="noopener">${ph.lic}</a></p>`);
+    const probe = new Image();
+    probe.onerror = () => { hero.classList.remove("has-photo"); hero.querySelector(".arrive-credit")?.remove(); };
+    probe.src = ph.src;
   }
   $("#skyline").innerHTML = SKYLINES[PAGE];
   const prev = STAMPS[(i + STAMPS.length - 1) % STAMPS.length], next = STAMPS[(i + 1) % STAMPS.length];

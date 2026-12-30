@@ -232,9 +232,15 @@ dialog iframe.notebook{aspect-ratio:auto;height:65vh;background:#fff;border:1px 
 
 /* country photo between the page title and its stamp */
 .arrive-in{flex-wrap:wrap}
-.arrive-photo{flex:1 1 320px;max-width:600px;margin:0 auto;min-width:0}
-.arrive-photo img{display:block;width:100%;height:clamp(150px,19vw,230px);object-fit:cover;border-radius:14px;box-shadow:0 10px 28px rgba(31,35,88,.18)}
-.arrive-photo figcaption{margin-top:.3rem;font-size:.7rem;text-align:right;color:var(--muted)}
-.arrive-photo figcaption a{color:inherit}
-@media(max-width:860px){.arrive-photo{order:3;flex-basis:100%;max-width:none}}
+/* country photo fills the whole banner */
+.arrive{position:relative;overflow:hidden}
+.arrive.has-photo{background:linear-gradient(90deg,rgba(14,16,48,.78) 0%,rgba(14,16,48,.5) 45%,rgba(14,16,48,.28) 100%),var(--bg) center/cover no-repeat;color:#fff;border-bottom:0}
+.arrive.has-photo .arrive-in{min-height:clamp(250px,38vw,420px);padding:2.5rem 0 4.5rem;position:relative;z-index:1}
+.arrive.has-photo h1,.arrive.has-photo .place{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.arrive.has-photo a{color:#fff}
+.arrive.has-photo .arrive-stamp{background:rgba(253,250,246,.92);border-radius:14px;padding:.4rem;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.arrive.has-photo .skyline{position:relative;z-index:1}
+.arrive.has-photo .skyline svg{stroke:#fff;opacity:.5}
+.arrive-credit{position:absolute;right:.9rem;bottom:.5rem;z-index:2;margin:0;font-size:.7rem;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.arrive-credit a{color:inherit}
 
