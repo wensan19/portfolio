@@ -15,7 +15,7 @@ const SITE = {
       stack: ["AWS Amplify", "API Gateway", "Lambda", "DynamoDB", "Bedrock", "CloudWatch", "OneMap"],
       problem: "Seniors who live alone may not know what support and activities are close to them, or may not want to go alone.",
       did: ["Led the team.", "Built a serverless AWS stack with OneMap for search, routing and population data.", "Continuing development with Singapore Polytechnic and SLA to bring the platform to real users."],
-      links: [["SLA GeoEngage 2026", "https://geospatial.sla.gov.sg/geoworks/geoengage/geoengage2026/"], ["Competition slides", "assets/work/kaki-slides.pdf"], ["Collaboration overview", "assets/work/kaki-collaboration.pdf"], ["Demo video", "assets/work/kaki-demo.mp4"]]
+      slides: [["Competition slides", "kaki-competition", 24, "assets/work/kaki-slides.pdf"], ["Collaboration overview", "kaki-collab", 14, "assets/work/kaki-collaboration.pdf"]], video: "assets/work/kaki-demo.mp4", links: [["SLA GeoEngage 2026", "https://geospatial.sla.gov.sg/geoworks/geoengage/geoengage2026/"], ["Competition slides", "assets/work/kaki-slides.pdf"], ["Collaboration overview", "assets/work/kaki-collaboration.pdf"], ["Demo video", "assets/work/kaki-demo.mp4"]]
     },
     {
       name: "RippleFix", tag: "Top 10 Finalist, AI-GNITION 2026 (SIM)", role: "Team Leader", img: "rf",
@@ -49,9 +49,9 @@ const SITE = {
     { name: "Pawfect Wellness", type: "Coursework", img: "pawfect", tag: "Back end development",
       summary: "A wellness web app where completing challenges earns points to collect and raise virtual dogs.", stack: ["Node.js", "Express", "MySQL", "JWT"], links: [["Demo video", "https://www.youtube.com/watch?v=a32uwPxuJTE"], ["GitHub", GH + "/pawfect-wellness_-BED-"]] },
     { name: "Segmentation and Energy Forecasting", type: "Coursework", cover: "forecast", tag: "AI and machine learning",
-      summary: "Customer segmentation with clustering, and 60 month forecasts of gas, electricity and water use.", stack: ["Python", "scikit-learn", "Statsmodels"], links: [["Segmentation", BLOB + "customer-segmentation.ipynb"], ["Forecasting", BLOB + "energy-forecasting.ipynb"]] },
+      summary: "Customer segmentation with clustering, and 60 month forecasts of gas, electricity and water use.", stack: ["Python", "scikit-learn", "Statsmodels"], slides: [["Segmentation report", "segmentation-report", 12, "assets/work/analysis-report-1.pdf"]], links: [["Segmentation", BLOB + "customer-segmentation.ipynb"], ["Forecasting", BLOB + "energy-forecasting.ipynb"]] },
     { name: "Job Views Factor Analysis", type: "Coursework", cover: "analysis", tag: "Data analysis",
-      summary: "A study of how salary, job title, work type and location affect the number of views on a job post.", stack: ["Python", "Jupyter"], links: [["Notebook", BLOB + "job-views-analysis.ipynb"]] },
+      summary: "A study of how salary, job title, work type and location affect the number of views on a job post.", stack: ["Python", "Jupyter"], slides: [["Report", "jobviews-report", 15, "assets/work/analysis-report-2.pdf"]], links: [["Notebook", BLOB + "job-views-analysis.ipynb"]] },
     { name: "Image Generation and Control", type: "Coursework", cover: "network", tag: "Deep learning, pair project",
       summary: "GAN and VAE image generation on CIFAR-10, and a DQN agent for the Pendulum control task.", stack: ["Python", "Keras", "Reinforcement learning"], links: [] },
     { name: "Character and Sentiment Models", type: "Coursework", cover: "network", tag: "Deep learning",
@@ -71,7 +71,7 @@ const SITE = {
     { name: "NFC Contact Websites", type: "Professional", img: "namecard", tag: "CKA Design",
       summary: "Personalised contact websites for NFC name cards, with matching card materials.", stack: ["Web design", "Adobe"], links: [["Sample site", "https://cka-design.github.io/cheryl-contact-card/"]] },
     { name: "3D Architectural Models", type: "Professional", img: "model1", tag: "CKA Design",
-      summary: "SketchUp models produced from floor plans, and wallpaper concepts designed in Photoshop.", stack: ["SketchUp", "Photoshop"], links: [] },
+      summary: "SketchUp models produced from floor plans, and wallpaper concepts designed in Photoshop.", stack: ["SketchUp", "Photoshop"], gallery: ["model1", "model2"], links: [] },
     { name: "Project Video for One Shenton", type: "Professional", img: "intern", tag: "CKA Design",
       summary: "A project video filmed and edited for client presentation.", stack: ["Filmora"], links: [["Watch video", "https://www.youtube.com/watch?v=OsfIkdVPlN0"]] }
   ],
@@ -95,9 +95,9 @@ const SITE = {
   ],
 
   achievements: [
-    { title: "1st Place, AWS SLA Geospatial Innovation Challenge", when: "2026", text: "Team Leader, Kaki.", img: "kaki" },
-    { title: "Top 10 Finalist, AI-GNITION AI Hackathon", when: "2026", text: "Team Leader, RippleFix. The only Singapore Polytechnic group to reach the Top 10.", img: "rf" },
-    { title: "OCBC Ignite Innovation Challenge", when: "2026", text: "One of the groups selected to represent Singapore Polytechnic. Team Leader, ClaimLock.", img: "claimlock", tall: true }
+    { title: "1st Place, AWS SLA Geospatial Innovation Challenge", when: "2026", text: "Team Leader, Kaki.", img: "kaki", project: "Kaki" },
+    { title: "Top 10 Finalist, AI-GNITION AI Hackathon", when: "2026", text: "Team Leader, RippleFix. The only Singapore Polytechnic group to reach the Top 10.", img: "rf", project: "RippleFix" },
+    { title: "OCBC Ignite Innovation Challenge", when: "2026", text: "One of the groups selected to represent Singapore Polytechnic. Team Leader, ClaimLock.", img: "claimlock", tall: true, project: "ClaimLock" }
   ],
 
   /* DataCamp: [course title, statement id from the certificate link]. */
