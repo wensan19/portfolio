@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00.000 --> 00:02.799
+Most scheduling tools help you make a plan.
+
+00:02.839 --> 00:06.101
+RippleFix helps you recover when that plan breaks.
+
+00:11.000 --> 00:15.707
+Here, room B two oh four becomes unavailable from two until five P M because
+
+00:15.747 --> 00:17.644
+of an air-conditioning failure.
+
+00:17.684 --> 00:22.328
+Rather than requiring one perfect report, RippleFix understands information
+
+00:22.368 --> 00:24.327
+shared across multiple messages.
+
+00:24.367 --> 00:29.074
+Gemini interprets the incident, while a separate deterministic engine checks
+
+00:29.114 --> 00:33.134
+room availability, capacity, equipment, and scheduling conflicts.
+
+00:33.174 --> 00:37.007
+It then proposes valid alternatives for the affected bookings.
+
+00:54.000 --> 00:56.951
+The recommendations do not execute automatically.
+
+00:56.991 --> 01:01.345
+A human reviews the proposed changes and explicitly approves them before
+
+01:01.385 --> 01:03.237
+RippleFix updates the schedule.
+
+01:09.000 --> 01:12.270
+The same incident also creates a facilities response.
+
+01:12.310 --> 01:16.890
+RippleFix categorizes the air-conditioning fault, identifies its priority,
+
+01:16.930 --> 01:20.762
+and prepares maintenance routing and a service-level response.
+
+01:20.802 --> 01:24.446
+One report drives both scheduling recovery and maintenance.
+
+01:29.000 --> 01:32.336
+Now, a second disruption affects room B three oh five.
+
+01:32.376 --> 01:36.400
+This tests whether the system can adapt after the first recovery.
+
+01:36.440 --> 01:40.965
+RippleFix protects valid decisions and replans only the bookings that are
+
+01:41.005 --> 01:44.466
+impacted, rather than starting the entire schedule over.
+
+01:55.000 --> 01:58.637
+The recovery schedule shows the updated room allocations.
+
+01:58.677 --> 02:02.765
+The impact dashboard and audit history also retain the incident,
+
+02:02.805 --> 02:05.925
+recommendations, approvals, and execution events.
+
+02:05.965 --> 02:10.892
+These records make the recovery traceable, so a reviewer can see what changed
+
+02:10.932 --> 02:11.408
+and why.
+
+02:26.000 --> 02:29.063
+The classroom is only our demo environment.
+
+02:29.103 --> 02:33.970
+This approach also applies to offices, campuses, and other connected
+
+02:34.010 --> 02:34.764
+operations.
+
+02:34.804 --> 02:36.135
+Gemini understands.
+
+02:36.175 --> 02:37.506
+RippleFix verifies.
+
+02:37.546 --> 02:38.588
+Humans approve.
+
+02:38.628 --> 02:40.392
+Then the system executes.
+
+02:40.432 --> 02:41.619
+That's RippleFix.

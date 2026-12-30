@@ -52,7 +52,7 @@ function openProject(p) {
   const parts = [["", about]];
   (p.slides || []).forEach((set) => parts.push([set[0], slides(set)]));
   (p.notebooks || []).forEach(([title, src]) => parts.push([title, `<iframe class="notebook" src="${src}" title="${esc(title)}" loading="lazy"></iframe><p class="links"><a href="${src}" target="_blank" rel="noopener">Read full screen</a></p>`]));
-  if (p.video) parts.push(["Demo video", `<video controls playsinline preload="metadata" src="${p.video}#t=1"></video>`]);
+  if (p.video) parts.push(["Demo video", `<video controls playsinline preload="metadata" src="${p.video}#t=1">${p.captions ? `<track kind="captions" src="${p.captions}" srclang="en" label="English">` : ""}</video>`]);
   const yt = p.links.map((l) => youtubeId(l[1])).find(Boolean);
   if (yt) parts.push(["Video", `<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(p.name)} video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="links">${ext(["Watch on YouTube", `https://www.youtube.com/watch?v=${yt}`])}</p>`]);
   openBox(`<p class="tag">${esc(p.tag)}</p><h3 id="detail-h">${esc(p.name)}</h3>`, parts);
