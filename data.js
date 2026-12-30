@@ -10,19 +10,19 @@ const SITE = {
 
   featured: [
     {
-      name: "Kaki", tag: "1st Place, AWS SLA Geospatial Innovation Challenge 2026", role: "Team Leader", cover: "kaki",
+      name: "Kaki", tag: "1st Place, AWS SLA Geospatial Innovation Challenge 2026", role: "Team Leader", img: "kaki",
       summary: "An age friendly neighbourhood platform that connects lonely and isolated seniors to nearby community activities and support.",
       stack: ["AWS Amplify", "API Gateway", "Lambda", "DynamoDB", "Bedrock", "CloudWatch", "OneMap"],
       problem: "Seniors who live alone may not know what support and activities are close to them, or may not want to go alone.",
       did: ["Led the team.", "Built a serverless AWS stack with OneMap for search, routing and population data.", "Continuing development with Singapore Polytechnic and SLA to bring the platform to real users."],
-      links: []
+      links: [["SLA GeoEngage 2026", "https://geospatial.sla.gov.sg/geoworks/geoengage/geoengage2026/"], ["Competition slides", "assets/work/kaki-slides.pdf"], ["Collaboration overview", "assets/work/kaki-collaboration.pdf"], ["Demo video", "assets/work/kaki-demo.mp4"]]
     },
     {
       name: "RippleFix", tag: "Top 10 Finalist, AI-GNITION 2026 (SIM)", role: "Team Leader", img: "rf",
       summary: "An AI agent that repairs room bookings after a disruption, with a person approving every change.",
       stack: ["React", "Vite", "FastAPI", "Python"],
       problem: "When a room suddenly becomes unavailable, someone has to find the affected bookings, check alternatives and avoid new clashes.",
-      did: ["Led the team to the finals as the only Singapore Polytechnic team.", "Room selection follows fixed rules and explains rejected options.", "When a second disruption happens, earlier moves that are still valid are kept."],
+      did: ["Led the team into the Top 10. We were the only Singapore Polytechnic group to make it.", "Room selection follows fixed rules and explains rejected options.", "When a second disruption happens, earlier moves that are still valid are kept."],
       links: [["Live prototype", "https://ripple-fix.vercel.app"]]
     },
     {
@@ -96,15 +96,35 @@ const SITE = {
 
   achievements: [
     { title: "1st Place, AWS SLA Geospatial Innovation Challenge", when: "2026", text: "Team Leader, Kaki." },
-    { title: "Top 10 Finalist, AI-GNITION AI Hackathon", when: "2026", text: "Team Leader, RippleFix. The only Singapore Polytechnic team in the finals." },
-    { title: "OCBC Ignite Innovation Challenge", when: "2026", text: "Selected to represent Singapore Polytechnic. Team Leader, ClaimLock." }
+    { title: "Top 10 Finalist, AI-GNITION AI Hackathon", when: "2026", text: "Team Leader, RippleFix. The only Singapore Polytechnic group to reach the Top 10." },
+    { title: "OCBC Ignite Innovation Challenge", when: "2026", text: "One of the groups selected to represent Singapore Polytechnic. Team Leader, ClaimLock." }
   ],
 
-  /* To add a DataCamp certificate: put the image in assets/img and add one line here. */
+  /* DataCamp: [course title, statement id from the certificate link]. */
   datacamp: [
-    { title: "Introduction to Python for Developers", img: "dc1" },
-    { title: "Intermediate Python for Developers", img: "dc2" },
-    { title: "Introduction to Data Science in Python", img: "dc3" }
+    { group: "Python and machine learning", items: [
+      ["Introduction to Python for Developers", "d02e44c6dcdedcee12b736942876824d5658a74e"],
+      ["Intermediate Python for Developers", "83de1e3deb84a605bebaba6d1617f41fb10f9344"],
+      ["Introduction to Data Science in Python", "006c625f0a0a4b8b39e3797c744e1d2b71fbac8b"],
+      ["Introduction to Data Visualization with Plotly in Python", "c75f16119f8f4e7f32ae7b284617062118a94de5"],
+      ["Supervised Learning with scikit-learn", "96437866f94fa09af5490b901dbd7355040a6bbd"],
+      ["Unsupervised Learning in Python", "7bbaa0bcd8f01022619bc13ace0d9f9e057bc86b"],
+      ["Introduction to Deep Learning with Keras", "aaf7d113d88e3be383ac1f3480a459351cf6eb70"]
+    ] },
+    { group: "Power BI", items: [
+      ["Introduction to Power BI", "ffab62aee6a8e65d5dccc3d72711f850e741bf78"],
+      ["Introduction to DAX in Power BI", "eec8210568767ad3aff886f9d34284214e28ed0a"],
+      ["Data Visualization in Power BI", "7c2be55850623d8a2788f9ca2ce8becec13af88e"],
+      ["Data Preparation in Power BI", "53da81da82c54e9607dab0ce6d7e9f8badbea5a0"],
+      ["Data Modeling in Power BI", "5f76656f72cc7a71bc9e9cdb6bdb90977f223bae"],
+      ["Reports in Power BI", "aa154a0f4ba764ec3c665c6e014dd7f99ec4d00c"],
+      ["Time Series Analysis in Power BI", "a5108d641efddafeebee6ab8a702e4b01342da34"]
+    ] },
+    { group: "SQL and AI", items: [
+      ["Introduction to SQL", "5c8e4706039cf707acf1bccf8f59851e897b8e8d"],
+      ["Intermediate SQL", "85612dfd76d1edadf6a3fd93f426b9c76d22ddee"],
+      ["Generative AI Concepts", "e55679f3f751f21222c685d3d4b03d6da5e46ee5"]
+    ] },
   ],
   certificates: [{ title: "CPR and AED Certification", img: "cpr", text: "Singapore Polytechnic, 2025" }],
 

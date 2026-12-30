@@ -66,9 +66,10 @@ put("edu", SITE.education.map((x) => `<li><p class="when">${x.when}</p><h3>${esc
 put("skills", SITE.skills.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join(""));
 put("ach", SITE.achievements.map((a) => `<article><p class="when">${a.when}</p><h3>${a.title}</h3><p>${a.text}</p></article>`).join(""));
 const cert = (c) => `<a href="assets/img/${c.img}.webp" target="_blank">${pic(c.img, c.title + " certificate")}<span>${esc(c.title)}</span></a>`;
-put("datacamp", SITE.datacamp.map(cert).join(""));
+const dcLink = ([title, id]) => `<li><a href="https://www.datacamp.com/statement-of-accomplishment/course/${id}" target="_blank" rel="noopener">${esc(title)}</a></li>`;
+put("datacamp", SITE.datacamp.map((g) => `<div><h4>${esc(g.group)}</h4><ul>${g.items.map(dcLink).join("")}</ul></div>`).join(""));
 put("certs", SITE.certificates.map(cert).join(""));
-$("#dc-count").textContent = SITE.datacamp.length;
+$("#dc-count").textContent = SITE.datacamp.reduce((n, g) => n + g.items.length, 0) + " courses";
 put("com", SITE.community.map((c) => `<article>${c.img ? `<div class="shot ${c.fit || ""}">${pic(c.img, c.title)}</div>` : ""}<div><p class="when">${c.when}</p><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p></div></article>`).join(""));
 put("about-text", SITE.about.map((p) => `<p>${esc(p)}</p>`).join(""));
 put("interests", SITE.interests.map(([n, i]) => `<li>${pic(i, n)}<span>${n}</span></li>`).join(""));

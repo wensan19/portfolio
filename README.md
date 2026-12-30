@@ -11,7 +11,7 @@ Personal portfolio built with plain HTML, CSS and JavaScript, hosted on GitHub P
 
 All text is in `data.js`. Images are in `assets/img` and the résumé is `assets/Goh-Wen-San-Resume.pdf`.
 
-To add a DataCamp certificate, save the image as a `.webp` file in `assets/img` and add one line to the `datacamp` list in `data.js`.
+To add a DataCamp certificate, add the course title and the id from the end of its statement of accomplishment link to the matching group in the `datacamp` list in `data.js`.
 
 ## Run locally
 
