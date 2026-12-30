@@ -100,4 +100,15 @@ html.intro-on{overflow:hidden}
 .in-book{animation:in-up .7s cubic-bezier(.23,1,.32,1) both,in-edge 3.2s ease-in-out .7s infinite}
 #intro.stamped .in-book{animation:in-thud .35s cubic-bezier(.3,.7,.4,1),in-edge 3.2s ease-in-out infinite}
 @keyframes in-edge{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.2),0 15px 40px rgba(0,0,0,.35),0 30px 80px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18),0 0 18px rgba(255,200,110,.25)}50%{box-shadow:0 2px 8px rgba(0,0,0,.2),0 15px 40px rgba(0,0,0,.35),0 30px 80px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3),0 0 46px rgba(255,200,110,.6)}}
-@media(prefers-reduced-motion:reduce){.in-corner{display:none}.in-sway{transform:none!important}}
+/* unicorn flyover */
+.in-unicorn{position:absolute;width:clamp(60px,14vw,110px);height:auto;left:-15%;top:18%;opacity:0;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,215,0,.5))}
+.in-unicorn.in-fly{animation:in-fly 2.4s ease-in-out forwards}
+@keyframes in-fly{
+0%{opacity:0;transform:translate(0,0) rotate(-5deg)}
+8%{opacity:1}
+25%{transform:translate(28vw,-12px) rotate(2deg)}
+50%{transform:translate(55vw,8px) rotate(-3deg)}
+75%{transform:translate(82vw,-10px) rotate(2deg)}
+92%{opacity:1}
+100%{opacity:0;transform:translate(115vw,0) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.in-corner{display:none}.in-sway{transform:none!important}.in-unicorn{display:none}}

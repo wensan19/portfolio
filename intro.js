@@ -35,6 +35,43 @@
       <button type="button" class="in-go">Scan passport</button>
       <p class="in-note">Turn your sound on</p>
     </div>
+    <svg class="in-unicorn" viewBox="0 0 120 100" aria-hidden="true">
+      <g transform="translate(60,50)">
+        <!-- body -->
+        <ellipse cx="0" cy="8" rx="22" ry="14" fill="#f0e6ff"/>
+        <!-- neck + head -->
+        <path d="M18 0 Q22 -18 16 -28 Q12 -34 8 -30 Q6 -28 8 -22 L14 -6z" fill="#f0e6ff"/>
+        <ellipse cx="16" cy="-30" rx="10" ry="8" fill="#f0e6ff"/>
+        <!-- horn -->
+        <polygon points="18,-38 21,-54 24,-37" fill="#ffd700"/>
+        <line x1="19" y1="-50" x2="23" y2="-39" stroke="#ffeb80" stroke-width="1" opacity=".7"/>
+        <!-- eye -->
+        <circle cx="20" cy="-31" r="2" fill="#2a1f6e"/>
+        <circle cx="21" cy="-32" r=".7" fill="#fff"/>
+        <!-- ear -->
+        <polygon points="12,-35 10,-42 16,-36" fill="#e8d4ff"/>
+        <!-- rainbow mane -->
+        <path d="M12 -36 Q6 -32 8 -24 Q5 -20 10 -14" fill="none" stroke="#ff6b9d" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M10 -34 Q4 -28 7 -22 Q3 -16 8 -10" fill="none" stroke="#ffb703" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M8 -32 Q2 -26 5 -18 Q1 -14 6 -6" fill="none" stroke="#6ff0b0" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- wings -->
+        <path d="M4 -2 Q-14 -24 -6 -30 Q2 -28 8 -16 Q6 -26 -2 -34 Q6 -32 14 -18" fill="#dfc8ff" opacity=".8"/>
+        <path d="M2 0 Q-16 -20 -8 -26 Q0 -24 6 -12" fill="#e8d4ff" opacity=".6"/>
+        <!-- legs (galloping) -->
+        <line x1="-10" y1="18" x2="-18" y2="30" stroke="#e0d0f8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="-4" y1="20" x2="4" y2="32" stroke="#e0d0f8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="6" y1="20" x2="14" y2="30" stroke="#e0d0f8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="12" y1="18" x2="6" y2="32" stroke="#e0d0f8" stroke-width="3" stroke-linecap="round"/>
+        <!-- rainbow tail -->
+        <path d="M-20 4 Q-34 -6 -38 2 Q-42 10 -34 8 Q-30 6 -22 10" fill="none" stroke="#ff6b9d" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M-20 6 Q-36 -2 -40 6 Q-44 14 -36 12 Q-32 10 -22 14" fill="none" stroke="#ffb703" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M-20 8 Q-38 2 -42 10 Q-46 18 -38 16 Q-34 14 -22 16" fill="none" stroke="#6ff0b0" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- sparkle dots trailing -->
+        <circle cx="-30" cy="-2" r="1.5" fill="#ffd700" opacity=".8"/>
+        <circle cx="-36" cy="4" r="1" fill="#ff6b9d" opacity=".7"/>
+        <circle cx="-42" cy="-4" r="1.2" fill="#79b8ff" opacity=".6"/>
+      </g>
+    </svg>
     <button type="button" class="in-skip">Skip</button>`;
   document.body.appendChild(el);
   document.documentElement.classList.add("intro-on");
@@ -121,6 +158,24 @@
       ctx.resume();
       scanNoise(1.8);
     } catch (e) { ctx = null; }
+    // unicorn flyover with whimsical sparkle sound
+    if (!still) {
+      const uni = el.querySelector(".in-unicorn");
+      if (uni) {
+        uni.classList.add("in-fly");
+        if (ctx) {
+          const notes = [1047,1175,1319,1397,1568,1760,1976,2093];
+          notes.forEach((f,i) => {
+            tone(f, .2+i*.11, .18, "sine", .06, f*1.02);
+            tone(f*1.5, .24+i*.11, .12, "triangle", .03, f*1.55);
+          });
+          // trailing twinkles
+          for (let i = 0; i < 5; i++) {
+            tone(2200+Math.random()*800, 1.1+i*.15, .1, "sine", .04);
+          }
+        }
+      }
+    }
     later(1900, () => {
       el.classList.add("ok");
       status.textContent = "\u2713 Approved";

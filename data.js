@@ -38,11 +38,11 @@ const SITE = {
   more: [
     { name: "ClaimLock", type: "Hackathon", img: "claimlock-slide", wide: true, tag: "OCBC Ignite Innovation Challenge 2026, Team Leader",
       summary: "A payment check that asks whether the evidence supports the reason for paying, before money moves.", stack: ["React", "FastAPI", "Python"], slides: [["Pitch slides", "claimlock", 13, "assets/work/claimlock-slides.pdf"]], links: [] },
-    { name: "CompanionCall", type: "Personal", img: "companioncall", wide: true, tag: "Personal project, built for my grandfather",
+    { name: "CompanionCall", type: "Personal", img: "companioncall", wide: true, fill: true, tag: "Personal project, built for my grandfather",
       summary: "A dementia friendly Android app with simple messaging and real time voice calls, built so my grandfather could talk to familiar people when he wanted comfort.", stack: ["Kotlin", "Jetpack Compose", "Firebase AI Logic", "Gemini Live"], links: [] },
     { name: "Mandarin Meadow", type: "Personal", img: "meadow", tag: "Personal project",
       summary: "A browser based 3D game that teaches children Mandarin through exploring, writing and pronunciation.", stack: ["React Three Fiber", "Vite"], links: [["GitHub", GH + "/mandarin-meadow"]] },
-    { name: "Crane Leasing Platform", type: "Industry", img: "crane", wide: true, inc: true, tag: "School industry project (Project INC), client: Hiap Heng",
+    { name: "Crane Leasing Platform", type: "Industry", img: "crane", wide: true, fill: true, inc: true, tag: "School industry project (Project INC), client: Hiap Heng",
       summary: "A web platform that matches clients to real crane inventory with live availability and pricing.", stack: ["Python", "Flask", "REST API", "SQLite", "HTML", "JavaScript"], slides: [["Demo slides", "crane", 22, "assets/work/crane-slides.pdf"]], links: [] },
     { name: "Image Generation and Control", type: "Coursework", img: "cifar-slide", wide: true, tag: "Deep learning, pair project",
       summary: "GAN and VAE image generation on CIFAR-10, and a DQN agent for the Pendulum control task.", stack: ["Python", "Keras", "Reinforcement learning"], slides: [["Part A: CIFAR-10 image generation", "cifar", 13, "assets/work/cifar-slides.pdf"], ["Part B: balancing a pendulum", "pendulum", 10, "assets/work/pendulum-slides.pdf"]], links: [] },

@@ -130,7 +130,7 @@ if (PAGE === "home") {
   put("stops", `<a href="${prev.id}.html"><span>← Previous</span><b>${prev.label}</b></a><a href="${next.id}.html"><span>Next →</span><b>${next.label}</b></a>`);
 }
 
-const media = (p) => p.img ? `<div class="shot${p.tall ? " tall" : ""}${p.wide ? " wide" : ""}">${pic(p.img, p.name + " preview")}</div>` : cover(p.cover);
+const media = (p) => p.img ? `<div class="shot${p.tall ? " tall" : ""}${p.wide ? " wide" : ""}${p.fill ? " fill" : ""}">${pic(p.img, p.name + " preview")}</div>` : cover(p.cover);
 
 const card = (p) => `<article class="opens${p.inc ? " inc" : ""}">${media(p)}<div class="body"><p class="tag">${esc(p.tag)}</p><h4>${esc(p.name)}</h4><p class="sum">${esc(p.summary)}</p>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}${chips(p.stack.slice(0, 4))}
   <p class="links"><button type="button" class="more-link" data-project="${esc(p.name)}">View project<span class="sr"> ${esc(p.name)}</span></button>${p.links.filter((l) => !l[1].startsWith("assets/")).slice(0, 1).map(ext).join("")}</p></div></article>`;

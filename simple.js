@@ -1,5 +1,5 @@
 const item = (title, meta, body, extra = "", thumb = "", cls = "") => `<article class="${thumb ? "has-thumb" : ""} ${cls}">${thumb}<div><h3>${esc(title)}</h3><p class="meta">${esc(meta)}</p>${body ? `<p>${esc(body)}</p>` : ""}${extra}</div></article>`;
-const thumb = (x, name) => x.img ? `<div class="thumb${x.tall || x.fit || x.wide ? " whole" : ""}">${pic(x.img, name)}</div>` : x.cover ? `<div class="thumb">${cover(x.cover)}</div>` : "";
+const thumb = (x, name) => x.img ? `<div class="thumb${(x.tall || x.fit || x.wide) && !x.fill ? " whole" : ""}">${pic(x.img, name)}</div>` : x.cover ? `<div class="thumb">${cover(x.cover)}</div>` : "";
 const more = (attr, label, name) => `<button type="button" class="more-link" ${attr}>${label}<span class="sr"> ${esc(name)}</span></button>`;
 const project = (p) => item(p.name, p.tag, p.summary, (p.note ? `<p class="note">${esc(p.note)}</p>` : "") + `<p class="links">${more(`data-project="${esc(p.name)}"`, "View project", p.name)}${p.links.filter((l) => !l[1].startsWith("assets/")).slice(0, 1).map(ext).join("")}</p>`, thumb(p, p.name + " preview"), p.inc ? "opens inc" : "opens");
 put("groups", GROUPS.map(([name, types]) => `<h3 class="group">${name}</h3>${inGroup([...SITE.featured, ...SITE.more], types).map(project).join("")}`).join(""));
