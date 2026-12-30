@@ -18,7 +18,7 @@ const SITE = {
       slides: [["Competition slides", "kaki-competition", 24, "assets/work/kaki-slides.pdf"], ["Collaboration overview", "kaki-collab", 14, "assets/work/kaki-collaboration.pdf"]], video: "assets/work/kaki-demo.mp4", links: [["SLA GeoEngage 2026", "https://geospatial.sla.gov.sg/geoworks/geoengage/geoengage2026/"], ["Competition slides", "assets/work/kaki-slides.pdf"], ["Collaboration overview", "assets/work/kaki-collaboration.pdf"], ["Demo video", "assets/work/kaki-demo.mp4"]]
     },
     {
-      name: "RippleFix", tag: "Team Leader, Top 10 Finalist, AI-GNITION 2026 (SIM)", role: "Team Leader", img: "rf", gallery: ["ripplefix-sim"],
+      name: "RippleFix", tag: "Team Leader, Top 10 Finalist, AI-GNITION 2026 (SIM)", role: "Team Leader", img: "ripplefix-sim",
       summary: "An AI agent that repairs room bookings after a disruption, with a person approving every change.",
       stack: ["React", "Vite", "FastAPI", "Python"],
       problem: "When a room suddenly becomes unavailable, someone has to find the affected bookings, check alternatives and avoid new clashes.",
@@ -96,7 +96,7 @@ const SITE = {
 
   achievements: [
     { title: "1st Place, AWS SLA Geospatial Innovation Challenge", when: "2026", text: "Team Leader, Kaki.", img: "kaki", project: "Kaki" },
-    { title: "Team Leader, Top 10 Finalist, AI-GNITION AI Hackathon", when: "2026", text: "RippleFix. The only Singapore Polytechnic group to reach the Top 10.", img: "rf", project: "RippleFix" },
+    { title: "Team Leader, Top 10 Finalist, AI-GNITION AI Hackathon", when: "2026", text: "RippleFix. The only Singapore Polytechnic group to reach the Top 10.", img: "ripplefix-sim", project: "RippleFix" },
     { title: "OCBC Ignite Innovation Challenge", when: "2026", text: "One of the groups selected to represent Singapore Polytechnic. Team Leader, ClaimLock.", img: "claimlock", tall: true, project: "ClaimLock" }
   ],
 

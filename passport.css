@@ -201,6 +201,31 @@ dialog iframe.notebook{aspect-ratio:auto;height:65vh;background:#fff;border:1px 
 .points{padding-left:1.2rem}.points li{margin-bottom:.45rem}
 /* the whole card opens, so the text link is not shown */
 .opens{cursor:pointer}
-.opens .more-link{font-size:0;line-height:0;padding:0;margin:0;border:0;background:none;text-decoration:none;min-height:0}
+.opens .more-link{margin-right:-1.25rem!important;font-size:0;line-height:0;padding:0;margin-block:0;margin-left:0;border:0;background:none;text-decoration:none;min-height:0;min-width:0;width:0}
 .opens .more-link:focus-visible{outline:0}
 .opens .more-link:focus-visible::after{outline:3px solid #ffb703;outline-offset:-3px;border-radius:inherit}
+
+/* first screen: greeting and all stamps together on a computer */
+@media(min-width:861px){
+ .hero{padding:clamp(.6rem,2vh,2rem) 0 clamp(.6rem,1.6vh,1.5rem)}
+ .hero h1{font-size:clamp(2.6rem,7.4vh,4.6rem);margin-bottom:.4rem}
+ .hero-actions{margin-top:clamp(.7rem,1.8vh,1.4rem)}
+ .primary{padding:.55rem 1.3rem}
+ .hero-art svg{max-height:clamp(170px,31vh,340px);width:100%}
+ .passport{padding:clamp(.6rem,1.6vh,1.75rem) 0 1.25rem}
+ .passport .head{padding-bottom:.35rem}
+ .passport h2{font-size:clamp(1.5rem,3.6vh,2.1rem)}
+ .passport .hint{margin:.3rem 0 .6rem}
+ .stamps{gap:.6rem 1rem}
+ .stamps a{gap:.15rem}
+ .stamps svg{width:clamp(96px,calc(50vh - 290px),185px)}
+}
+/* phones: greeting and stamps only */
+@media(max-width:620px){
+ .hero{padding:1.1rem 0 1.25rem}
+ .hero-art{display:none}
+ .hero-actions{margin-top:1rem}
+ .passport{padding:1.1rem 0 1.25rem}
+ .passport .hint{margin:.5rem 0 .8rem}
+ .stamps svg{width:min(100%,150px)}
+}

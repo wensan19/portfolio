@@ -82,6 +82,6 @@ html.locked{overflow:hidden}
 .points{padding-left:1.2rem}.points li{margin-bottom:.45rem}
 /* the whole card opens, so the text link is not shown */
 .opens{cursor:pointer}
-.opens .more-link{font-size:0;line-height:0;padding:0;margin:0;border:0;background:none;text-decoration:none;min-height:0}
+.opens .more-link{font-size:0;line-height:0;padding:0;margin:0 -.6rem 0 0;border:0;background:none;text-decoration:none;min-height:0;min-width:0;width:0}
 .opens .more-link:focus-visible{outline:0}
 .opens .more-link:focus-visible::after{outline:3px solid #ffb703;outline-offset:-3px;border-radius:inherit}
