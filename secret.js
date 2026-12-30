@@ -39,78 +39,27 @@
   /* ingredient pictures: art, a flat silhouette for the wax coat, where the shine and cracks sit */
   const F1 = (n) => n.toFixed(1);
   const sparkle4 = (x, y, r, c = "#fff") => `<path d="M${x} ${y - r}Q${x + r * .18} ${y - r * .18} ${x + r} ${y}Q${x + r * .18} ${y + r * .18} ${x} ${y + r}Q${x - r * .18} ${y + r * .18} ${x - r} ${y}Q${x - r * .18} ${y - r * .18} ${x} ${y - r}Z" fill="${c}"/>`;
+  const pic = (n, gx, gy, cx, cy) => () => { const im = `<image href="assets/img/sec-${n}.webp" x="-4" y="-4" width="108" height="108"/>`; return { gx, gy, cx, cy, defs: "", art: im, sil: im }; };
   const ICON = {
-    star: () => {
-      const pts = starPts();
-      return { gx: 36, gy: 36, cx: 58, cy: 44, defs: `<radialGradient id="gStar" cx=".4" cy=".3" r=".75"><stop offset="0" stop-color="#fff4b8"/><stop offset=".55" stop-color="#ffd760"/><stop offset="1" stop-color="#f2ae35"/></radialGradient>`,
-        art: `<g filter="url(#claySoft)"><polygon points="${pts}" fill="url(#gStar)" stroke="url(#gStar)" stroke-width="12" stroke-linejoin="round"/></g>
-          <path d="M37 55q4.5 4 9 0M54 55q4.5 4 9 0" fill="none" stroke="#7a4b2a" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M45 62q5 4 10 0" fill="none" stroke="#7a4b2a" stroke-width="2.2" stroke-linecap="round"/>
-          <ellipse cx="33" cy="61" rx="5" ry="3" fill="#ff8fa8" opacity=".45"/><ellipse cx="67" cy="61" rx="5" ry="3" fill="#ff8fa8" opacity=".45"/>
-          ${sparkle4(30, 44, 4)}${sparkle4(66, 70, 3.4)}${sparkle4(56, 34, 2.6)}`,
-        sil: `<polygon points="${pts}" stroke="#000" stroke-width="12" stroke-linejoin="round"/>` };
-    },
-    lily: () => {
-      let petals = "", sil = "", veins = "", stam = "";
-      for (let i = 0; i < 6; i++) {
-        const a = -90 + i * 60 + (i % 2 ? 30 : 0) * 0, d = `M0 0C11 -8 14 -28 0 -44C-14 -28 -11 -8 0 0Z`;
-        const tr = `translate(50 54) rotate(${a + 90}) scale(${i % 2 ? .9 : 1})`;
-        petals += `<path d="${d}" transform="${tr}" fill="url(#gLily)" stroke="#f6bdd3" stroke-width=".8"/>`;
-        veins += `<path d="M0 -4C1 -16 0 -28 0 -38" transform="${tr}" fill="none" stroke="#f290b6" stroke-width="1.1" opacity=".7"/>`;
-        sil += `<path d="${d}" transform="${tr}"/>`;
-      }
-      for (let i = 0; i < 6; i++) { const a = (i * 60 + 20) * Math.PI / 180, x = 50 + Math.cos(a) * 15, y = 54 + Math.sin(a) * 15 - 4; stam += `<path d="M50 54Q${F1((50 + x) / 2)} ${F1((54 + y) / 2 - 4)} ${F1(x)} ${F1(y)}" stroke="#f4c94e" stroke-width="1.5" fill="none"/><ellipse cx="${F1(x)}" cy="${F1(y)}" rx="2.4" ry="1.7" fill="#ee9a3c"/>`; }
-      return { gx: 40, gy: 26, cx: 50, cy: 40, defs: `<radialGradient id="gLily" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#f27fae"/><stop offset=".45" stop-color="#fbb8d2"/><stop offset="1" stop-color="#fff6fa"/></radialGradient><linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff0bb"/><stop offset="1" stop-color="#78c886"/></linearGradient>`,
-        art: `<path d="M50 70C30 66 10 76 2 92C22 94 40 86 50 70Z" fill="url(#gLeaf)"/><path d="M50 70C70 66 90 74 98 88C78 92 60 86 50 70Z" fill="url(#gLeaf)"/><path d="M48 72C34 76 20 84 8 90M52 72C66 75 80 81 92 86" stroke="#5fae70" stroke-width="1" fill="none" opacity=".7"/>
-          ${petals}${veins}<circle cx="50" cy="54" r="4" fill="#d9e98a"/>${stam}`, sil };
-    },
-    castle: () => {
-      const sil = `<rect x="20" y="54" width="60" height="38" rx="3"/><rect x="39" y="32" width="22" height="60" rx="2"/><rect x="14" y="42" width="16" height="50" rx="2"/><rect x="70" y="42" width="16" height="50" rx="2"/><polygon points="36,34 64,34 50,6"/><polygon points="11,44 33,44 22,20"/><polygon points="67,44 89,44 78,20"/>`;
-      let cren = "";
-      for (let x = 22; x < 80; x += 8) if (x < 37 || x > 60) cren += `<rect x="${x}" y="50" width="5" height="6" rx="1" fill="#ffd2e2"/>`;
-      return { gx: 30, gy: 58, cx: 46, cy: 62, defs: `<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6ef"/><stop offset="1" stop-color="#f9c2d6"/></linearGradient><linearGradient id="gRoofP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb4d0"/><stop offset="1" stop-color="#ee8fb8"/></linearGradient><linearGradient id="gRoofB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe0ff"/><stop offset="1" stop-color="#8fbdf0"/></linearGradient>`,
-        art: `<path d="M50 6V-4M22 20V12M78 20V12" stroke="#c9a6e6" stroke-width="1.4"/><path d="M50 -4L60 -1L50 2Z" fill="#f49ac0"/><path d="M22 12L30 14.5L22 17Z" fill="#9cc8f5"/><path d="M78 12L86 14.5L78 17Z" fill="#9cc8f5"/>
-          ${cren}<rect x="20" y="54" width="60" height="38" rx="3" fill="url(#gWall)"/><rect x="14" y="42" width="16" height="50" rx="2" fill="url(#gWall)"/><rect x="70" y="42" width="16" height="50" rx="2" fill="url(#gWall)"/><rect x="39" y="32" width="22" height="60" rx="2" fill="url(#gWall)"/>
-          <polygon points="36,34 64,34 50,6" fill="url(#gRoofP)" stroke="url(#gRoofP)" stroke-width="3" stroke-linejoin="round"/><polygon points="11,44 33,44 22,20" fill="url(#gRoofB)" stroke="url(#gRoofB)" stroke-width="3" stroke-linejoin="round"/><polygon points="67,44 89,44 78,20" fill="url(#gRoofB)" stroke="url(#gRoofB)" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M44 92V80a6 6 0 0 1 12 0V92Z" fill="#b99cec"/><path d="M47 46a3 3 0 0 1 6 0v6h-6Z" fill="#c9a9ee"/><path d="M19 58a3 3 0 0 1 6 0v6h-6ZM75 58a3 3 0 0 1 6 0v6h-6Z" fill="#c9a9ee"/>
-          <path d="M50 70c-2-3-6-1-4 2l4 3 4-3c2-3-2-5-4-2Z" fill="#f38fb5"/>`, sil };
-    },
-    laptop: () => {
-      let keys = "", stars = "";
-      for (let r = 0; r < 3; r++) for (let k = 0; k < 9; k++) keys += `<rect x="${F1(16 + k * 7.6 - r * 1.2)}" y="${F1(80 + r * 3.4)}" width="5.6" height="2.3" rx=".8" fill="#e8ddff"/>`;
-      for (let i = 0; i < 12; i++) stars += `<circle cx="${F1(28 + Math.random() * 44)}" cy="${F1(30 + Math.random() * 36)}" r="${F1(.5 + Math.random())}" fill="#fff"/>`;
-      return { gx: 30, gy: 30, cx: 54, cy: 46, defs: `<linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc4ff"/><stop offset=".5" stop-color="#d9b4f6"/><stop offset="1" stop-color="#ffc0dc"/></linearGradient><linearGradient id="gLap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2d3ff"/><stop offset="1" stop-color="#b9a0ee"/></linearGradient>`,
-        art: `<rect x="18" y="18" width="64" height="58" rx="7" fill="url(#gLap)"/><rect x="24" y="24" width="52" height="46" rx="3" fill="url(#gScreen)"/>
-          <path d="M34 50c6-12 22-14 30-4c-8-4-18-2-22 6c6-4 14-2 16 2" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>${stars}${sparkle4(66, 34, 3)}
-          <path d="M8 92L16 76H84L92 92Z" fill="url(#gLap)" stroke="url(#gLap)" stroke-width="3" stroke-linejoin="round"/>${keys}<rect x="42" y="89" width="16" height="2.4" rx="1.2" fill="#d6c7fb"/><circle cx="50" cy="21" r="1" fill="#f3edff"/>`,
-        sil: `<rect x="18" y="18" width="64" height="58" rx="7"/><path d="M8 92L16 76H84L92 92Z" stroke="#000" stroke-width="3" stroke-linejoin="round"/>` };
-    },
-    sprinkles: () => {
-      const cols = ["#ff9fc2", "#ffd25e", "#9fe3c1", "#9cc8f5", "#c7a8f5", "#ffb48a"];
-      let art = "", sil = "";
-      for (let i = 0; i < 34; i++) {
-        const a = i * 2.39996, r = Math.sqrt((i + .5) / 34) * 45, x = 50 + Math.cos(a) * r, y = 52 + Math.sin(a) * r * .95, c = cols[i % cols.length], rot = Math.random() * 180;
-        const k = i % 9;
-        let sh;
-        if (k === 0) sh = `<path d="${sparkle4(0, 0, 6).match(/d="([^"]+)"/)[1]}" transform="translate(${F1(x)} ${F1(y)})" fill="#ffd25e"/>`;
-        else if (k === 4) sh = `<circle cx="${F1(x)}" cy="${F1(y)}" r="3.2" fill="${c}"/>`;
-        else sh = `<rect x="${F1(x - 6)}" y="${F1(y - 1.9)}" width="12" height="4.6" rx="2.3" transform="rotate(${F1(rot)} ${F1(x)} ${F1(y)})" fill="${c}"/>`;
-        art += sh; sil += sh.replace(/ fill="[^"]+"/, "");
-      }
-      const moon = `<path d="M70 26a10 10 0 1 0 8 15a8 8 0 1 1-8-15Z" fill="#c7a8f5"/>`;
-      return { gx: 40, gy: 40, cx: 50, cy: 52, defs: "", art: art + moon, sil: sil + moon.replace(/ fill="[^"]+"/, "") };
-    },
+    star: pic("star", 34, 42, 58, 42),
+    lily: pic("lily", 36, 28, 52, 40),
+    castle: pic("castle", 34, 60, 48, 56),
+    laptop: pic("laptop", 42, 26, 58, 42),
+    sprinkles: pic("sprinkles", 38, 36, 50, 50),
     yarn: () => {
-      let wraps = "";
-      for (let i = 0; i < 7; i++) wraps += `<path d="M${22 + i * 3} ${38 + i * 7}C${40 + i * 2} ${28 + i * 8} ${62 - i} ${36 + i * 6} ${74 - i * 2} ${30 + i * 8}" fill="none" stroke="#a98ae6" stroke-width="1.6" opacity=".55"/>`;
+      const arcs = (r, n, dy, c) => { let o = ""; for (let i = 0; i < n; i++) o += `<path d="M-40 ${dy + i * 7}Q0 ${dy + i * 7 - 20} 40 ${dy + i * 7}" transform="translate(44 58) rotate(${r})" stroke="${c}"/>`; return o; };
       let fl = "";
-      for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.57; fl += `<circle cx="${F1(76 + Math.cos(a) * 7)}" cy="${F1(30 + Math.sin(a) * 7)}" r="6" fill="#ffb3cf" stroke="#fff" stroke-width="1" stroke-dasharray="1.6 1.8"/>`; }
-      return { gx: 32, gy: 46, cx: 44, cy: 58, defs: `<radialGradient id="gYarn" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#efe4ff"/><stop offset=".6" stop-color="#cdb6ff"/><stop offset="1" stop-color="#a98ae6"/></radialGradient>`,
-        art: `<path d="M24 80C12 88 14 96 28 94S50 92 56 98" fill="none" stroke="#bea4f2" stroke-width="2.4" stroke-linecap="round"/>
-          <rect x="62" y="36" width="5" height="62" rx="2.5" transform="rotate(28 64 67)" fill="#ffd9a8"/><path d="M73 40q4-6 0-9" stroke="#e8b97e" stroke-width="3" fill="none" stroke-linecap="round" transform="rotate(28 64 67)"/>
-          <circle cx="46" cy="60" r="31" fill="url(#gYarn)"/>${wraps}<path d="M22 56C34 70 58 78 74 66M28 74C40 82 56 84 68 78" fill="none" stroke="#a98ae6" stroke-width="1.6" opacity=".5"/>
-          ${fl}<circle cx="76" cy="30" r="4.4" fill="#fff0a3"/>`,
-        sil: `<circle cx="46" cy="60" r="31"/>` };
+      for (let i = 0; i < 5; i++) fl += `<path d="M0 0C-9 -5 -8 -17 0 -17S9 -5 0 0Z" transform="translate(77 28) rotate(${i * 72})" fill="url(#gPet)" stroke="#e48fae" stroke-width="1"/>`;
+      const ball = `<circle cx="44" cy="58" r="35"/>`;
+      return { gx: 30, gy: 40, cx: 42, cy: 52,
+        defs: `<radialGradient id="gYarn" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#f6efff"/><stop offset=".5" stop-color="#d6c2fb"/><stop offset="1" stop-color="#ab8de0"/></radialGradient><radialGradient id="gPet" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#f58fb5"/><stop offset="1" stop-color="#fff0f6"/></radialGradient><linearGradient id="gHook" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffeec2"/><stop offset="1" stop-color="#eebf74"/></linearGradient><clipPath id="yb">${ball}</clipPath><clipPath id="yb2"><path d="M8 58L44 58L80 20V96H20Z"/></clipPath>`,
+        art: `<g transform="rotate(-38 44 58)"><path d="M41 -4C41 -9 49 -9 49 -3C49 0 46 1 46 4L47.500 98Q45 101 42.500 98L42 8Q45 4 45 0Q44 -3 41 -4Z" fill="url(#gHook)" stroke="#c98f4b" stroke-width="1"/></g>
+          <path d="M66 84C78 98 90 86 97 94" fill="none" stroke="#9b7cd4" stroke-width="4.6" stroke-linecap="round"/><path d="M66 84C78 98 90 86 97 94" fill="none" stroke="#cfb9f8" stroke-width="2.800" stroke-linecap="round"/>
+          <circle cx="44" cy="58" r="35" fill="url(#gYarn)" stroke="#9b7cd4" stroke-width="1.300"/>
+          <g clip-path="url(#yb)" fill="none" stroke-width="1.500" opacity=".75">${arcs(-35, 8, -22, "#a384dc")}<g clip-path="url(#yb2)"><path d="M8 58L44 58L80 20V96H20Z" fill="url(#gYarn)"/>${arcs(48, 9, -24, "#9b7cd4")}</g></g>
+          <ellipse cx="32" cy="38" rx="11" ry="6" fill="#fff" opacity=".6" transform="rotate(-32 32 38)" filter="url(#blur3)"/>
+          ${fl}<circle cx="77" cy="28" r="4.500" fill="#ffe08a" stroke="#e0a94e" stroke-width="1"/>`,
+        sil: ball };
     }
   };
   // jagged crack lines spreading from one point, drawn in three rounds
@@ -127,63 +76,27 @@
   const shapeSVG = (g, idx) => {
     const ic = ICON[g.shape](), id = "wax" + idx, sx = ic.gx, sy = ic.gy;
     const sheen = `<path d="M${sx - 10} ${sy + 12}Q${sx - 8} ${sy - 4} ${sx + 10} ${sy - 9}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".95"/><circle cx="${sx + 17}" cy="${sy - 10}" r="2.6" fill="#fff"/>`;
-    return `<svg viewBox="-6 -10 112 116" aria-hidden="true"><defs>${ic.defs}<clipPath id="${id}">${ic.sil}</clipPath></defs>
+    return `<svg viewBox="-6 -10 112 116" aria-hidden="true"><defs>${ic.defs}<mask id="${id}" style="mask-type:alpha">${ic.sil}</mask></defs>
       ${ic.art}
-      <g class="wax" clip-path="url(#${id})"><rect x="-10" y="-10" width="120" height="120" fill="#fff" opacity=".3"/>${sheen}</g>
-      <g class="cracks" clip-path="url(#${id})" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g class="wax" mask="url(#${id})"><rect x="-10" y="-10" width="120" height="120" fill="#fff" opacity=".22"/>${sheen}</g>
+      <g class="cracks" mask="url(#${id})" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <g class="st st1">${crackSet(ic.cx, ic.cy, 4, 32, Math.random() * 6)}</g>
         <g class="st st2">${crackSet(ic.cx - 8, ic.cy + 12, 5, 38, Math.random() * 6)}</g>
         <g class="st st3">${crackSet(ic.cx + 6, ic.cy + 18, 6, 44, Math.random() * 6)}</g>
       </g></svg>`;
   };
 
-  const BOWL = (() => {
-    const F = (n) => n.toFixed(1);
-    let arms = "";
-    const hues = ["#ff9fc6", "#ffc98a", "#fff09a", "#a8ecc4", "#a6d2ff", "#cdb2ff"];
-    for (let k = 0; k < 6; k++) {
-      let d = "";
-      for (let i = 0; i <= 40; i++) { const t = i / 40, r = 6 + 110 * t, a = t * 7.5 + k * Math.PI / 3; d += (i ? "L" : "M") + F(Math.cos(a) * r) + " " + F(Math.sin(a) * r); }
-      arms += `<path d="${d}" stroke="${hues[k]}"/>`;
-    }
-    let lace = "", eye = "";
-    const on = (th, off) => [150 - 129 * Math.cos(th), 94 + 31 * Math.sin(th) + off];
-    let top = "", low = "";
-    for (let i = 0; i <= 40; i++) { const [x, y] = on(Math.PI * i / 40, 2); top += (i ? "L" : "M") + F(x) + " " + F(y); }
-    for (let i = 40; i >= 0; i--) { const [x, y] = on(Math.PI * i / 40, 11); low += "L" + F(x) + " " + F(y); }
-    const N = 15;
-    for (let i = 0; i < N; i++) {
-      const [x0, y0] = on(Math.PI * i / N, 10), [x1, y1] = on(Math.PI * (i + 1) / N, 10), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, w = (x1 - x0) / 2;
-      lace += `<path d="M${F(x0)} ${F(y0)}C${F(x0)} ${F(y0 + 13)} ${F(mx - w * .3)} ${F(my + 15)} ${F(mx)} ${F(my + 15)}S${F(x1)} ${F(y1 + 13)} ${F(x1)} ${F(y1)}Z"/>`;
-      for (let k = -2; k <= 2; k++) eye += `<ellipse cx="${F(mx + k * w * .3)}" cy="${F(my + 9 - Math.abs(k) * 2.6 + (y1 - y0) * k * .15)}" rx="${F(Math.max(.5, w * .085))}" ry="1.7"/>`;
-      eye += `<ellipse cx="${F(mx)}" cy="${F(my + 1)}" rx="${F(Math.max(.6, w * .2))}" ry="1.9"/>`;
-    }
-    return `<svg viewBox="0 0 300 236" aria-label="Mixing bowl" role="img">
-      <defs>
-        <clipPath id="bowlBody"><path d="M22 92C22 168 78 206 150 206S278 168 278 92Z"/></clipPath>
-        <clipPath id="bowlIn"><ellipse cx="150" cy="94" rx="112" ry="22"/></clipPath>
-        <linearGradient id="bowlG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdce9"/><stop offset="1" stop-color="#f6b3cc"/></linearGradient>
-        <radialGradient id="liq" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#f6efff"/><stop offset="1" stop-color="#e3d6fa"/></radialGradient>
-        <filter id="swb"><feGaussianBlur stdDeviation="5"/></filter>
-      </defs>
-      <ellipse cx="150" cy="224" rx="96" ry="9" fill="rgba(110,70,150,.14)"/>
-      <path d="M104 196h92l-6 20q-40 8-80 0z" fill="#f2a9c4"/><ellipse cx="150" cy="216" rx="40" ry="5" fill="#ee9fbd"/>
-      <path d="M22 92C22 168 78 206 150 206S278 168 278 92Z" fill="url(#bowlG)"/>
-      <ellipse cx="66" cy="140" rx="16" ry="34" fill="#fff" opacity=".45" filter="url(#blur3)" transform="rotate(-18 66 140)"/>
-      <g clip-path="url(#bowlBody)"><path d="${top}${low}Z" fill="#fffaf3"/><g fill="#fffaf3" stroke="#ecd9cf" stroke-width=".9" style="filter:drop-shadow(0 1.5px 1.5px rgba(150,70,110,.25))">${lace}</g><path d="${top}${low}Z" fill="#fffaf3"/><g fill="#eeb0c8">${eye}</g></g>
-      <ellipse cx="150" cy="92" rx="128" ry="30" fill="#ffe4ee" stroke="#f7c4d8" stroke-width="1.2"/>
-      <ellipse cx="150" cy="94" rx="112" ry="22" fill="url(#liq)"/>
+  const BOWL = `<svg viewBox="0 0 472 336" aria-label="Mixing bowl" role="img">
+      <defs><clipPath id="bowlIn"><ellipse cx="237" cy="93" rx="194" ry="48"/></clipPath>
+        <radialGradient id="liq" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#f4ecff"/><stop offset="1" stop-color="#d9c8f2"/></radialGradient></defs>
+      <ellipse cx="236" cy="312" rx="140" ry="13" fill="rgba(110,70,150,.2)" filter="url(#blur3)"/>
+      <image href="assets/img/sec-bowl.webp" x="0" y="0" width="472" height="320"/>
       <g clip-path="url(#bowlIn)">
-        <g transform="translate(150 94) scale(1 .2)"><g id="swirl" class="swirl" opacity="0" filter="url(#swb)" fill="none" stroke-width="22" stroke-linecap="round">${arms}</g></g>
+        <g transform="translate(237 93) scale(1 .242)"><g class="swirl"><image href="assets/img/sec-swirl.webp" x="-190" y="-190" width="380" height="380"/></g></g>
+        <ellipse id="swirl" class="cover" cx="237" cy="95" rx="196" ry="50" fill="url(#liq)" filter="url(#blur3)"/>
         <g id="mix"></g>
       </g>
-      <ellipse cx="108" cy="86" rx="26" ry="5" fill="#fff" opacity=".55" filter="url(#blur3)"/>
-      <g transform="translate(0 8)"><ellipse cx="121" cy="158" rx="7.5" ry="8.5" fill="#3a2440"/><ellipse cx="179" cy="158" rx="7.5" ry="8.5" fill="#3a2440"/>
-      <circle cx="124" cy="155" r="2.6" fill="#fff"/><circle cx="182" cy="155" r="2.6" fill="#fff"/><circle cx="119" cy="161" r="1.1" fill="#fff"/><circle cx="177" cy="161" r="1.1" fill="#fff"/>
-      <path d="M141 168q9 9 18 0" fill="none" stroke="#3a2440" stroke-width="2.6" stroke-linecap="round"/>
-      <ellipse cx="102" cy="170" rx="10" ry="5.5" fill="#ff8fb2" opacity=".45"/><ellipse cx="198" cy="170" rx="10" ry="5.5" fill="#ff8fb2" opacity=".45"/></g>
     </svg>`;
-  })();
 
   const POOP = `<svg viewBox="0 0 100 92" aria-hidden="true"><g filter="url(#claySoft)">
       <path d="M8 80c0-12 15-18 42-18s42 6 42 18c0 6-19 9-42 9S8 86 8 80z" fill="#ffb3c8"/>
@@ -280,33 +193,20 @@
     </svg>`;
   };
 
-  // a lace valance: scalloped edge with picots, eyelets, little flowers and pearl drops
+  // a lace valance: scalloped fans of eyelets, no flowers
   const garlandSVG = () => {
-    const F = (n) => n.toFixed(1);
-    let s = `<svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin slice">
-      <rect x="-10" y="0" width="1220" height="18" fill="#fffdfd"/>
-      <path d="M-10 18H1210" stroke="#ecdcee" stroke-width="1.5"/>`;
-    for (let x = 4; x < 1200; x += 14) s += `<circle cx="${x}" cy="9" r="2.6" fill="#f2e8f8"/>`;
-    for (let i = 0; i < 20; i++) {
-      const x = i * 60, cx = x + 30;
-      let picots = "", eyelets = "", petals = "";
-      for (let k = 0; k <= 12; k++) {
-        const t = k / 12, px = x + 60 * t, py = (1 - t) * (1 - t) * 18 + 2 * (1 - t) * t * 96 + t * t * 18;
-        picots += `<circle cx="${F(px)}" cy="${F(py)}" r="3.4"/>`;
-        if (k > 1 && k < 11) { const iy = (1 - t) * (1 - t) * 18 + 2 * (1 - t) * t * 80 + t * t * 18; eyelets += `<circle cx="${F(px)}" cy="${F(iy - 4)}" r="1.7"/>`; }
-      }
-      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; petals += `<ellipse cx="${F(cx + Math.cos(a) * 6)}" cy="${F(34 + Math.sin(a) * 6)}" rx="4.6" ry="3" transform="rotate(${F(a * 57.3)} ${F(cx + Math.cos(a) * 6)} ${F(34 + Math.sin(a) * 6)})"/>`; }
-      s += `<g class="pen" style="--d:${(-i * .2).toFixed(2)}s">
-        <g fill="#fffdfd" stroke="#ecdcee" stroke-width=".9">${picots}</g>
-        <path d="M${x} 18Q${cx} 96 ${x + 60} 18Z" fill="#fffdfd" stroke="#ecdcee" stroke-width="1.2"/>
-        <path d="M${x + 6} 22Q${cx} 82 ${x + 54} 22" fill="none" stroke="#efe2f3" stroke-width="1" stroke-dasharray="2 2.5"/>
-        <g fill="#f2e8f8">${eyelets}</g>
-        <g fill="#fff" stroke="#e6d1ea" stroke-width=".9">${petals}</g><circle cx="${cx}" cy="34" r="2.6" fill="#f6dbe8"/>
-        <path d="M${cx - 9} 46Q${cx} 52 ${cx + 9} 46" fill="none" stroke="#e6d1ea" stroke-width="1"/>
-        <path d="M${x + 60} 18V30" stroke="#ecdcee" stroke-width="1"/><circle cx="${x + 60}" cy="33" r="3.2" fill="#fbf3f7" stroke="#e8d5ea" stroke-width=".8"/><circle cx="${x + 59}" cy="32" r="1" fill="#fff"/>
-      </g>`;
+    const F = (n) => n.toFixed(1), hole = "#efd3e2";
+    let s = `<svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin slice"><rect x="-10" width="1220" height="22" fill="#fffdfb"/>`;
+    for (let i = 0; i < 24; i++) {
+      const cx = i * 50 + 25; let edge = "", holes = "";
+      for (let k = 0; k < 9; k++) { const a = Math.PI * (k + .5) / 9; edge += `<circle cx="${F(cx - Math.cos(a) * 25)}" cy="${F(20 + Math.sin(a) * 41)}" r="4.800"/>`; }
+      for (let k = 0; k < 7; k++) { const a = Math.PI * (k + .5) / 7, d = 90 - a * 57.3; holes += `<path d="M0 13C3.600 20 3.400 29 0 31C-3.400 29 -3.600 20 0 13Z" transform="translate(${cx} 19) rotate(${F(d)}) scale(${F(.72 + .28 * Math.sin(a))} ${F(.6 + .4 * Math.sin(a))})"/>`; }
+      for (let k = 0; k < 9; k++) { const a = Math.PI * (k + .5) / 9; holes += `<circle cx="${F(cx - Math.cos(a) * 23.5)}" cy="${F(20 + Math.sin(a) * 38.5)}" r="1.500"/>`; }
+      for (let k = 0; k < 3; k++) { const a = Math.PI * (k + .5) / 3; holes += `<circle cx="${F(cx - Math.cos(a) * 6)}" cy="${F(20 + Math.sin(a) * 7)}" r="1.900"/>`; }
+      s += `<g class="pen" style="--d:${(-i * .2).toFixed(2)}s" fill="#fffdfb"><g stroke="#e9d3df" stroke-width=".8">${edge}</g><path d="M${cx - 25} 18A25 41 0 0 0 ${cx + 25} 18Z"/><g fill="${hole}">${holes}</g></g>`;
     }
-    return s + "</svg>";
+    for (let x = 3; x < 1200; x += 12.5) s += `<path d="M${x} 11l3.500 -4.500l3.500 4.500l-3.500 4.500z" fill="${hole}"/>`;
+    return s + `<path d="M-10 1.500H1210M-10 20H1210" stroke="#e9d3df" stroke-width="1"/></svg>`;
   };
 
   /* ---------- sound ---------- */
@@ -445,7 +345,7 @@
   const tornado = (done) => {
     sizeFx();
     startSong();
-    const r = bowlEl.getBoundingClientRect(), cx = r.left + r.width / 2, base = r.top + r.height * .43;
+    const r = bowlEl.getBoundingClientRect(), cx = r.left + r.width / 2, base = r.top + r.height * .29;
     const h = Math.min(base - 30, FH * .75), r0 = r.width * .13, r1 = Math.min(FW * .3, 250);
     const parts = Array.from({ length: 80 }, () => ({ a: Math.random() * 6.28, k: Math.random(), s: .04 + Math.random() * .08, z: 1.5 + Math.random() * 3.5, c: Math.random() < .3 ? "#ffffff" : ING[Math.floor(Math.random() * ING.length)].color }));
     const T0 = performance.now(), DUR = still ? 500 : 3000;
@@ -507,7 +407,7 @@
   const setCount = () => {
     countEl.textContent = `${added} of ${ING.length} added`;
     $("#barFill").style.width = (added / ING.length * 100) + "%";
-    document.getElementById("swirl").setAttribute("opacity", (added / ING.length * .95).toFixed(2));
+    document.getElementById("swirl").style.opacity = Math.max(0, .94 - added / 4).toFixed(2);
   };
   let added = 0, state = "mixing";
 
@@ -526,7 +426,7 @@
     const br = btn.getBoundingClientRect(), r = bowlEl.getBoundingClientRect();
     const cur = btn.style.transform.match(/translate\(([-\d.]+)px, ?([-\d.]+)px\)/);
     const ox = cur ? +cur[1] : 0, oy = cur ? +cur[2] : 0;
-    const dx = r.left + r.width / 2 - (br.left + br.width / 2) + ox, dy = r.top + r.height * .4 - (br.top + br.height / 2) + oy;
+    const dx = r.left + r.width / 2 - (br.left + br.width / 2) + ox, dy = r.top + r.height * .28 - (br.top + br.height / 2) + oy;
     btn.classList.remove("dragging", "back");
     btn.classList.add("fall");
     btn.style.transform = `translate(${dx}px,${dy}px) scale(.25)`;
@@ -535,7 +435,7 @@
       btn.style.visibility = "hidden";
       play("land", added);
       bowlEl.classList.remove("wobble"); void bowlEl.offsetWidth; bowlEl.classList.add("wobble");
-      mixEl().insertAdjacentHTML("beforeend", `<ellipse class="ripple" cx="150" cy="94" rx="30" ry="6" fill="none" stroke="#fff" stroke-width="2.5"/>`);
+      mixEl().insertAdjacentHTML("beforeend", `<ellipse class="ripple" cx="237" cy="93" rx="46" ry="11" fill="none" stroke="#fff" stroke-width="2.5"/>`);
       const rp = mixEl().lastElementChild; setTimeout(() => rp.remove(), 900);
       added++;
       setCount();
