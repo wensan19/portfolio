@@ -16,7 +16,8 @@
   el.innerHTML = `
     <div class="in-particles" aria-hidden="true"></div>
     <div class="in-scene">
-      <div class="in-book" aria-hidden="true">
+      <div class="in-sway" aria-hidden="true"><div class="in-book">
+        <span class="in-corner c1"></span><span class="in-corner c2"></span>
         <div class="in-page">
           <p class="in-title">PASSPORT</p>
           <div class="in-id">
@@ -29,7 +30,7 @@
           <span class="in-glow"></span>
           <svg class="in-stamp" viewBox="0 0 160 160"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="62" class="in-dash"/><text x="80" y="52">SINGAPORE</text><text x="80" y="91" class="in-big">WELCOME</text><text x="80" y="120">ADMITTED</text></svg>
         </div>
-      </div>
+      </div></div>
       <p class="in-status" role="status">Ready to scan</p>
       <button type="button" class="in-go">Scan passport</button>
       <p class="in-note">Turn your sound on</p>

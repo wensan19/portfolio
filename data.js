@@ -38,6 +38,8 @@ const SITE = {
   more: [
     { name: "ClaimLock", type: "Hackathon", img: "claimlock-slide", wide: true, tag: "OCBC Ignite Innovation Challenge 2026, Team Leader",
       summary: "A payment check that asks whether the evidence supports the reason for paying, before money moves.", stack: ["React", "FastAPI", "Python"], slides: [["Pitch slides", "claimlock", 13, "assets/work/claimlock-slides.pdf"]], links: [] },
+    { name: "CompanionCall", type: "Personal", img: "companioncall", tag: "Personal project, built for my grandfather",
+      summary: "A dementia friendly Android app with simple messaging and real time voice calls, built so my grandfather could talk to familiar people when he wanted comfort.", stack: ["Kotlin", "Jetpack Compose", "Firebase AI Logic", "Gemini Live"], links: [] },
     { name: "Mandarin Meadow", type: "Personal", img: "meadow", tag: "Personal project",
       summary: "A browser based 3D game that teaches children Mandarin through exploring, writing and pronunciation.", stack: ["React Three Fiber", "Vite"], links: [["GitHub", GH + "/mandarin-meadow"]] },
     { name: "Crane Leasing Platform", type: "Industry", img: "crane", wide: true, inc: true, tag: "School industry project (Project INC), client: Hiap Heng",
@@ -178,6 +180,16 @@ SITE.details = {
     "It sits inside OCBC Buddy, our concept for giving customers a second opinion during a suspicious call, with a clear prompt to stop the transfer.",
     "We built a working prototype with React and FastAPI, tried our own lightweight CNN and integrated a pretrained voice detector that we did not train ourselves.",
     "Tests showed that recorded digital voices were easier to spot than audio picked up through a phone microphone, which is the next problem to solve."
+  ],
+  "CompanionCall": [
+    "I made this for my grandfather before he passed away. He had dementia and kept wanting to call his friends and family for comfort, so I built an app to help him.",
+    "The interface is simple: large buttons, contact photos, a familiar messaging layout and easy to reach calling.",
+    "Real time voice calls give natural two way conversations with loud audio and automatic microphone management, powered by Gemini Live.",
+    "It works in English, Mandarin and Hokkien.",
+    "Each contact can have its own background context, speaking style, nickname, voice and opening greeting, so the conversation feels familiar.",
+    "Caregivers can manage contacts, customise conversations, record greetings and adjust how long replies are.",
+    "Contact profiles, settings and conversation history are stored on the device.",
+    "Built with Kotlin, Jetpack Compose and Android Studio, using Firebase AI Logic for Gemini."
   ],
   "Mandarin Meadow": [
     "A free browser game that helps primary school children in Singapore, around 6 to 12 years old, learn Mandarin by exploring a farm.",
