@@ -14,6 +14,7 @@
   el.setAttribute("aria-modal", "true");
   el.setAttribute("aria-label", "Welcome");
   el.innerHTML = `
+    <div class="in-particles" aria-hidden="true"></div>
     <div class="in-scene">
       <div class="in-book" aria-hidden="true">
         <div class="in-page">
@@ -24,6 +25,8 @@
           </div>
           <p class="in-mrz">P&lt;SGPWEN&lt;SAN&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>WS2028&lt;&lt;&lt;SIN&lt;&lt;&lt;AI&lt;&lt;&lt;ANALYTICS&lt;&lt;&lt;</p>
           <span class="in-beam"></span>
+          <span class="in-gloss"></span>
+          <span class="in-glow"></span>
           <svg class="in-stamp" viewBox="0 0 160 160"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="62" class="in-dash"/><text x="80" y="52">SINGAPORE</text><text x="80" y="91" class="in-big">WELCOME</text><text x="80" y="120">ADMITTED</text></svg>
         </div>
       </div>
@@ -34,6 +37,17 @@
     <button type="button" class="in-skip">Skip</button>`;
   document.body.appendChild(el);
   document.documentElement.classList.add("intro-on");
+
+  // floating particles
+  if (!still) {
+    const pc = el.querySelector(".in-particles");
+    for (let i = 0; i < 28; i++) {
+      const d = document.createElement("span");
+      d.className = "in-dot";
+      d.style.cssText = `left:${Math.random()*100}%;top:${60+Math.random()*50}%;animation-duration:${5+Math.random()*8}s;animation-delay:${-Math.random()*10}s;width:${2+Math.random()*3}px;height:${2+Math.random()*3}px;opacity:${.15+Math.random()*.2}`;
+      pc.appendChild(d);
+    }
+  }
 
   const go = el.querySelector(".in-go"), status = el.querySelector(".in-status");
   const timers = [];
@@ -69,6 +83,22 @@
     tone(120, 0, len, "sawtooth", .035);
   };
 
+  // sparkle burst from stamp center
+  const sparkle = () => {
+    const page = el.querySelector(".in-page");
+    const rect = page.getBoundingClientRect();
+    const cx = rect.width * .73, cy = rect.height * .72;
+    const colors = ["#ffb703","#6ff0b0","#ff6b9d","#79b8ff","#fff"];
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("span");
+      s.className = "in-spark";
+      const angle = (i / 14) * Math.PI * 2 + (Math.random() - .5) * .6;
+      const dist = 40 + Math.random() * 60;
+      s.style.cssText = `left:${cx}px;top:${cy}px;--sx:${Math.cos(angle)*dist}px;--sy:${Math.sin(angle)*dist}px;background:${colors[i%colors.length]};animation-delay:${Math.random()*.12}s;width:${3+Math.random()*3}px;height:${3+Math.random()*3}px`;
+      page.appendChild(s);
+    }
+  };
+
   let done = false;
   const finish = () => {
     if (done) return;
@@ -77,14 +107,14 @@
     timers.forEach(clearTimeout);
     el.classList.add("out");
     document.documentElement.classList.remove("intro-on");
-    setTimeout(() => { el.remove(); if (ctx) ctx.close(); }, still ? 50 : 850);
+    setTimeout(() => { el.remove(); if (ctx) ctx.close(); }, still ? 50 : 950);
   };
 
   go.addEventListener("click", () => {
     remember();
     go.disabled = true;
     el.classList.add("scanning");
-    status.textContent = "Scanning…";
+    status.textContent = "Scanning\u2026";
     try {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       ctx.resume();
@@ -92,14 +122,18 @@
     } catch (e) { ctx = null; }
     later(1900, () => {
       el.classList.add("ok");
-      status.textContent = "✓ Approved";
+      status.textContent = "\u2713 Approved";
       if (ctx) { tone(880, 0, .12, "square", .09); tone(1320, .15, .28, "square", .09); }
     });
     later(2650, () => {
       el.classList.add("stamped");
-      if (ctx) tone(170, .2, .22, "sine", .5, 45);
+      sparkle();
+      if (ctx) {
+        tone(170, .05, .25, "sine", .45, 40);
+        tone(90, .08, .18, "sine", .3, 30);
+      }
     });
-    later(4100, finish);
+    later(4200, finish);
   });
   el.querySelector(".in-skip").addEventListener("click", finish);
   el.addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); });
