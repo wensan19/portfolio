@@ -198,3 +198,9 @@ dialog.zoom img{display:block;width:100%;height:auto;border-radius:8px}
 .note{font-size:.85rem;font-style:italic;color:#575b7e}
 dialog iframe.notebook{aspect-ratio:auto;height:65vh;background:#fff;border:1px solid var(--line)}
 .edu-photo img{display:block;width:100%;max-width:420px;height:auto;margin-top:.75rem;border-radius:10px}
+.points{padding-left:1.2rem}.points li{margin-bottom:.45rem}
+/* the whole card opens, so the text link is not shown */
+.opens{cursor:pointer}
+.opens .more-link{font-size:0;line-height:0;padding:0;margin:0;border:0;background:none;text-decoration:none;min-height:0}
+.opens .more-link:focus-visible{outline:0}
+.opens .more-link:focus-visible::after{outline:3px solid #ffb703;outline-offset:-3px;border-radius:inherit}

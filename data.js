@@ -41,7 +41,7 @@ const SITE = {
     { name: "Mandarin Meadow", type: "Personal", img: "meadow", tag: "Personal project",
       summary: "A browser based 3D game that teaches children Mandarin through exploring, writing and pronunciation.", stack: ["React Three Fiber", "Vite"], links: [["GitHub", GH + "/mandarin-meadow"]] },
     { name: "Crane Leasing Platform", type: "Industry", img: "crane", wide: true, inc: true, tag: "School industry project (Project INC), client: Hiap Heng",
-      summary: "A web platform that matches clients to real crane inventory with live availability and pricing.", stack: ["Python", "Flask", "REST API"], links: [] },
+      summary: "A web platform that matches clients to real crane inventory with live availability and pricing.", stack: ["Python", "Flask", "REST API", "SQLite", "HTML", "JavaScript"], slides: [["Demo slides", "crane", 22, "assets/work/crane-slides.pdf"]], links: [] },
     { name: "Image Generation and Control", type: "Coursework", img: "cifar-slide", wide: true, tag: "Deep learning, pair project",
       summary: "GAN and VAE image generation on CIFAR-10, and a DQN agent for the Pendulum control task.", stack: ["Python", "Keras", "Reinforcement learning"], slides: [["Part A: CIFAR-10 image generation", "cifar", 13, "assets/work/cifar-slides.pdf"], ["Part B: balancing a pendulum", "pendulum", 10, "assets/work/pendulum-slides.pdf"]], links: [] },
     { name: "Segmentation and Energy Forecasting", type: "Coursework", img: "segmentation", wide: true, tag: "AI and machine learning",
@@ -55,7 +55,7 @@ const SITE = {
     { name: "Character and Sentiment Models", type: "Coursework", img: "deep-ca1-slide", wide: true, tag: "Deep learning",
       summary: "A CNN that recognises handwritten letters and an RNN that classifies sentiment.", stack: ["Python", "Keras"], slides: [["Presentation slides", "deep-ca1", 29, "assets/work/deep-ca1-slides.pdf"]], links: [] },
     { name: "Transformer from Scratch", type: "Coursework", cover: "network", tag: "Generative AI",
-      summary: "A small Transformer language model written in PyTorch.", stack: ["Python", "PyTorch"], links: [] },
+      summary: "A small Transformer language model written in PyTorch.", stack: ["Python", "PyTorch"], notebooks: [["Notebook", "assets/work/tiny-transformer.html"]], links: [] },
     { name: "DNA Mutation Simulator", type: "Coursework", img: "dna-slide", wide: true, tag: "Data structures and algorithms",
       summary: "A Python simulator using a linked list for DNA sequences, with stack based undo.", stack: ["Python"], slides: [["Presentation slides", "dna", 12, "assets/work/dna-slides.pdf"]], links: [] },
     { name: "Sorting Algorithms Study", type: "Coursework", img: "sorting-slide", wide: true, tag: "Data structures and algorithms, pair project",
@@ -146,4 +146,179 @@ const SITE = {
     "I love travelling and have visited 21 countries. A favourite memory is a pizza and gelato making class in Italy, where I met new friends and earned a certificate."
   ],
   interests: [["Skiing", "skiing"], ["Golf", "golf"], ["Crochet flowers", "flowers"], ["Vlogging", "vlog"]]
+};
+
+/* Longer notes shown inside each pop up, matched by project name or entry title. */
+SITE.details = {
+  "Kaki": [
+    "Kaki is built around the social last mile, which is the gap between knowing there is an activity nearby and actually turning up to it.",
+    "Seniors check in, see suitable activities near them and can ask someone to go along, with the other person always free to accept or decline.",
+    "The senior screens offer four languages, a read aloud option and large buttons.",
+    "Community teams get a connection gap view built from OneMap population data, so outreach can go where it is needed most.",
+    "AI only ranks activities that have already passed accessibility checks, and the app falls back to fixed rules if it is unavailable.",
+    "When live route requests overloaded the server, we changed the app to fetch routes only for the card in focus and cache the results."
+  ],
+  "RippleFix": [
+    "One room failure can affect bookings, attendees, calendars, emails and maintenance, so RippleFix handles the whole chain in one place.",
+    "Gemini reads the reports and gathers the facts, while a rule based engine checks room capacity, equipment and clashes before anything is proposed.",
+    "A person reviews and approves the plan before calendars are updated, emails are sent and maintenance is told.",
+    "Every decision and change is kept in an audit trail.",
+    "In a pilot with five participants, the median recovery time fell from 2 minutes 56 seconds to 36 seconds.",
+    "The project has 851 automated tests across the back end and front end."
+  ],
+  "Thryve": [
+    "Users take or upload a photo of a meal and get a breakdown of each ingredient through the Gemini API.",
+    "The estimate can be corrected by hand, and the calories update straight away so the log reflects what was really eaten.",
+    "Accounts are protected with hashed passwords and sessions that expire, and users give consent before their data is used.",
+    "It is designed for phones first, since meals are usually logged on the go."
+  ],
+  "ClaimLock": [
+    "Voice cloning means a familiar voice on the phone is no longer proof of who is asking for money.",
+    "ClaimLock looks at the reason given for a payment and asks whether the evidence supports it before the money leaves.",
+    "It sits inside OCBC Buddy, our concept for giving customers a second opinion during a suspicious call, with a clear prompt to stop the transfer.",
+    "We built a working prototype with React and FastAPI, tried our own lightweight CNN and integrated a pretrained voice detector that we did not train ourselves.",
+    "Tests showed that recorded digital voices were easier to spot than audio picked up through a phone microphone, which is the next problem to solve."
+  ],
+  "Mandarin Meadow": [
+    "A free browser game that helps primary school children in Singapore, around 6 to 12 years old, learn Mandarin by exploring a farm.",
+    "Players write Chinese characters, hear how words are pronounced and use them to craft and unlock new things.",
+    "The world is built in 3D with React Three Fiber, with a customisable avatar and a hamster companion that follows the player.",
+    "Objects carry labels in both English and Chinese, and a short tutorial teaches first time players how to move around."
+  ],
+  "Crane Leasing Platform": [
+    "A school industry project for Hiap Heng. Each team built one role on the platform, and ours was the crane provider.",
+    "I built both the backend and the frontend for our group's part.",
+    "Providers can register, log in, add cranes, view and update their details and upload certificate documents.",
+    "The system flags certificates that have expired or are due within 30, 60 or 90 days.",
+    "A schedule view combines availability, bookings and maintenance, and rejects dates that clash.",
+    "Every protected route checks the user's login token, role and ownership of the crane."
+  ],
+  "Image Generation and Control": [
+    "For image generation, we compared a VAE, a DCGAN and a conditional GAN, where only the conditional model lets us choose which class to create.",
+    "The final set has 1,000 images, 100 for each CIFAR-10 class, and a separate classifier recognised 90.8% of them as the requested class.",
+    "Reviewing the images ourselves showed that the classifier accepted some pictures a person would not, so we report both views.",
+    "For control, a Deep Q Network learned to swing up and balance a pendulum under four different gravity settings.",
+    "The agent was compared against random and do nothing policies over three random seeds, and beat both."
+  ],
+  "Segmentation and Energy Forecasting": [
+    "Grouped 200 mall customers by age, income and spending so that each group can be approached differently.",
+    "Compared K-Means with other clustering methods and chose four groups as the best balance between separation and being easy to explain.",
+    "Forecast monthly gas, electricity and water use from data running from 1990 to 2023.",
+    "Compared ARIMA, SARIMA and Holt-Winters models using error measures such as RMSE and MAPE."
+  ],
+  "Operation Management Dashboard": [
+    "A group Power BI dashboard using the Project INC client's own operations data.",
+    "It brings the crane fleet and daily tasks into one view, so staff can check status without going through spreadsheets.",
+    "Tables use highlighting to draw attention to the rows that matter.",
+    "Screens and figures are left out here because the data belongs to the client."
+  ],
+  "Pawfect Wellness": [
+    "Users complete wellness challenges to earn points, which they spend on blind boxes to unlock and name virtual dogs.",
+    "Dogs can be fed with items from the shop to gain experience, and a leaderboard ranks users by lifetime points.",
+    "The back end uses Express and MySQL, with hashed passwords and token based login.",
+    "Administrators can create, edit and remove challenges."
+  ],
+  "Job Views Factor Analysis": [
+    "Cleaned job posting data into 122,160 complete records with consistent salary scales.",
+    "Views were heavily skewed, with a median of 4 and a few postings reaching thousands, so a log scale was used.",
+    "Contract roles drew the most views on average, ahead of internships and full time roles.",
+    "Salary on its own had almost no straight line relationship with views, so job type and experience level matter more than pay alone."
+  ],
+  "Character and Sentiment Models": [
+    "Built a CNN that reads handwritten letters from the EMNIST dataset, starting from a simple baseline and improving it step by step.",
+    "The final version with light data augmentation reached 94.88% accuracy on unseen test images.",
+    "Built a model that sorts food reviews into negative, neutral and positive, after removing duplicates and invalid scores.",
+    "Compared simple, LSTM and GRU networks, with the bidirectional LSTM chosen at 86.44% test accuracy."
+  ],
+  "Transformer from Scratch": [
+    "Built a small character level Transformer in PyTorch that learns to predict the next character of short lab notices.",
+    "Wrote the attention layers myself and tested that the model cannot look ahead at future characters.",
+    "Compared two sizes of the feed forward layer and repeated the runs with more random seeds before drawing a conclusion.",
+    "Found that the difference between the two sizes was too inconsistent to say one is better, and that both models overfit the training wording.",
+    "The full notebook is below and can be scrolled through."
+  ],
+  "DNA Mutation Simulator": [
+    "Stores a DNA sequence as a linked list of codons, so parts can be inserted, deleted, changed or swapped by moving pointers.",
+    "A stack keeps earlier versions of the sequence, which allows several undo steps in a row.",
+    "Swapping a block of codons was the hardest part because four positions had to be tracked at once.",
+    "A separate test file checks normal and edge cases."
+  ],
+  "Sorting Algorithms Study": [
+    "Counted comparisons for bubble, merge, insertion and heap sort on lists of up to 125,000 items.",
+    "At 100,000 items, bubble sort made about 6,469 times more comparisons than merge sort.",
+    "My own case study looked at adaptiveness, meaning whether an algorithm does less work when the list is already partly in order.",
+    "Insertion sort and bubble sort benefit from ordered input, while the choice of best algorithm still depends on space and stability."
+  ],
+  "Library Data Warehouse": [
+    "Took a library's records from Excel, CSV and Word files and cleaned them into six database tables, noting 18 data quality issues.",
+    "Designed a star schema around completed loans, linked to members, staff, book copies and dates.",
+    "Loaded 12,343 completed loans and checked the row counts and keys after loading.",
+    "Ran eight analyses, for example finding that weekends account for 69.49% of completed loans."
+  ],
+  "Catch and Go Pilot Study": [
+    "The task was to recommend where a location based game should first release its new creatures.",
+    "Compared six MRT areas on resident numbers, interest in gaming, active players, access, income and age.",
+    "Recommended Lakeside, which had the highest gaming interest score at 4.11 against an average of 3.60.",
+    "Proposed a small controlled pilot first, then measuring the results before expanding, as the survey sample was limited."
+  ],
+  "CKA Website Concept": [
+    "Drafted a refreshed look for the company website and presented it to management.",
+    "The draft is online so the team can click through it before deciding on changes."
+  ],
+  "Company Website Rebuild": [
+    "Rebuilt the company website in WordPress.",
+    "The aim was for staff to update and manage pages themselves without needing a developer."
+  ],
+  "NFC Contact Websites": [
+    "Built personal contact pages that open when a staff name card is tapped on a phone.",
+    "Prepared the matching card materials so the printed card and the page look consistent."
+  ],
+  "3D Architectural Models": [
+    "Turned floor plans into SketchUp models so spaces can be seen before work begins.",
+    "Designed wallpaper concepts in Photoshop for the Singapore Recreation Club."
+  ],
+  "Project Video for One Shenton": [
+    "Filmed and edited a video of the One Shenton project.",
+    "The video was prepared for presenting the work to clients."
+  ],
+  "Operations Exco, SP AI Interest Group": [
+    "Help plan and run AI workshops for students.",
+    "Prepare the slides, research the topic and host the sessions.",
+    "Make interactive quizzes so that people take part instead of only listening."
+  ],
+  "Class Leader": [
+    "Act as the point of contact for class matters.",
+    "Organised a class bonding activity to help classmates get to know one another."
+  ],
+  "Group Leader, Swift UI Nano Boot Camp": [
+    "Led my group in designing a diet and exercise app with inclusion in mind.",
+    "Presented the finished design at Apple."
+  ],
+  "LEAP Experiential Learning Programme": [
+    "A leadership development camp for school leaders, held in Batam.",
+    "Took part alongside other student leaders from the school."
+  ],
+  "Workshops with the Deaf community": [
+    "Ran hands on sessions in sock toy sewing, terrarium making and painting.",
+    "Growing up with deaf parents makes this community close to my heart."
+  ],
+  "AI for Seniors workshop": [
+    "A workshop run with SPAI and Youth Corps.",
+    "Showed seniors how to use AI tools safely.",
+    "Went through how to spot and avoid scams."
+  ],
+  "SP CARES Tree Planting": [
+    "Joined a community tree planting activity organised under SP CARES."
+  ],
+  "Food From the Heart": [
+    "Donated food through Food From the Heart to support people in the community."
+  ],
+  "Basic Peer Support Skills Training": [
+    "Training at Singapore Polytechnic on supporting fellow students.",
+    "I also learnt CPR and how to use an AED, and hold the certificate shown here."
+  ],
+  "CPR and AED Certification": [
+    "Completed a course in CPR and the use of an automated external defibrillator with Agape First Aid.",
+    "Course taken in June 2025, with the certificate valid until 10 June 2027."
+  ]
 };

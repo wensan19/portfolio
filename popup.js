@@ -44,12 +44,14 @@ box.addEventListener("touchend", (e) => {
 /* YouTube links play inside the site. The link under the player is the fallback. */
 const youtubeId = (url) => (url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/) || [])[1];
 const player = (id, name) => `<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(name)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="links">${ext(["Watch on YouTube", `https://www.youtube.com/watch?v=${id}`])}</p>`;
+const details = (key) => SITE.details[key] ? `<h4>In detail</h4><ul class="points">${SITE.details[key].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
 const big = (name, alt) => `<figure class="big">${pic(name, alt)}</figure>`;
 
 function openProject(p) {
   const outside = p.links.filter((l) => !l[1].startsWith("assets/") && !youtubeId(l[1]));
   const about = `${p.img ? big(p.img, p.name + " preview") : ""}<p>${esc(p.summary)}</p>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
     ${p.problem ? `<h4>Problem</h4><p>${esc(p.problem)}</p><h4>My role: ${esc(p.role)}</h4><ul>${p.did.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${details(p.name)}
     ${(p.gallery || []).filter((g) => g !== p.img).map((g) => big(g, p.name)).join("")}${chips(p.stack)}${links([...outside, ...p.links.filter((l) => l[1].endsWith(".ipynb"))].filter((l, i, all) => all.indexOf(l) === i))}`;
   const parts = [["", about]];
   (p.slides || []).forEach((set) => parts.push([set[0], slides(set)]));
@@ -58,7 +60,7 @@ function openProject(p) {
   p.links.forEach(([label, url]) => { const id = youtubeId(url); if (id) parts.push([label, player(id, `${p.name} video`)]); });
   openBox(`<p class="tag">${esc(p.tag)}</p><h3 id="detail-h">${esc(p.name)}</h3>`, parts);
 }
-const openPhoto = (tag, title, img, text) => openBox(`<p class="tag">${esc(tag)}</p><h3 id="detail-h">${esc(title)}</h3>`, [["", `${img ? big(img, title) : ""}<p>${esc(text)}</p>`]]);
+const openPhoto = (tag, title, img, text) => openBox(`<p class="tag">${esc(tag)}</p><h3 id="detail-h">${esc(title)}</h3>`, [["", `${img ? big(img, title) : ""}<p>${esc(text)}</p>${details(title)}`]]);
 
 document.addEventListener("click", (e) => {
   const v = e.target.closest("a[href]"), vid = v && !box.contains(v) && youtubeId(v.href);
