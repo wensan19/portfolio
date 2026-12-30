@@ -1,13 +1,14 @@
-const item = (title, meta, body, extra = "") => `<article><h3>${esc(title)}</h3><p class="meta">${esc(meta)}</p>${body ? `<p>${esc(body)}</p>` : ""}${extra}</article>`;
-const project = (p) => item(p.name, p.tag, p.summary, links(p.links));
+const item = (title, meta, body, extra = "", thumb = "") => `<article class="${thumb ? "has-thumb" : ""}">${thumb}<div><h3>${esc(title)}</h3><p class="meta">${esc(meta)}</p>${body ? `<p>${esc(body)}</p>` : ""}${extra}</div></article>`;
+const thumb = (x, name) => x.img ? `<div class="thumb${x.tall || x.fit ? " whole" : ""}">${pic(x.img, name)}</div>` : x.cover ? `<div class="thumb">${cover(x.cover)}</div>` : "";
+const project = (p) => item(p.name, p.tag, p.summary, links(p.links), thumb(p, p.name + " preview"));
 put("groups", GROUPS.map(([name, types]) => `<h3 class="group">${name}</h3>${inGroup([...SITE.featured, ...SITE.more], types).map(project).join("")}`).join(""));
 put("exp", SITE.experience.map((x) => item(x.role, `${x.org} · ${x.when}`, "", `<ul>${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`)).join(""));
 put("edu", SITE.education.map((x) => item(x.title, x.when, x.text)).join(""));
 put("skills", SITE.skills.map(([k, v]) => `<p><strong>${k}:</strong> ${v}</p>`).join(""));
-put("ach", SITE.achievements.map((a) => item(a.title, a.when, a.text)).join(""));
+put("ach", SITE.achievements.map((a) => item(a.title, a.when, a.text, "", thumb(a, a.title))).join(""));
 const cert = (c) => `<li><a href="assets/img/${c.img}.webp" target="_blank">${esc(c.title)}</a></li>`;
 const dcLink = ([title, id]) => `<li><a href="https://www.datacamp.com/statement-of-accomplishment/course/${id}" target="_blank" rel="noopener">${esc(title)}</a></li>`;
 put("datacamp", SITE.datacamp.map((g) => `<div><h4>${esc(g.group)}</h4><ul>${g.items.map(dcLink).join("")}</ul></div>`).join(""));
 put("certs", SITE.certificates.map(cert).join(""));
-put("com", SITE.community.map((c) => item(c.title, c.when, c.text)).join(""));
+put("com", SITE.community.map((c) => item(c.title, c.when, c.text, "", thumb(c, c.title))).join(""));
 put("about-text", SITE.about.map((p) => `<p>${esc(p)}</p>`).join(""));

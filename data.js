@@ -95,9 +95,9 @@ const SITE = {
   ],
 
   achievements: [
-    { title: "1st Place, AWS SLA Geospatial Innovation Challenge", when: "2026", text: "Team Leader, Kaki." },
-    { title: "Top 10 Finalist, AI-GNITION AI Hackathon", when: "2026", text: "Team Leader, RippleFix. The only Singapore Polytechnic group to reach the Top 10." },
-    { title: "OCBC Ignite Innovation Challenge", when: "2026", text: "One of the groups selected to represent Singapore Polytechnic. Team Leader, ClaimLock." }
+    { title: "1st Place, AWS SLA Geospatial Innovation Challenge", when: "2026", text: "Team Leader, Kaki.", img: "kaki" },
+    { title: "Top 10 Finalist, AI-GNITION AI Hackathon", when: "2026", text: "Team Leader, RippleFix. The only Singapore Polytechnic group to reach the Top 10.", img: "rf" },
+    { title: "OCBC Ignite Innovation Challenge", when: "2026", text: "One of the groups selected to represent Singapore Polytechnic. Team Leader, ClaimLock.", img: "claimlock", tall: true }
   ],
 
   /* DataCamp: [course title, statement id from the certificate link]. */
