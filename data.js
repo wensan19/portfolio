@@ -58,6 +58,8 @@ const SITE = {
       summary: "A small Transformer language model written in PyTorch.", stack: ["Python", "PyTorch"], links: [] },
     { name: "DNA Mutation Simulator", type: "Coursework", img: "dna-slide", wide: true, tag: "Data structures and algorithms",
       summary: "A Python simulator using a linked list for DNA sequences, with stack based undo.", stack: ["Python"], slides: [["Presentation slides", "dna", 12, "assets/work/dna-slides.pdf"]], links: [] },
+    { name: "Sorting Algorithms Study", type: "Coursework", img: "sorting-slide", wide: true, tag: "Data structures and algorithms, pair project",
+      summary: "Bubble, merge, insertion and heap sort compared by counting comparisons, with my own case study on adaptive sorting.", stack: ["Python"], slides: [["Presentation slides", "sorting", 15, "assets/work/sorting-slides.pdf"]], links: [] },
     { name: "Library Data Warehouse", type: "Coursework", cover: "database", tag: "Data engineering",
       summary: "A library database taken from design to a data warehouse, with cleaning, analysis queries and indexing.", stack: ["MySQL", "MongoDB"], links: [] },
     { name: "Catch and Go Pilot Study", type: "Coursework", cover: "dashboard", tag: "Data visualisation, group project",
