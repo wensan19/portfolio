@@ -172,6 +172,7 @@
     fadeBus(1, 2);
     ambient();
   };
+  const stopPhoneSound = window.phoneSound(() => ctx);
   const unlock = () => { if (ctx) ctx.resume().then(beginAmbient).catch(() => {}); };
 
   const tone = (freq, at, len, type = "sine", vol = .18, end = freq) => {
@@ -231,7 +232,7 @@
     if (live()) fadeBus(0, .9);
     el.classList.add("out");
     document.documentElement.classList.remove("intro-on");
-    setTimeout(() => { el.remove(); if (ctx) ctx.close(); }, still ? 50 : 1000);
+    setTimeout(() => { el.remove(); stopPhoneSound(); if (ctx) ctx.close(); }, still ? 50 : 1000);
   };
 
   /* ---------- unicorn flight: bottom left to top right, leaving a rainbow ---------- */

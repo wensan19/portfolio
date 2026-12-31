@@ -129,8 +129,12 @@ const sheen = `<ellipse cx="${sx - 4}" cy="${sy - 6}" rx="17" ry="9" transform="
   const AC = window.AudioContext || window.webkitAudioContext;
   let ctx = null, rev = null, nbuf = null, musicBus = null;
   const audio = () => {
-    if (ctx) { if (ctx.state !== "running") ctx.resume(); return true; }
-    try { ctx = new AC(); } catch (e) { return false; }
+    if (!ctx && AC) try { ctx = new AC(); setUp(); } catch (e) { ctx = null; }
+    if (!ctx) return false;
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
+    return true;
+  };
+  const setUp = () => {
     const len = ctx.sampleRate * 2.6, ir = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
     rev = ctx.createConvolver(); rev.buffer = ir;
@@ -140,8 +144,8 @@ const sheen = `<ellipse cx="${sx - 4}" cy="${sy - 6}" rx="17" ry="9" transform="
     musicBus = ctx.createGain(); musicBus.gain.value = .0001;
     musicBus.connect(ctx.destination);
     const mw = ctx.createGain(); mw.gain.value = .6; musicBus.connect(mw).connect(rev);
-    return true;
   };
+  window.phoneSound(() => { audio(); return ctx; });
   const out = (node, wet, pan) => { if (pan && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = pan; node.connect(p); node = p; } node.connect(ctx.destination); if (wet) { const g = ctx.createGain(); g.gain.value = wet; node.connect(g).connect(rev); } };
   const env = (g, t, v, a, d) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + d); };
   const noise = (at, dur, o = {}) => {
