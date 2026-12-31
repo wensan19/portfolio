@@ -23,7 +23,7 @@
     "Skiing is one of my favourite things to do.",
     "Vlogging is one of my hobbies.",
     "My team Kaki won 1st place at the AWS SLA Geospatial Innovation Challenge 2026.",
-    "I built CompanionCall for my grandfather, so he could talk to familiar people whenever he wanted comfort.",
+    "I built CompanionCall, an app with AI voice companions, to comfort my grandfather when he wanted to call friends and family.",
     "I have completed 17 DataCamp courses.",
     "As a group leader at a SwiftUI boot camp, I presented our app at Apple.",
     "I help run AI workshops as part of the SP AI Interest Group exco.",

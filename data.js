@@ -39,7 +39,7 @@ const SITE = {
     { name: "ClaimLock", type: "Hackathon", img: "claimlock-slide", wide: true, tag: "OCBC Ignite Innovation Challenge 2026, Team Leader",
       summary: "A payment check that asks whether the evidence supports the reason for paying, before money moves.", stack: ["React", "FastAPI", "Python"], slides: [["Pitch slides", "claimlock", 13, "assets/work/claimlock-slides.pdf"]], links: [] },
     { name: "CompanionCall", type: "Personal", img: "companioncall", wide: true, fill: true, tag: "Personal project, built for my grandfather",
-      summary: "A dementia friendly Android app with simple messaging and real time voice calls, built so my grandfather could talk to familiar people when he wanted comfort.", stack: ["Kotlin", "Jetpack Compose", "Firebase AI Logic", "Gemini Live"], links: [] },
+      summary: "A dementia friendly Android app with simple messaging and real time AI voice calls. Each AI companion is set up as a familiar contact, to comfort my grandfather when he wanted to call friends and family.", stack: ["Kotlin", "Jetpack Compose", "Firebase AI Logic", "Gemini Live"], links: [] },
     { name: "Mandarin Meadow", type: "Personal", img: "meadow", tag: "Personal project",
       summary: "A browser based 3D game that teaches children Mandarin through exploring, writing and pronunciation.", stack: ["React Three Fiber", "Vite"], links: [["GitHub", GH + "/mandarin-meadow"]] },
     { name: "Crane Leasing Platform", type: "Industry", img: "crane", wide: true, fill: true, inc: true, tag: "School industry project (Project INC), client: Hiap Heng",
@@ -132,7 +132,7 @@ const SITE = {
 
   community: [
     { title: "Operations Exco, SP AI Interest Group", when: "Apr 2026 to Apr 2027", img: "spai", text: "Plan and run AI workshops: slides, hosting, research and interactive quizzes." },
-    { title: "Class Leader", when: "Apr 2026 to Aug 2027", text: "Coordinate class matters and organised a class bonding activity." },
+    { title: "Class Leader", img: "classleader", when: "Apr 2026 to Aug 2027", text: "Coordinate class matters and organised a class bonding activity." },
     { title: "Group Leader, Swift UI Nano Boot Camp", when: "Sep 2025", img: "swift", text: "Led the design of an inclusive diet and exercise app and presented it at Apple." },
     { title: "LEAP Experiential Learning Programme", when: "2025", img: "leap", text: "Leadership development camp for school leaders, held in Batam." },
     { title: "Workshops with the Deaf community", when: "2025", img: "plush", text: "Ran hands on sock toy sewing, terrarium and painting sessions." },
@@ -144,7 +144,7 @@ const SITE = {
 
   about: [
     "I am a Year 2 student in Applied AI & Analytics at Singapore Polytechnic, with a minor in Business. I like that AI can be applied across many industries, and the business side helps me think about who a tool is for and whether it is worth building.",
-    "What I enjoy most is making things. I like starting from a real problem, often a personal one, and building something that helps. CompanionCall began that way, when I wanted my grandfather to be able to call the people he loved without struggling with a phone.",
+    "What I enjoy most is making things. I like starting from a real problem, often a personal one, and building something that helps. CompanionCall began that way. My grandfather had dementia and kept wanting to call his friends and family for comfort, so I built an app where he could chat with AI companions set up as familiar contacts.",
     "I also love expanding my knowledge. I enjoy learning new tools and ideas, and I learn best by using them to build something real.",
     "I am the eldest of three siblings, and growing up with deaf parents taught me patience, empathy and to see things from another person's point of view before judging.",
     "I love travelling and have visited 21 countries. A favourite memory is a pizza and gelato making class in Italy, where I met new friends and earned a certificate."
@@ -186,7 +186,7 @@ SITE.details = {
   "CompanionCall": [
     "I made this for my grandfather before he passed away. He had dementia and kept wanting to call his friends and family for comfort, so I built an app to help him.",
     "The interface is simple: large buttons, contact photos, a familiar messaging layout and easy to reach calling.",
-    "Real time voice calls give natural two way conversations with loud audio and automatic microphone management, powered by Gemini Live.",
+    "Real time voice calls with an AI companion give natural two way conversations with loud audio and automatic microphone management, powered by Gemini Live.",
     "It works in English, Mandarin and Hokkien.",
     "Each contact can have its own background context, speaking style, nickname, voice and opening greeting, so the conversation feels familiar.",
     "Caregivers can manage contacts, customise conversations, record greetings and adjust how long replies are.",

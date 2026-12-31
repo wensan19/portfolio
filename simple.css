@@ -85,3 +85,9 @@ html.locked{overflow:hidden}
 .opens .more-link{font-size:0;line-height:0;padding:0;margin:0 -.6rem 0 0;border:0;background:none;text-decoration:none;min-height:0;min-width:0;width:0}
 .opens .more-link:focus-visible{outline:0}
 .opens .more-link:focus-visible::after{outline:3px solid #ffb703;outline-offset:-3px;border-radius:inherit}
+
+.chips li{font-size:.85rem}
+.show-all{display:block;margin:1.25rem auto 0;background:#fff;border:1.5px solid #2b2e55;color:#2b2e55;border-radius:10px;padding:.7rem 1.4rem;font:600 1rem Inter,sans-serif;cursor:pointer}
+.show-all:hover{background:#2b2e55;color:#fff}
+[hidden]{display:none!important}
+#ach~p a,#certs a,section>div>p>a{display:inline-block;padding:.5rem 0}

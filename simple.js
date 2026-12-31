@@ -2,7 +2,13 @@ const item = (title, meta, body, extra = "", thumb = "", cls = "") => `<article 
 const thumb = (x, name) => x.img ? `<div class="thumb${(x.tall || x.fit || x.wide) && !x.fill ? " whole" : ""}">${pic(x.img, name)}</div>` : x.cover ? `<div class="thumb">${cover(x.cover)}</div>` : "";
 const more = (attr, label, name) => `<button type="button" class="more-link" ${attr}>${label}<span class="sr"> ${esc(name)}</span></button>`;
 const project = (p) => item(p.name, p.tag, p.summary, (p.note ? `<p class="note">${esc(p.note)}</p>` : "") + `<p class="links">${more(`data-project="${esc(p.name)}"`, "View project", p.name)}${p.links.filter((l) => !l[1].startsWith("assets/")).slice(0, 1).map(ext).join("")}</p>`, thumb(p, p.name + " preview"), p.inc ? "opens inc" : "opens");
-put("groups", GROUPS.map(([name, types]) => `<h3 class="group">${name}</h3>${inGroup([...SITE.featured, ...SITE.more], types).map(project).join("")}`).join(""));
+const ALL = [...SITE.featured, ...SITE.more];
+const BEST = ["Kaki", "RippleFix", "Crane Leasing Platform", "ClaimLock", "CompanionCall", "Thryve"].map((n) => ALL.find((p) => p.name === n));
+const drawProjects = (all) => {
+  put("groups", (all ? GROUPS.map(([name, types]) => `<h3 class="group">${name}</h3>${inGroup([...SITE.featured, ...SITE.more], types).map(project).join("")}`).join("") : BEST.map(project).join("")) + `<button type="button" class="show-all" aria-expanded="${all}">${all ? "Show best 6 only" : `Show all ${ALL.length} projects`}</button>`);
+  document.querySelector("#groups .show-all").addEventListener("click", () => { drawProjects(!all); if (all) document.getElementById("projects").scrollIntoView(); });
+};
+drawProjects(false);
 put("exp", SITE.experience.map((x) => item(x.role, `${x.org} · ${x.when}`, "", `<ul>${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`)).join(""));
 put("edu", SITE.education.map((x) => item(x.title, x.when, x.text, x.img ? `<div class="edu-photo">${pic(x.img, x.title)}</div>` : "")).join(""));
 put("skills", SITE.skills.map(([k, v]) => `<p><strong>${k}:</strong> ${v}</p>`).join(""));
@@ -12,5 +18,5 @@ const dcItem = ([title]) => `<li>${esc(title)}</li>`;
 put("datacamp", SITE.datacamp.map((g) => `<div><h4>${esc(g.group)}</h4><ul>${g.items.map(dcItem).join("")}</ul></div>`).join(""));
 certCarousel(document.querySelector("#dc-carousel"));
 put("certs", SITE.certificates.map(cert).join(""));
-put("com", SITE.community.map((c, i) => item(c.title, c.when, c.text, `<p class="links">${more(`data-com="${i}"`, "View", c.title)}</p>`, thumb(c, c.title), "opens")).join(""));
+fold("com", 3, "community activities", SITE.community.map((c, i) => item(c.title, c.when, c.text, `<p class="links">${more(`data-com="${i}"`, "View", c.title)}</p>`, thumb(c, c.title), "opens")));
 put("about-text", SITE.about.map((p) => `<p>${esc(p)}</p>`).join(""));
