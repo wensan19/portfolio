@@ -12,7 +12,7 @@
     { amt: "A pinch of", name: "Wanderlust", color: "#ffc6da", shape: "castle", line: "I have visited 21 countries so far." },
     { amt: "A scoop of", name: "Problem solving", color: "#c9b3f5", shape: "laptop", line: "I like starting from a real problem, often a personal one, and building something that helps." },
     { amt: "A dash of", name: "Business sense", color: "#ffd08a", shape: "sprinkles", line: "My minor in Business helps me think about who a tool is for and whether it is worth building." },
-    { amt: "A sprinkle of", name: "Creativity", color: "#cdb6ff", shape: "lamb", line: "Crochet flowers, vlogging and design work keep my creative side busy." }
+    { amt: "A sprinkle of", name: "Creativity", color: "#cdb6ff", shape: "puppy", line: "Crochet flowers, vlogging and design work keep my creative side busy." }
   ];
   const FACTS = [
     "I have visited 21 countries.",
@@ -46,7 +46,7 @@
     castle: pic("castle", 34, 60, 48, 56),
     laptop: pic("laptop", 42, 26, 58, 42),
     sprinkles: pic("sprinkles", 38, 36, 50, 50),
-    lamb: pic("lamb", 40, 24, 52, 58)
+    puppy: pic("puppy", 40, 22, 50, 58)
   };
   // jagged crack lines spreading from one point, drawn in three rounds
   const crackSet = (cx, cy, n, len, seed) => {
