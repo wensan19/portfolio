@@ -91,20 +91,20 @@ const sheen = `<ellipse cx="${sx - 4}" cy="${sy - 6}" rx="17" ry="9" transform="
       <path d="M44 35c-2-9 5-18 16-18c-2 6-5 11-9 15z" fill="#b9d6ff"/>
     </g>${face(50, 76, .8)}<g fill="#fff"><circle cx="30" cy="58" r="1.6"/><circle cx="66" cy="42" r="1.4"/><circle cx="72" cy="74" r="1.5"/></g></svg>`;
 
-  /* the unicorn: a rendered scene in three layers (mane and tail move on their own) with invisible touch areas on top */
+  /* the unicorn: an oil painted scene in layers (mane and tail move on their own) with invisible touch areas on top */
   const unicornSVG = () => {
-    const layer = (n) => `<image href="assets/img/sec-uni-${n}.webp?v=50" width="680" height="510"/>`;
+    const layer = (n) => `<image href="assets/img/sec-uni-${n}.webp?v=51" width="680" height="510"/>`;
     const hit = (part, d) => `<path class="p" data-part="${part}" d="${d}"/>`;
     return `<svg class="uni" viewBox="0 0 680 510" role="img" aria-label="A white unicorn resting in a flower meadow">
       ${layer("base")}
-      <g class="tail-in">${layer("tail")}</g><g class="mane-in">${layer("mane")}</g>
+      <g class="tail-in">${layer("tail")}</g><g class="mane-in">${layer("mane")}</g>${layer("front")}
       <g fill="transparent">
-        ${hit("body", "M140 262C170 244 220 252 318 262L420 110L452 104L486 130L516 176L506 190L462 158L436 226L414 290L410 330L346 350L262 352L176 350L146 320Z")}
-        ${hit("hooves", "M166 346L262 340L270 372L262 386L172 382ZM344 334L410 318L470 328L528 354L524 374L452 356L444 376L372 382L346 362Z")}
-        ${hit("tail", "M148 266L104 276L60 312L14 366L14 408L74 412L110 366L146 312Z")}
-        ${hit("mane", "M440 102L404 112L376 160L326 240L298 326L332 334L384 252L442 136Z")}
-        ${hit("ears", "M424 78L440 78L456 70L462 84L458 108L430 112Z")}
-        ${hit("horn", "M456 106L470 112L518 12L502 10Z")}
+        ${hit("body", "M160 316C170 276 210 266 250 276L348 284L470 170L500 164L522 226L508 232L474 212L462 262L436 340L420 368L370 366L250 376L196 372L164 350Z")}
+        ${hit("hooves", "M190 366L284 366L296 390L282 400L200 396ZM366 356L428 340L470 338L552 372L550 390L474 366L468 390L392 398L368 382Z")}
+        ${hit("tail", "M172 286L110 294L56 334L40 390L50 424L90 446L200 450L262 448L256 430L130 426L74 404L78 372L108 326L172 310Z")}
+        ${hit("mane", "M468 158L432 178L392 220L336 300L336 356L362 344L410 270L460 206Z")}
+        ${hit("ears", "M442 142L456 134L474 130L476 164L446 168Z")}
+        ${hit("horn", "M472 160L488 162L552 44L536 42Z")}
       </g>
     </svg>`;
   };
